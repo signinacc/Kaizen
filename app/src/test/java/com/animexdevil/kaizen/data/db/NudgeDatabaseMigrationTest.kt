@@ -305,13 +305,13 @@ class NudgeDatabaseMigrationTest {
         fun source(relative: String): String =
             SourceScan.kotlinFile("com/animexdevil/kaizen/$relative").readText()
         val declared = Regex("""val (MIGRATION_\d+_\d+)\s*=""")
-            .findAll(source("data/db/KaizenDatabase.kt")).map { it.groupValues[1] }.toList()
+            .findAll(source("data/db/NudgeDatabase.kt")).map { it.groupValues[1] }.toList()
         val module = source("di/DatabaseModule.kt")
 
         assertEquals("one migration per version gap", NUDGE_DB_VERSION - 1, declared.size)
         declared.forEach { name ->
-            assert(Regex("""KaizenDatabase\.$name\b""").containsMatchIn(module)) {
-                "$name is declared in KaizenDatabase but not registered in DatabaseModule.addMigrations"
+            assert(Regex("""NudgeDatabase\.$name\b""").containsMatchIn(module)) {
+                "$name is declared in NudgeDatabase but not registered in DatabaseModule.addMigrations"
             }
         }
     }
@@ -353,7 +353,7 @@ class NudgeDatabaseMigrationTest {
             val found = allMigrations.any { it.startVersion == v && it.endVersion == v + 1 }
             assert(found) {
                 "Missing migration from version $v to ${v + 1}! " +
-                    "Add MIGRATION_${v}_${v + 1} to KaizenDatabase and register it in DatabaseModule."
+                    "Add MIGRATION_${v}_${v + 1} to NudgeDatabase and register it in DatabaseModule."
             }
         }
 

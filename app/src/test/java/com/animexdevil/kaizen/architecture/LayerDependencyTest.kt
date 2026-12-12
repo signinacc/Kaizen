@@ -33,7 +33,7 @@ class LayerDependencyTest {
 
     /** A reference to one of our own top-level packages, imported or fully qualified. */
     private fun ownPackage(vararg layers: String) =
-        Regex("""com\.astraedus\.kaizen\.(${layers.joinToString("|")})\.""")
+        Regex("""com\.animexdevil\.kaizen\.(${layers.joinToString("|")})\.""")
 
     @Test
     fun `domain has no Android imports`() {
