@@ -123,8 +123,29 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      - name: Decode keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > nudge-release.keystore
+      - name: Decode and validate release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Repository secret KEYSTORE_BASE64 is missing or empty"
+            exit 1
+          fi
+          if [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Repository secret KEYSTORE_PASSWORD is missing or empty"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > nudge-release.keystore
+          if [ ! -s nudge-release.keystore ]; then
+            echo "::error::Decoded release keystore is empty"
+            exit 1
+          fi
+          if ! keytool -list -keystore nudge-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias nudge >/dev/null 2>&1; then
+            echo "::error::Release keystore cannot be opened with the configured password and alias 'nudge'"
+            exit 1
+          fi
 
       - name: Write keystore.properties
         run: |
@@ -146,7 +167,34 @@ jobs:
           echo "Resolved version: $VERSION"
 
       - name: Build release APK
-        run: ./gradlew assembleRelease
+        run: |
+          set +e
+          ./gradlew assembleRelease --stacktrace --console=plain > "$RUNNER_TEMP/assemble-release.log" 2>&1
+          result=$?
+          if [ "$result" -eq 0 ]; then
+            cat "$RUNNER_TEMP/assemble-release.log"
+            exit 0
+          fi
+          python3 - "$RUNNER_TEMP/assemble-release.log" <<'PY'
+          import pathlib, re, sys
+          lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          patterns = (
+              r"^e: ", r"^Execution failed for task", r"^What went wrong:",
+              r"^\* What went wrong:", r"^Caused by:", r"^> Task .* FAILED$",
+              r"^FAILURE: ", r"^\s+Error: ", r"^\s+error: ",
+          )
+          selected = []
+          for index, line in enumerate(lines):
+              if any(re.search(pattern, line) for pattern in patterns):
+                  selected.extend(lines[max(0, index - 1):min(len(lines), index + 5)])
+          if not selected:
+              selected = lines[-60:]
+          for line in dict.fromkeys(selected):
+              message = line.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error title=Release APK build failure::{message[:3000]}")
+          PY
+          cat "$RUNNER_TEMP/assemble-release.log"
+          exit "$result"
 
       - name: Rename APK
         run: cp app/build/outputs/apk/release/app-release.apk "nudge-v${VERSION}.apk"
