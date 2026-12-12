@@ -75,22 +75,33 @@ jobs:
           cat "$RUNNER_TEMP/gradle-checks.log"
           if [ "$result" -ne 0 ]; then
             python3 - "$RUNNER_TEMP/gradle-checks.log" <<'PY'
-          import pathlib, re, sys
+          import pathlib, re, sys, xml.etree.ElementTree as ET
           lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
           selected = []
           patterns = (
               r"^e: ", r"^FAILURE: ", r"^Execution failed for task",
               r"^What went wrong:", r"^\* What went wrong:",
               r"^\* Exception is:", r"^Caused by:", r"^> Task .* FAILED",
+              r"^.* > .* FAILED$",
           )
           for index, line in enumerate(lines):
               if any(re.search(pattern, line) for pattern in patterns):
                   selected.extend(lines[max(0, index - 1):min(len(lines), index + 5)])
+          for report in pathlib.Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml"):
+              try:
+                  root = ET.parse(report).getroot()
+                  for case in root.iter("testcase"):
+                      for failure in list(case):
+                          if failure.tag in ("failure", "error"):
+                              detail = (failure.get("message", "") + " " + (failure.text or ""))
+                              selected.append(f"{case.get('classname')} > {case.get('name')}: {detail[:3000]}")
+              except (ET.ParseError, OSError):
+                  pass
           if not selected:
               selected = lines[-35:]
           for line in dict.fromkeys(selected):
               message = line.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-              print(f"::error title=Gradle test/lint failure::{message[:1000]}")
+              print(f"::error title=Gradle test/lint failure::{message[:3000]}")
           PY
           fi
           exit "$result"
