@@ -12,7 +12,9 @@ local.properties
 /qa-driver/build
 *.keystore
 *.jks
+*.p12
 keystore.properties
+/downloads/kaizen-release-signing/
 .kotlin/
 *.apk
 

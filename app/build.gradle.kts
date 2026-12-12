@@ -35,6 +35,7 @@ android {
         create("release") {
             storeFile = file(keystoreProperties.getProperty("storeFile", "../nudge-release.keystore"))
             storePassword = keystoreProperties.getProperty("storePassword", "")
+            storeType = keystoreProperties.getProperty("storeType", "JKS")
             keyAlias = keystoreProperties.getProperty("keyAlias", "nudge")
             keyPassword = keystoreProperties.getProperty("keyPassword", "")
         }

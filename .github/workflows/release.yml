@@ -152,6 +152,7 @@ jobs:
           cat > keystore.properties <<PROPS
           storeFile=../nudge-release.keystore
           storePassword=${{ secrets.KEYSTORE_PASSWORD }}
+          storeType=PKCS12
           keyAlias=nudge
           keyPassword=${{ secrets.KEYSTORE_PASSWORD }}
           PROPS
