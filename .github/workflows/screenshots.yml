@@ -75,7 +75,21 @@ jobs:
 
       - name: Record goldens
         if: env.RECORD == 'true'
-        run: ./gradlew recordPaparazziDebug --tests 'com.animexdevil.kaizen.ui.gallery.*'
+        run: |
+          set +e
+          ./gradlew recordPaparazziDebug --tests 'com.animexdevil.kaizen.ui.gallery.ReadmeShots' --max-workers=2 --stacktrace > "$RUNNER_TEMP/readme-paparazzi.log" 2>&1
+          result=$?
+          tail -n 160 "$RUNNER_TEMP/readme-paparazzi.log"
+          exit "$result"
+
+      - name: Upload screenshot render diagnostics
+        if: always() && env.RECORD == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: readme-render-diagnostics
+          path: ${{ runner.temp }}/readme-paparazzi.log
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Upload recorded goldens
         if: env.RECORD == 'true'
