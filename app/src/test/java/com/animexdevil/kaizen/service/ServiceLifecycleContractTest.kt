@@ -43,7 +43,7 @@ class ServiceLifecycleContractTest {
     }
 
     private val bootReceiver = "main/java/com/animexdevil/kaizen/service/BootReceiver.kt"
-    private val monitorService = "main/java/com/animexdevil/kaizen/service/KaizenMonitorService.kt"
+    private val monitorService = "main/java/com/animexdevil/kaizen/service/NudgeMonitorService.kt"
     private val watchdogWorker = "main/java/com/animexdevil/kaizen/service/ProtectionWatchdogWorker.kt"
     private val protectionCheck = "main/java/com/animexdevil/kaizen/service/ProtectionCheck.kt"
     private val mainActivity = "main/java/com/animexdevil/kaizen/MainActivity.kt"
@@ -128,14 +128,14 @@ class ServiceLifecycleContractTest {
         val callers = allMainSources()
             .filter {
                 val text = it.readText()
-                text.contains("KaizenMonitorService.start(") ||
-                    text.contains("KaizenMonitorService.sync(")
+                text.contains("NudgeMonitorService.start(") ||
+                    text.contains("NudgeMonitorService.sync(")
             }
             .map { it.name }
             .toSet()
 
         assertTrue(
-            "KaizenMonitorService.start must have more than one call site — it had exactly one " +
+            "NudgeMonitorService.start must have more than one call site — it had exactly one " +
                 "(BootReceiver), so a fresh install ran with no foreground service until the " +
                 "user's next reboot. Found: $callers",
             callers.size > 1
@@ -185,8 +185,8 @@ class ServiceLifecycleContractTest {
         // sites that can change the answer. The invariant is unchanged, and is now pinned in both
         // halves: the screen calls sync, and sync is what stops.
         assertTrue(
-            "$mainActivity must drive the service through KaizenMonitorService.sync",
-            text.contains("KaizenMonitorService.sync(")
+            "$mainActivity must drive the service through NudgeMonitorService.sync",
+            text.contains("NudgeMonitorService.sync(")
         )
         assertTrue(
             "sync() must stop the service when monitoring goes off: a permanent " +
@@ -387,14 +387,14 @@ class ServiceLifecycleContractTest {
             text.contains("Lifecycle.State.RESUMED")
         )
         assertTrue(
-            "$mainActivity must gate the retry on KaizenMonitorService.isRunning: starting a live " +
+            "$mainActivity must gate the retry on NudgeMonitorService.isRunning: starting a live " +
                 "service again re-posts its ongoing notification (issue #63)",
-            text.contains("KaizenMonitorService.isRunning")
+            text.contains("NudgeMonitorService.isRunning")
         )
         assertTrue(
             "$mainActivity must actually start the service on that path, not only sync it - sync " +
                 "is driven by the flags, and the flags are exactly what has not changed here",
-            text.contains("KaizenMonitorService.start(")
+            text.contains("NudgeMonitorService.start(")
         )
     }
 

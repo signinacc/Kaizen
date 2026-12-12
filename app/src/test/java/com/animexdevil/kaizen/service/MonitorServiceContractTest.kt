@@ -30,7 +30,7 @@ class MonitorServiceContractTest {
 
     private fun read(relativePath: String): String = SourceScan.mainFile(relativePath).readText()
 
-    private val monitorService = "java/com/animexdevil/kaizen/service/KaizenMonitorService.kt"
+    private val monitorService = "java/com/animexdevil/kaizen/service/NudgeMonitorService.kt"
     private val accessibilityService =
         "java/com/animexdevil/kaizen/service/NudgeAccessibilityService.kt"
 
@@ -80,7 +80,7 @@ class MonitorServiceContractTest {
     fun `the monitor service launches no activity at all`() {
         val body = code(read(monitorService))
         assertFalse(
-            "KaizenMonitorService must not call startActivity — recovery prompts go through a " +
+            "NudgeMonitorService must not call startActivity — recovery prompts go through a " +
                 "notification, never an Activity launch from a service",
             body.contains("startActivity(")
         )
@@ -108,7 +108,7 @@ class MonitorServiceContractTest {
             "UsageStatsManager"
         ).forEach { forbidden ->
             assertFalse(
-                "KaizenMonitorService must not reference $forbidden — all enforcement belongs to " +
+                "NudgeMonitorService must not reference $forbidden — all enforcement belongs to " +
                     "NudgeAccessibilityService, gated on a rule matching the foreground package",
                 body.contains(forbidden)
             )
@@ -210,9 +210,9 @@ class MonitorServiceContractTest {
             accessibilityService to "the master toggle"
         ).forEach { (path, occasion) ->
             assertTrue(
-                "$path must call KaizenMonitorService.sync — the service's existence has to track " +
+                "$path must call NudgeMonitorService.sync — the service's existence has to track " +
                     "the master toggle at $occasion",
-                code(read(path)).contains("KaizenMonitorService.sync(")
+                code(read(path)).contains("NudgeMonitorService.sync(")
             )
         }
     }
@@ -255,7 +255,7 @@ class MonitorServiceContractTest {
         val body = code(read(monitorService))
 
         assertTrue(
-            "KaizenMonitorService must consult StatusNotificationGate - the fix is the gate, not " +
+            "NudgeMonitorService must consult StatusNotificationGate - the fix is the gate, not " +
                 "a longer interval, because a longer interval still posts for nothing",
             body.contains("StatusNotificationGate()") && body.contains("notificationGate")
         )
@@ -313,7 +313,7 @@ class MonitorServiceContractTest {
         assertTrue(
             "isGlobalEnabled must be distinctUntilChanged. DataStore's data flow re-emits on " +
                 "every write to every key, and NudgeAccessibilityService turns each emission into " +
-                "KaizenMonitorService.sync -> start -> startForeground -> a notification post.",
+                "NudgeMonitorService.sync -> start -> startForeground -> a notification post.",
             Regex("""isGlobalEnabled[\s\S]{0,300}?distinctUntilChanged\(\)""")
                 .containsMatchIn(preferences)
         )

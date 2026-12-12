@@ -86,7 +86,7 @@ class WindowReadStallSeamScopeContractTest {
     @Test
     fun `the seam drives the production monitor start and the production stamp write`() {
         val seam = SourceScan.code(SourceScan.appFile(seamFile))
-        assertTrue(seam.contains("KaizenMonitorService.start(context)"))
+        assertTrue(seam.contains("NudgeMonitorService.start(context)"))
         assertTrue(seam.contains("preferences.setFirstUnlockAt(stamp)"))
         listOf("stopService(", "startForegroundService(", "startService(", "stopSelf(").forEach {
             assertTrue("the seam must not call $it itself: it would bypass the code under test", !seam.contains(it))

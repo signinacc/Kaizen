@@ -30,7 +30,7 @@ import org.junit.Test
  */
 class MonitorStartSitesContractTest {
 
-    private val monitorService = SourceScan.kotlinFile("com/animexdevil/kaizen/service/KaizenMonitorService.kt")
+    private val monitorService = SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeMonitorService.kt")
     private val serviceCode: String by lazy { SourceScan.code(monitorService) }
 
     private fun callersOf(call: String): Set<String> = SourceScan.kotlinSources()
@@ -40,7 +40,7 @@ class MonitorStartSitesContractTest {
 
     @Test
     fun `every sync caller passes the one shouldMonitor answer`() {
-        val callers = callersOf("KaizenMonitorService.sync(")
+        val callers = callersOf("NudgeMonitorService.sync(")
         assertEquals(
             "the sync call sites; a new one must read KaizenPreferences.shouldMonitor too",
             setOf("MainActivity.kt", "NudgeAccessibilityService.kt", "BootReceiver.kt"),
@@ -49,14 +49,14 @@ class MonitorStartSitesContractTest {
         SourceScan.kotlinSources().filter { it.name in callers }.forEach { file ->
             val code = SourceScan.code(file)
             assertTrue(
-                "${file.name} calls KaizenMonitorService.sync but never reads shouldMonitor: a caller " +
+                "${file.name} calls NudgeMonitorService.sync but never reads shouldMonitor: a caller " +
                     "that asks a different question starts what MainActivity stops (the onboarding " +
                     "flap, and with an unlucky order the first-launch crash)",
                 code.contains("shouldMonitor")
             )
             assertTrue(
                 "${file.name} must pass shouldMonitor to sync, not the master toggle alone",
-                Regex("""KaizenMonitorService\.sync\([^)]*\b(enabled|globalEnabled|isGlobalEnabled)\b""")
+                Regex("""NudgeMonitorService\.sync\([^)]*\b(enabled|globalEnabled|isGlobalEnabled)\b""")
                     .find(code) == null
             )
         }
@@ -68,22 +68,22 @@ class MonitorStartSitesContractTest {
         assertTrue(
             "NudgeAccessibilityService must call sync from a shouldMonitor collector: it binds the " +
                 "moment onboarding gets the accessibility grant, with the toggle on by default",
-            Regex("""shouldMonitor\.collect\s*\{[^}]*KaizenMonitorService\.sync\(""").containsMatchIn(code)
+            Regex("""shouldMonitor\.collect\s*\{[^}]*NudgeMonitorService\.sync\(""").containsMatchIn(code)
         )
     }
 
     @Test
     fun `direct start callers are only the resume healer and the watchdog`() {
         assertEquals(
-            "KaizenMonitorService.start call sites outside the service; anything else goes through sync",
+            "NudgeMonitorService.start call sites outside the service; anything else goes through sync",
             setOf("MainActivity.kt", "ProtectionCheck.kt"),
-            callersOf("KaizenMonitorService.start(")
+            callersOf("NudgeMonitorService.start(")
         )
         val main = SourceScan.code(SourceScan.kotlinFile("com/animexdevil/kaizen/MainActivity.kt"))
         val healer = SourceScan.bodyOf(main, "private fun retryRefusedServiceStartOnResume(")
         assertTrue(
             "MainActivity's resume healer must gate its start on shouldMonitor",
-            healer.contains("shouldMonitor()") && healer.contains("KaizenMonitorService.start(")
+            healer.contains("shouldMonitor()") && healer.contains("NudgeMonitorService.start(")
         )
     }
 

@@ -76,7 +76,7 @@ class WatchdogDebugTriggerContractTest {
             "ProtectionStatus.isAccessibilityServiceGranted(" to "signal gathering belongs to ProtectionCheck",
             "ProtectionStatus.isAccessibilityServiceConnected(" to "signal gathering belongs to ProtectionCheck",
             "ProtectionAlertNotifier.notify(" to "posting the alert is part of the path under test",
-            "KaizenMonitorService.start(" to "carrying out the verdict is part of the path under test"
+            "NudgeMonitorService.start(" to "carrying out the verdict is part of the path under test"
         ).forEach { (fragment, why) ->
             assertFalse(
                 "$receiver must not contain `$fragment`, $why. A trigger that runs different " +

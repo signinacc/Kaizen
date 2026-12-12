@@ -21,7 +21,7 @@ import org.junit.Test
  */
 class MonitorStartForegroundContractTest {
 
-    private val service = SourceScan.kotlinFile("com/animexdevil/kaizen/service/KaizenMonitorService.kt")
+    private val service = SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeMonitorService.kt")
     private val onStartCommand: String by lazy {
         SourceScan.bodyOf(SourceScan.code(service), "override fun onStartCommand(")
     }

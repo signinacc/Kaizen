@@ -53,9 +53,9 @@ class MonitorStartStopSeamScopeContractTest {
     fun `the seam drives the production start and stop, in that order, and nothing else`() {
         val code = SourceScan.code(SourceScan.appFile(seamFile))
         assertTrue(
-            "the seam must call KaizenMonitorService.start and then .stop as consecutive statements: " +
+            "the seam must call NudgeMonitorService.start and then .stop as consecutive statements: " +
                 "anything between them could let onStartCommand run first and hide the race",
-            Regex("""KaizenMonitorService\.start\(context\)\s+KaizenMonitorService\.stop\(context\)""")
+            Regex("""NudgeMonitorService\.start\(context\)\s+NudgeMonitorService\.stop\(context\)""")
                 .containsMatchIn(code)
         )
         listOf("stopService(", "startForegroundService(", "startService(", "stopSelf(").forEach {

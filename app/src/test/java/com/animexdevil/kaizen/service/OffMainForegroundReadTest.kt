@@ -95,7 +95,7 @@ class OffMainForegroundReadTest {
         assertEquals("the read must run off main", "fake-io", readThread.get())
         assertTrue(
             "work posted to main must run while system_server is slow: on the phone that work was " +
-                "KaizenMonitorService.onStartCommand, owed a startForeground within the deadline",
+                "NudgeMonitorService.onStartCommand, owed a startForeground within the deadline",
             mainAnswersWithin(1_000)
         )
         assertEquals("nothing is acted on before the read returns", null, actedOn.get())
