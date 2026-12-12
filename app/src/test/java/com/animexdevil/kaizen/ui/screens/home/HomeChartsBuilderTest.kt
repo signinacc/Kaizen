@@ -1,6 +1,7 @@
 package com.animexdevil.kaizen.ui.screens.home
 
 import com.animexdevil.kaizen.domain.engine.TimeTracker
+import com.animexdevil.kaizen.domain.usage.AppUsageCategory
 import com.animexdevil.kaizen.testing.aUsageEvent
 import com.animexdevil.kaizen.ui.screens.stats.StatsCalculator
 import org.junit.Assert.assertEquals
@@ -43,6 +44,25 @@ class HomeChartsBuilderTest {
 
         assertEquals(7, charts.weeklyScreenTime.size)
         assertEquals(7, charts.weeklyTrend.size)
+    }
+
+    @Test
+    fun `daily screen-time bars are stacked by the assigned app categories`() {
+        val todayStart = timeTracker.startOfToday()
+        val charts = builder.build(
+            weeklyTotals = List(7) { 100L },
+            weekEvents = emptyList(),
+            todayStartMs = todayStart,
+            weeklyAppUsage = List(7) { mapOf("study" to 60L, "social" to 30L, "other" to 10L) },
+            categoriesByPackage = mapOf(
+                "study" to AppUsageCategory.PRODUCTIVE,
+                "social" to AppUsageCategory.DISTRACTION
+            )
+        )
+
+        assertEquals(60L, charts.weeklyCategoryTime.last().productiveMs)
+        assertEquals(30L, charts.weeklyCategoryTime.last().distractionMs)
+        assertEquals(10L, charts.weeklyCategoryTime.last().otherMs)
     }
 
     @Test

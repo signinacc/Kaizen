@@ -21,6 +21,7 @@ import com.animexdevil.kaizen.ui.screens.home.HomeUiState
 import com.animexdevil.kaizen.ui.screens.home.NukeSummary
 import com.animexdevil.kaizen.ui.screens.home.TopBlockedApp
 import com.animexdevil.kaizen.ui.screens.nuke.NukeUiState
+import com.animexdevil.kaizen.ui.screens.stats.charts.CategoryDayData
 import com.animexdevil.kaizen.ui.screens.stats.charts.DayData
 import com.animexdevil.kaizen.ui.screens.stats.charts.TrendDay
 
@@ -89,6 +90,14 @@ internal object GalleryFixtures {
             hasUsagePermission = true,
             charts = HomeCharts(
                 weeklyScreenTime = screenTime,
+                weeklyCategoryTime = screenTime.mapIndexed { index, day ->
+                    CategoryDayData(
+                        label = day.label,
+                        productiveMs = day.totalMs * (30 + index * 2) / 100,
+                        distractionMs = day.totalMs * (42 - index) / 100,
+                        otherMs = day.totalMs - day.totalMs * (30 + index * 2) / 100 - day.totalMs * (42 - index) / 100
+                    )
+                },
                 weeklyTrend = trend,
                 weekTotalMs = screenTime.sumOf { it.totalMs },
                 weekBlocked = trend.sumOf { it.blockedCount },

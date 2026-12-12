@@ -67,6 +67,7 @@ class NudgePreferences internal constructor(
         val YOUTUBE_STUDY_VIDEOS = stringSetPreferencesKey("youtube_study_video_ids")
         val YOUTUBE_STUDY_PLAYLISTS = stringSetPreferencesKey("youtube_study_playlist_ids")
         val YOUTUBE_STUDY_MODE_ENABLED = booleanPreferencesKey("youtube_study_mode_enabled")
+        val YOUTUBE_STUDY_MODE_UNTIL = longPreferencesKey("youtube_study_mode_until")
         val APP_USAGE_CATEGORIES = stringSetPreferencesKey("app_usage_categories")
         val FOCUS_SESSION_START_TIME = longPreferencesKey("focus_session_start_time")
         val FOCUS_SESSION_END_TIME = longPreferencesKey("focus_session_end_time")
@@ -295,6 +296,7 @@ class NudgePreferences internal constructor(
 
     suspend fun endFocusSession() {
         dataStore.edit { prefs ->
+            expireStudyAllowlistWithFocusSession(prefs)
             prefs.remove(Keys.FOCUS_SESSION_START_TIME)
             prefs.remove(Keys.FOCUS_SESSION_END_TIME)
             prefs.remove(Keys.FOCUS_SESSION_PACKAGES)
@@ -305,10 +307,20 @@ class NudgePreferences internal constructor(
         dataStore.edit { prefs ->
             val end = prefs[Keys.FOCUS_SESSION_END_TIME]
             if (end != null && end <= nowMillis) {
+                expireStudyAllowlistWithFocusSession(prefs)
                 prefs.remove(Keys.FOCUS_SESSION_START_TIME)
                 prefs.remove(Keys.FOCUS_SESSION_END_TIME)
                 prefs.remove(Keys.FOCUS_SESSION_PACKAGES)
             }
+        }
+    }
+
+    /** Ending a timed study session must close its temporary YouTube exception too. */
+    private fun expireStudyAllowlistWithFocusSession(prefs: MutablePreferences) {
+        val focusEnd = prefs[Keys.FOCUS_SESSION_END_TIME]
+        if (focusEnd != null && prefs[Keys.YOUTUBE_STUDY_MODE_UNTIL] == focusEnd) {
+            prefs[Keys.YOUTUBE_STUDY_MODE_ENABLED] = false
+            prefs.remove(Keys.YOUTUBE_STUDY_MODE_UNTIL)
         }
     }
 
@@ -334,11 +346,48 @@ class NudgePreferences internal constructor(
 
     /** Video and playlist IDs explicitly approved for focus/study playback; device-local only. */
     val isYouTubeStudyModeEnabled: Flow<Boolean> = dataStore.data
-        .map { it[Keys.YOUTUBE_STUDY_MODE_ENABLED] ?: false }
+        .map { prefs ->
+            val until = prefs[Keys.YOUTUBE_STUDY_MODE_UNTIL]
+            (prefs[Keys.YOUTUBE_STUDY_MODE_ENABLED] ?: false) &&
+                (until == null || until > System.currentTimeMillis())
+        }
+        .distinctUntilChanged()
+
+    /** End time for a timed Study Mode session; null when it is manual or off. */
+    val youtubeStudyModeUntilMillis: Flow<Long?> = dataStore.data
+        .map { prefs ->
+            val until = prefs[Keys.YOUTUBE_STUDY_MODE_UNTIL]
+            until?.takeIf {
+                (prefs[Keys.YOUTUBE_STUDY_MODE_ENABLED] ?: false) && it > System.currentTimeMillis()
+            }
+        }
         .distinctUntilChanged()
 
     suspend fun setYouTubeStudyModeEnabled(enabled: Boolean) {
-        dataStore.edit { it[Keys.YOUTUBE_STUDY_MODE_ENABLED] = enabled }
+        dataStore.edit {
+            it[Keys.YOUTUBE_STUDY_MODE_ENABLED] = enabled
+            // Manual Settings control deliberately clears a timer so toggling is explicit.
+            it.remove(Keys.YOUTUBE_STUDY_MODE_UNTIL)
+        }
+    }
+
+    /**
+     * Start Focus-list blocking and temporarily enable the user's explicit YouTube study list
+     * as one atomic local settings change. The same deadline closes both together.
+     */
+    suspend fun startTimedStudySession(startTimeMillis: Long, endTimeMillis: Long, packages: Set<String>) {
+        require(startTimeMillis > 0L && endTimeMillis > startTimeMillis)
+        require(endTimeMillis - startTimeMillis in
+            FocusSession.MIN_MINUTES * 60_000L..FocusSession.MAX_MINUTES * 60_000L
+        )
+        require(packages.isNotEmpty())
+        dataStore.edit { prefs ->
+            prefs[Keys.FOCUS_SESSION_START_TIME] = startTimeMillis
+            prefs[Keys.FOCUS_SESSION_END_TIME] = endTimeMillis
+            prefs[Keys.FOCUS_SESSION_PACKAGES] = packages
+            prefs[Keys.YOUTUBE_STUDY_MODE_ENABLED] = true
+            prefs[Keys.YOUTUBE_STUDY_MODE_UNTIL] = endTimeMillis
+        }
     }
 
     val youtubeStudyVideoIds: Flow<Set<String>> = dataStore.data

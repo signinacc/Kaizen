@@ -42,15 +42,15 @@ internal fun YouTubeStudyWhitelistSection(
     var error by remember { mutableStateOf(false) }
 
     Text(
-        "YouTube study list",
+        "Study Mode · YouTube list",
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         color = MaterialTheme.colorScheme.primary
     )
     ListItem(
-        headlineContent = { Text("Enable YouTube study rules") },
-        supportingContent = { Text("When enabled, listed videos and playlists can pass matching website block rules. Turn this off outside a study session.") },
+        headlineContent = { Text("Allow saved study videos") },
+        supportingContent = { Text("Saved videos and playlists can pass matching browser rules while this is on. The timed Study Mode card switches it off when the session ends.") },
         leadingContent = { Icon(Icons.Outlined.School, contentDescription = null) },
         trailingContent = {
             Switch(checked = enabled, onCheckedChange = { turnOn ->

@@ -3,9 +3,12 @@
     <style name="Theme.Kaizen" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:colorAccent">#66735B</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
         <item name="android:statusBarColor">#FBF7EE</item>
         <item name="android:navigationBarColor">#FBF7EE</item>
+        <item name="android:windowBackground">#FBF7EE</item>
     </style>
+    <style name="Theme.Kaizen.Splash" parent="@style/Theme.Kaizen" />
     <style name="Theme.Kaizen.Overlay" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowIsTranslucent">false</item>
         <item name="android:windowBackground">#FBF7EE</item>

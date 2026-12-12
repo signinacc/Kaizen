@@ -25,6 +25,7 @@ import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.QueryStats
 import androidx.compose.material3.Button
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import com.animexdevil.kaizen.R
@@ -119,9 +120,12 @@ private fun WelcomePage() {
         verticalArrangement = Arrangement.Center
     ) {
         Image(
-            painter = painterResource(R.drawable.kaizen_wordmark),
-            contentDescription = "Kaizen",
-            modifier = Modifier.fillMaxWidth().height(132.dp),
+            painter = painterResource(
+                if (isSystemInDarkTheme()) R.drawable.kaizen_brand_wordmark_dark
+                else R.drawable.kaizen_brand_wordmark_light
+            ),
+            contentDescription = "Kaizen logo",
+            modifier = Modifier.fillMaxWidth().height(104.dp),
             contentScale = ContentScale.Fit
         )
         Spacer(Modifier.height(20.dp))

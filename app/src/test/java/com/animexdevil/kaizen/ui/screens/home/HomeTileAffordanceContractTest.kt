@@ -66,10 +66,11 @@ class HomeTileAffordanceContractTest {
         }.toList()
 
     @Test
-    fun `the dashboard still has its six tiles`() {
-        // If this number changes, the cases below are checking a different screen than the
-        // one the report was about — deliberate or not, look at them again.
-        assertEquals(6, statCardCallSites().size)
+    fun `the dashboard keeps only screen-time and active-app stat tiles`() {
+        assertEquals(2, statCardCallSites().size)
+        assertFalse(homeScreen.contains("Temptation patterns"))
+        assertFalse(homeScreen.contains("Your willpower"))
+        assertFalse(homeScreen.contains("Walked Away"))
     }
 
     /**
@@ -122,11 +123,9 @@ class HomeTileAffordanceContractTest {
             )
         }
 
-        assertTrue(
-            "The Interventions and Willpower tiles must both carry a label.",
-            labelsByDestination.containsKey("onNavigateToInterventions") &&
-                labelsByDestination.containsKey("onNavigateToWillpower")
-        )
+        assertEquals(setOf("onNavigateToStats", "onNavigateToApps"), labelsByDestination.keys)
+        assertFalse(homeScreen.contains("title = \"Manage Apps\""))
+        assertFalse(homeScreen.contains("title = \"Usage Stats\""))
     }
 
     /** Every navigating tile announces its action to TalkBack, not just to sighted users. */

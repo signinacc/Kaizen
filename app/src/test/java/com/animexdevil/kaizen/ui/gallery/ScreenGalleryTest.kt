@@ -222,7 +222,6 @@ class ScreenGalleryTest {
             onNavigateToApps = {},
             onNavigateToStats = {},
             onNavigateToSettings = {},
-            onNavigateToWillpower = {},
             onNavigateToInterventions = {},
             onNavigateToAppDetail = {},
             onNavigateToNuke = {},

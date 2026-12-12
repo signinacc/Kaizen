@@ -3,7 +3,6 @@ package com.animexdevil.kaizen.ui.screens.stats
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,7 +43,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -62,7 +60,8 @@ import kotlinx.coroutines.launch
 import com.animexdevil.kaizen.ui.screens.stats.charts.BlockedTrendChart
 import com.animexdevil.kaizen.ui.screens.stats.charts.HourlyHeatmap
 import com.animexdevil.kaizen.ui.screens.stats.charts.StreakCounter
-import com.animexdevil.kaizen.ui.screens.stats.charts.WeeklyBarChart
+import com.animexdevil.kaizen.ui.screens.stats.charts.CategoryDayData
+import com.animexdevil.kaizen.ui.screens.stats.charts.WeeklyCategoryBarChart
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,6 +77,20 @@ fun StatsScreen(
     val preferences = remember(context) { NudgePreferences(context.applicationContext) }
     val appCategories by preferences.appUsageCategories.collectAsStateWithLifecycle(initialValue = emptyMap())
     val categoryScope = rememberCoroutineScope()
+    val categoryDays = remember(state.weeklyAppUsage, state.weeklyData, appCategories) {
+        state.weeklyData.mapIndexed { index, day ->
+            val totals = categoryUsageTotals(
+                durationsByPackage = state.weeklyAppUsage.getOrElse(index) { emptyMap() },
+                categoriesByPackage = appCategories
+            ).associateBy { it.category }
+            CategoryDayData(
+                label = day.label,
+                productiveMs = totals[AppUsageCategory.PRODUCTIVE]?.durationMs ?: 0L,
+                distractionMs = totals[AppUsageCategory.DISTRACTION]?.durationMs ?: 0L,
+                otherMs = totals[AppUsageCategory.OTHER]?.durationMs ?: 0L
+            )
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -201,10 +214,10 @@ fun StatsScreen(
             item {
                 InsightSection(
                     title = "Screen time",
-                    subtitle = "${state.weekRangeLabel} · tap a bar to see that day"
+                    subtitle = "${state.weekRangeLabel} · ${state.weekAverageFormatted}/day avg · ${state.weekChangeText}"
                 ) {
-                    WeeklyBarChart(
-                        days = state.weeklyData,
+                    WeeklyCategoryBarChart(
+                        days = categoryDays,
                         selectedIndex = state.selectedDayIndex,
                         onSelectDay = viewModel::selectDay,
                         modifier = Modifier.padding(horizontal = 4.dp)
@@ -245,14 +258,6 @@ fun StatsScreen(
             }
 
             if (state.appStats.isNotEmpty()) {
-                item {
-                    ProductivitySummary(
-                        appStats = state.appStats,
-                        categories = appCategories,
-                        dayLabel = state.dateLabel,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-                    )
-                }
                 item {
                     Text(
                         "App usage · ${state.dateLabel}",
@@ -506,67 +511,6 @@ private fun InsightEntryCard(
             )
         }
     }
-}
-
-@Composable
-private fun ProductivitySummary(
-    appStats: List<AppUsageStat>,
-    categories: Map<String, AppUsageCategory>,
-    dayLabel: String,
-    modifier: Modifier = Modifier
-) {
-    val totals = categoryUsageTotals(
-        durationsByPackage = appStats.associate { it.packageName to it.durationMs },
-        categoriesByPackage = categories
-    )
-    val colors = mapOf(
-        AppUsageCategory.PRODUCTIVE to androidx.compose.ui.graphics.Color(0xFF2E7D5B),
-        AppUsageCategory.DISTRACTION to androidx.compose.ui.graphics.Color(0xFFC66E45),
-        AppUsageCategory.OTHER to androidx.compose.ui.graphics.Color(0xFF8C7A6B)
-    )
-    val totalMs = totals.sumOf { it.durationMs }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Productivity split · $dayLabel", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            totals.filter { it.durationMs > 0 }.forEach { total ->
-                Box(
-                    Modifier.weight(total.share.coerceAtLeast(0.001f))
-                        .height(12.dp)
-                        .background(colors.getValue(total.category), RoundedCornerShape(50))
-                )
-            }
-            if (totalMs == 0L) {
-                Box(Modifier.fillMaxWidth().height(12.dp).background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(50)))
-            }
-        }
-        totals.forEach { total ->
-            val label = when (total.category) {
-                AppUsageCategory.PRODUCTIVE -> "Productive"
-                AppUsageCategory.DISTRACTION -> "Distractions"
-                AppUsageCategory.OTHER -> "Others"
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(label, color = colors.getValue(total.category), style = MaterialTheme.typography.bodySmall)
-                Text("${formatCategoryDuration(total.durationMs)} · ${(total.share * 100).toInt()}%", style = MaterialTheme.typography.bodySmall)
-            }
-        }
-        if (totalMs > 0L) {
-            val productiveShare = totals.first { it.category == AppUsageCategory.PRODUCTIVE }.share
-            Text(
-                if (productiveShare >= 0.5f) "Most tracked time on $dayLabel was productive."
-                else "Assign your apps to make this summary more useful.",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}
-
-private fun formatCategoryDuration(ms: Long): String {
-    val minutes = ms.coerceAtLeast(0L) / 60_000L
-    val hours = minutes / 60L
-    val remainder = minutes % 60L
-    return if (hours > 0L) "${hours}h ${remainder}m" else "${remainder}m"
 }
 
 @Composable

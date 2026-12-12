@@ -2,7 +2,9 @@ package com.animexdevil.kaizen.ui.screens.home
 
 import android.content.Intent
 import android.provider.Settings
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,13 +20,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.BarChart
-import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -41,17 +39,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.animexdevil.kaizen.R
 import com.animexdevil.kaizen.ui.components.StrictModeChallengeHost
 import com.animexdevil.kaizen.ui.components.qaTag
 import com.animexdevil.kaizen.ui.nuke.NukeUnlockHost
 import com.animexdevil.kaizen.ui.screens.stats.charts.BlockedTrendChart
-import com.animexdevil.kaizen.ui.screens.stats.charts.WeeklyBarChart
+import com.animexdevil.kaizen.ui.screens.stats.charts.WeeklyCategoryBarChart
 import com.animexdevil.kaizen.ui.testtags.UiTags
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -61,7 +62,6 @@ fun HomeScreen(
     onNavigateToApps: () -> Unit,
     onNavigateToStats: () -> Unit,
     onNavigateToSettings: () -> Unit,
-    onNavigateToWillpower: () -> Unit = {},
     onNavigateToInterventions: () -> Unit = {},
     onNavigateToAppDetail: (String) -> Unit = {},
     onNavigateToNuke: () -> Unit = {},
@@ -72,6 +72,10 @@ fun HomeScreen(
     val nukeSummary by viewModel.nukeSummary.collectAsStateWithLifecycle()
     val lockCard by viewModel.lockCard.collectAsStateWithLifecycle()
     val nukeUnlock by viewModel.nukeUnlock.collectAsStateWithLifecycle()
+    val studyModeEnabled by viewModel.studyModeEnabled.collectAsStateWithLifecycle()
+    val studyModeUntilMillis by viewModel.studyModeUntilMillis.collectAsStateWithLifecycle()
+    val studyLinksCount by viewModel.studyLinksCount.collectAsStateWithLifecycle()
+    val studyModeNeedsApps by viewModel.studyModeNeedsApps.collectAsStateWithLifecycle()
 
     StrictModeChallengeHost(
         challenge = challenge,
@@ -96,11 +100,16 @@ fun HomeScreen(
         onNavigateToApps = onNavigateToApps,
         onNavigateToStats = onNavigateToStats,
         onNavigateToSettings = onNavigateToSettings,
-        onNavigateToWillpower = onNavigateToWillpower,
         onNavigateToInterventions = onNavigateToInterventions,
         onNavigateToAppDetail = onNavigateToAppDetail,
         onNavigateToNuke = onNavigateToNuke,
-        onOpenAllAppsRule = onOpenAllAppsRule
+        onOpenAllAppsRule = onOpenAllAppsRule,
+        studyModeEnabled = studyModeEnabled,
+        studyModeUntilMillis = studyModeUntilMillis,
+        studyLinksCount = studyLinksCount,
+        studyModeNeedsApps = studyModeNeedsApps,
+        onStartStudyTimer = viewModel::startStudyTimer,
+        onEndStudyTimer = viewModel::endStudyTimer
     )
 }
 
@@ -118,11 +127,16 @@ fun HomeContent(
     onNavigateToApps: () -> Unit,
     onNavigateToStats: () -> Unit,
     onNavigateToSettings: () -> Unit,
-    onNavigateToWillpower: () -> Unit,
     onNavigateToInterventions: () -> Unit,
     onNavigateToAppDetail: (String) -> Unit,
     onNavigateToNuke: () -> Unit,
-    onOpenAllAppsRule: (Long) -> Unit
+    onOpenAllAppsRule: (Long) -> Unit,
+    studyModeEnabled: Boolean = false,
+    studyModeUntilMillis: Long? = null,
+    studyLinksCount: Int = 0,
+    studyModeNeedsApps: Boolean = false,
+    onStartStudyTimer: (Int) -> Unit = {},
+    onEndStudyTimer: () -> Unit = {}
 ) {
     val context = LocalContext.current
 
@@ -130,10 +144,14 @@ fun HomeContent(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        "Kaizen",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.SemiBold
+                    Image(
+                        painter = painterResource(
+                            if (isSystemInDarkTheme()) R.drawable.kaizen_brand_wordmark_dark
+                            else R.drawable.kaizen_brand_wordmark_light
+                        ),
+                        contentDescription = "Kaizen",
+                        modifier = Modifier.width(148.dp).height(42.dp),
+                        contentScale = ContentScale.Fit
                     )
                 },
                 actions = {
@@ -194,6 +212,17 @@ fun HomeContent(
                 )
             }
 
+            StudyModeCard(
+                enabled = studyModeEnabled,
+                untilMillis = studyModeUntilMillis,
+                linksCount = studyLinksCount,
+                needsApps = studyModeNeedsApps,
+                onStartTimer = onStartStudyTimer,
+                onEndTimer = onEndStudyTimer,
+                onChooseApps = onNavigateToNuke,
+                onEditStudyList = onNavigateToSettings
+            )
+
             NukeCard(
                 summary = nukeSummary,
                 onClick = onNavigateToNuke
@@ -206,6 +235,8 @@ fun HomeContent(
             WeekAtAGlanceCard(
                 charts = state.charts,
                 weekTotalFormatted = state.weekTotalFormatted,
+                weekAverageFormatted = state.weekAverageFormatted,
+                weekChangeText = state.weekChangeText,
                 hasUsagePermission = state.hasUsagePermission,
                 onClick = onNavigateToStats
             )
@@ -216,75 +247,12 @@ fun HomeContent(
                 onNavigateToAppDetail = onNavigateToAppDetail
             )
 
-            SectionHeader(
-                title = "Today",
-                // Said once, on the first section only. Repeating it over "All Time" reads as
-                // noise, and by then the chevrons have already taught the pattern.
-                hint = "Tap a tile for charts"
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                StatCard(
-                    icon = Icons.Outlined.Block,
-                    label = "Blocked",
-                    value = state.blockedCountToday.toString(),
-                    modifier = Modifier.weight(1f),
-                    action = TileAction("Temptation patterns", onNavigateToInterventions)
-                )
-                StatCard(
-                    icon = Icons.Outlined.ThumbUp,
-                    label = "Walked Away",
-                    value = state.changedMindCountToday.toString(),
-                    modifier = Modifier.weight(1f),
-                    action = TileAction("Your willpower", onNavigateToWillpower)
-                )
-            }
-
-            SectionHeader(title = "All Time")
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                StatCard(
-                    icon = Icons.Outlined.Block,
-                    label = "Blocked",
-                    value = state.allTimeBlockedCount.toString(),
-                    modifier = Modifier.weight(1f),
-                    action = TileAction("Temptation patterns", onNavigateToInterventions)
-                )
-                StatCard(
-                    icon = Icons.Outlined.ThumbUp,
-                    label = "Walked Away",
-                    value = state.allTimeChangedMindCount.toString(),
-                    modifier = Modifier.weight(1f),
-                    action = TileAction("Your willpower", onNavigateToWillpower)
-                )
-            }
-
             Spacer(Modifier.height(8.dp))
 
             Text(
                 "Quick Actions",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Medium
-            )
-
-            NavCard(
-                icon = Icons.Outlined.Apps,
-                title = "Manage Apps",
-                subtitle = "Configure block rules per app",
-                onClick = onNavigateToApps
-            )
-
-            NavCard(
-                icon = Icons.Outlined.BarChart,
-                title = "Usage Stats",
-                subtitle = "See how you spend your time",
-                onClick = onNavigateToStats
             )
 
             NavCard(
@@ -311,6 +279,8 @@ fun HomeContent(
 private fun WeekAtAGlanceCard(
     charts: HomeCharts,
     weekTotalFormatted: String,
+    weekAverageFormatted: String,
+    weekChangeText: String,
     hasUsagePermission: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -358,9 +328,17 @@ private fun WeekAtAGlanceCard(
                 return@Column
             }
 
-            Spacer(Modifier.height(12.dp))
-            WeeklyBarChart(
-                days = charts.weeklyScreenTime,
+            Spacer(Modifier.height(8.dp))
+            Text(
+                if (hasUsagePermission) "$weekAverageFormatted per day · $weekChangeText" else "Usage access needed for screen-time trends",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(8.dp))
+            WeeklyCategoryBarChart(
+                days = charts.weeklyCategoryTime,
+                selectedIndex = -1,
+                onSelectDay = { onClick() },
                 chartHeight = 64.dp
             )
 

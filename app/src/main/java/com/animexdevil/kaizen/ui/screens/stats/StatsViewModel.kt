@@ -11,6 +11,7 @@ import com.animexdevil.kaizen.data.repository.UsageRepository
 import com.animexdevil.kaizen.di.IoDispatcher
 import com.animexdevil.kaizen.domain.engine.TimeTracker
 import com.animexdevil.kaizen.domain.usage.WeeklyUsage
+import com.animexdevil.kaizen.domain.usage.weeklyChangeText
 import com.animexdevil.kaizen.ui.screens.stats.charts.DayData
 import com.animexdevil.kaizen.ui.screens.stats.charts.TrendDay
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -62,6 +63,12 @@ data class StatsUiState(
     val canGoForward: Boolean = false,
     /** Screen time across the whole 7-bar window, already formatted. */
     val weekTotalFormatted: String = "0s",
+    /** Mean daily screen time for that same seven-day window. */
+    val weekAverageFormatted: String = "0s",
+    /** Comparison with the immediately preceding seven-day window. */
+    val weekChangeText: String = "No previous-week baseline",
+    /** Per-day app totals used to color each screen-time bar by the user's categories. */
+    val weeklyAppUsage: List<Map<String, Long>> = emptyList(),
     /** Nudge counts for the SELECTED day — the numbers a tapped bar has to move. */
     val selectedDayBlocked: Int = 0,
     val selectedDayWalkedAway: Int = 0
@@ -137,6 +144,16 @@ class StatsViewModel @Inject constructor(
             }
         }
 
+    /** Prior seven-day baseline; historic windows are read once, not polled. */
+    private val previousWeekUsageFlow = _selection
+        .map { it.weekEnd.minusDays(7) }
+        .distinctUntilChanged()
+        .flatMapLatest { previousWeekEnd ->
+            polled(isLive = false, dispatcher = ioDispatcher) {
+                screenTimeProvider.getWeeklyUsage(previousWeekEnd.toEpochMs())
+            }.map { it.dailyTotals().sum() }
+        }
+
     /**
      * The hourly heatmap for the SELECTED day — the one day-scoped read that remains, because a
      * within-day breakdown is a different question from a per-day total and 7x24 buckets are not
@@ -160,15 +177,17 @@ class StatsViewModel @Inject constructor(
     val uiState: StateFlow<StatsUiState> = combine(
         weekEventsFlow,
         weeklyUsageFlow,
+        previousWeekUsageFlow,
         hourlyFlow,
         _selection
-    ) { weekEvents, weeklyUsage, hourlyMs, selection ->
-        buildUiState(weekEvents, weeklyUsage, hourlyMs, selection)
+    ) { weekEvents, weeklyUsage, previousWeekTotalMs, hourlyMs, selection ->
+        buildUiState(weekEvents, weeklyUsage, previousWeekTotalMs, hourlyMs, selection)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), StatsUiState())
 
     private suspend fun buildUiState(
         weekEvents: List<UsageEvent>,
         weeklyUsage: WeeklyUsage,
+        previousWeekTotalMs: Long,
         hourlyMs: List<Long>,
         selection: StatsDaySelection
     ): StatsUiState {
@@ -187,6 +206,8 @@ class StatsViewModel @Inject constructor(
         val loadedWeekStart = weeklyUsage.firstDayStartMs.toLocalDate()
         val dayPerApp = weeklyUsage.perAppOn(dayStartMs)
         val weeklyTotals = weeklyUsage.dailyTotals()
+        val weekTotalMs = weeklyTotals.sum()
+        val weekChangeText = weeklyChangeText(weekTotalMs, previousWeekTotalMs)
 
         val byPackage = dayPerApp.entries.sortedByDescending { it.value }
         val maxMs = byPackage.maxOfOrNull { it.value } ?: 1L
@@ -222,7 +243,10 @@ class StatsViewModel @Inject constructor(
             selectedDayIndex = selection.selectedIndex,
             weekRangeLabel = StatsDateLabels.range(loadedWeekStart, loadedWeekEnd, today),
             canGoForward = selection.canGoForward(today),
-            weekTotalFormatted = timeTracker.formatDuration(weeklyTotals.sum()),
+            weekTotalFormatted = timeTracker.formatDuration(weekTotalMs),
+            weekAverageFormatted = formatDayTotal(weekTotalMs / StatsDaySelection.WINDOW_DAYS, timeTracker),
+            weekChangeText = weekChangeText,
+            weeklyAppUsage = (0 until weeklyUsage.days).map(weeklyUsage::perApp),
             // Confrontations shown, not rows written: the walk-away row below carries
             // `wasBlocked` too, and counting it here would show every walk-away twice.
             selectedDayBlocked = selectedDayEvents.count { it.isShownConfrontation },

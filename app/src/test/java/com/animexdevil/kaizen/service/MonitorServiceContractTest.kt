@@ -134,9 +134,8 @@ class MonitorServiceContractTest {
      * for hours), the handoff is gated on `isDegraded` rather than on any single cause, and the
      * recovery prompt is still a notification rather than an Activity this service launches.
      *
-     * The deep link deliberately goes to Nudge's own Settings screen instead of straight to the
-     * system accessibility list: that screen carries the Play-mandated prominent-disclosure dialog,
-     * and this app has been rejected on that gate once already (`docs/play-store.md`).
+     * Accessibility faults open Android's Accessibility settings directly, because sending a user
+     * whose service is off to the app itself did not give them a way to turn it back on.
      */
     @Test
     fun `a degraded state reaches the user on a higher-importance channel`() {
@@ -167,11 +166,14 @@ class MonitorServiceContractTest {
                 "service launches",
             notifier.contains("PendingIntent.getActivity(")
         )
-        assertFalse(
-            "the alert must not deep-link straight into the system accessibility list: the " +
-                "re-grant flow has to pass Kaizen's own Settings screen, which carries the " +
-                "Play-mandated prominent disclosure (docs/play-store.md, rejected there once)",
-            notifier.contains("ACTION_ACCESSIBILITY_SETTINGS")
+        assertTrue(
+            "accessibility faults must open Android's Accessibility settings directly so a tap " +
+                "can actually restore blocking",
+            notifier.contains("Settings.ACTION_ACCESSIBILITY_SETTINGS")
+        )
+        assertTrue(
+            "non-accessibility recovery faults should still route through Kaizen's Settings screen",
+            notifier.contains("MainActivity.EXTRA_OPEN_SETTINGS")
         )
     }
 

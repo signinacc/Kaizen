@@ -32,18 +32,24 @@ internal val LightColors = lightColorScheme(
 )
 
 internal val DarkColors = darkColorScheme(
+    // Mid-dark olive and warm stone: intentionally softer than pure black, with muted
+    // sage/terracotta accents that stay legible without turning the screen neon.
     primary = Color(0xFFB7C5A6),
-    onPrimary = Color(0xFF26311F),
-    primaryContainer = Color(0xFF3D4A34),
-    secondary = Color(0xFFE3A07F),
-    onSecondary = Color(0xFF482716),
-    tertiary = Color(0xFFD5BDAA),
-    background = Color(0xFF1E1A16),
-    onBackground = Color(0xFFF2E8D9),
-    surface = Color(0xFF1E1A16),
-    onSurface = Color(0xFFF2E8D9),
-    surfaceVariant = Color(0xFF393129),
-    onSurfaceVariant = Color(0xFFD2C2B1),
+    onPrimary = Color(0xFF252923),
+    primaryContainer = Color(0xFF46513F),
+    onPrimaryContainer = Color(0xFFE9ECDD),
+    secondary = Color(0xFFD59170),
+    onSecondary = Color(0xFF30231D),
+    tertiary = Color(0xFFC1AD96),
+    background = Color(0xFF252923),
+    onBackground = Color(0xFFF0EBDD),
+    surface = Color(0xFF2D322B),
+    onSurface = Color(0xFFF0EBDD),
+    surfaceVariant = Color(0xFF3A4038),
+    onSurfaceVariant = Color(0xFFD0D1C5),
+    error = Color(0xFFE39A8A),
+    errorContainer = Color(0xFF57352F),
+    onErrorContainer = Color(0xFFFFE6DE),
 )
 
 @Composable

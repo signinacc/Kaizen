@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Kaizen.Splash" parent="@style/Theme.Kaizen">
+        <item name="android:windowSplashScreenBackground">#FBF7EE</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/kaizen_splash_icon</item>
+    </style>
+</resources>

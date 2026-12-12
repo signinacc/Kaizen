@@ -18,7 +18,7 @@
     <string name="protection_alert_channel_name">Protection alerts</string>
     <string name="protection_alert_channel_description">Tells you if blocking stops working</string>
     <string name="protection_alert_accessibility_title">Kaizen has stopped blocking</string>
-    <string name="protection_alert_accessibility_body">Kaizen\'s accessibility permission is off, so apps are not being blocked. Tap to turn it back on.</string>
+    <string name="protection_alert_accessibility_body">Accessibility access is off, so Kaizen cannot block apps. Tap to open Accessibility settings and turn it back on.</string>
     <!-- The "enabled but dead" case. Android leaves the switch showing ON after it kills an
          accessibility service and never restarts it, so "turn it on" would read as nonsense here.
          Off-and-on-again is genuinely the only user-accessible recovery (AOSP clears its crashed

@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.animexdevil.kaizen.MainActivity
@@ -65,7 +66,7 @@ object ProtectionAlertNotifier {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setAutoCancel(true)
-            .setContentIntent(settingsIntent(context))
+            .setContentIntent(settingsIntent(context, fault))
             .build()
 
         // POST_NOTIFICATIONS is declared, but on Android 13+ it is a runtime grant the user can
@@ -85,27 +86,26 @@ object ProtectionAlertNotifier {
     }
 
     /**
-     * Tapping the alert lands in Nudge's own Settings screen, not straight in the system
-     * accessibility list. That screen is where the permission row and the Play-mandated prominent
-     * disclosure dialog live (`docs/play-store.md` — this app has been rejected once on that
-     * gate), so routing through it keeps the re-grant flow the one Google reviewed.
-     *
-     * For [ProtectionFault.MONITOR_START_BLOCKED] that destination is also the CURE, not only the
-     * explanation. Landing here brings `MainActivity` to the foreground, and a visible Activity is
-     * an allowed foreground-service start on every API level where the background start is
-     * refused, so `MainActivity.retryRefusedServiceStartOnResume` restarts the service the moment
-     * this notification is tapped, whatever the user then does about the permission. That is a
-     * designed property of the pair, not a coincidence: neither the tap target nor that observer
-     * may be changed without the other.
+     * Accessibility faults go straight to Android's Accessibility settings so the user can
+     * immediately re-enable the service. Other protection faults still open Kaizen's Settings
+     * screen, where their recovery steps and permission rows are explained.
      */
-    private fun settingsIntent(context: Context): PendingIntent {
-        val intent = Intent(context, MainActivity::class.java).apply {
-            putExtra(MainActivity.EXTRA_OPEN_SETTINGS, true)
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+    private fun settingsIntent(context: Context, fault: ProtectionFault): PendingIntent {
+        val needsAccessibilitySettings = fault == ProtectionFault.ACCESSIBILITY_DISABLED ||
+            fault == ProtectionFault.ACCESSIBILITY_CRASHED
+        val intent = if (needsAccessibilitySettings) {
+            Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+        } else {
+            Intent(context, MainActivity::class.java).apply {
+                putExtra(MainActivity.EXTRA_OPEN_SETTINGS, true)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
         }
         return PendingIntent.getActivity(
             context,
-            /* requestCode = */ 1,
+            /* requestCode = */ fault.ordinal + 1,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )

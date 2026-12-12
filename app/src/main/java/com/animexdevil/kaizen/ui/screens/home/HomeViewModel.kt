@@ -22,7 +22,10 @@ import com.animexdevil.kaizen.domain.lock.ChallengeState
 import com.animexdevil.kaizen.domain.nuke.NukeClock
 import com.animexdevil.kaizen.domain.nuke.NukePolicy
 import com.animexdevil.kaizen.domain.nuke.NukeState
+import com.animexdevil.kaizen.domain.usage.FocusSession
+import com.animexdevil.kaizen.domain.usage.weeklyChangeText
 import com.animexdevil.kaizen.service.EssentialApps
+import com.animexdevil.kaizen.service.FocusTimerService
 import com.animexdevil.kaizen.ui.nuke.NukeGate
 import com.animexdevil.kaizen.ui.nuke.NukeUnlockState
 import com.animexdevil.kaizen.ui.lock.StrictModeGate
@@ -88,6 +91,8 @@ data class HomeUiState(
     /** The two mini charts on the dashboard. */
     val charts: HomeCharts = HomeCharts(),
     val weekTotalFormatted: String = "0s",
+    val weekAverageFormatted: String = "0s",
+    val weekChangeText: String = "No previous-week baseline",
     /** Apps that pulled hardest over the same 7 days the card above them charts. */
     val topBlocked: List<TopBlockedApp> = emptyList()
 )
@@ -176,6 +181,19 @@ class HomeViewModel @Inject constructor(
     ) { state, essentials -> NukeSummary.from(state, essentials) }
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), NukeSummary())
+
+    /** The user-managed YouTube list is only temporarily enabled by a timed Study Mode session. */
+    val studyModeEnabled: StateFlow<Boolean> = nudgePreferences.isYouTubeStudyModeEnabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+    val studyModeUntilMillis: StateFlow<Long?> = nudgePreferences.youtubeStudyModeUntilMillis
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+    val studyLinksCount: StateFlow<Int> = combine(
+        nudgePreferences.youtubeStudyVideoIds,
+        nudgePreferences.youtubeStudyPlaylistIds
+    ) { videos, playlists -> videos.size + playlists.size }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+    private val _studyModeNeedsApps = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val studyModeNeedsApps: StateFlow<Boolean> = _studyModeNeedsApps
 
     /**
      * The lock card (spec 3.8): the All apps rule blocking right now, or null. Its OWN flow, like
@@ -327,26 +345,32 @@ class HomeViewModel @Inject constructor(
      * tile reads today's cell out of the weekly value rather than issuing its own day query.
      * Two reads would be two chances to disagree on one screen, which is the bug this replaced.
      */
-    private val screenTimeFlow = dayStartFlow.flatMapLatest { dayStart ->
+    /** The preceding seven-day window is static until the local day changes; avoid polling it. */
+    private val previousWeekTotalFlow = dayStartFlow.flatMapLatest { dayStart ->
         flow {
-            while (true) {
-                val weeklyUsage = screenTimeProvider.getWeeklyUsage(dayStart)
-                emit(
-                    ScreenTimeSnapshot(
-                        dayStartMs = dayStart,
-                        hasPermission = screenTimeProvider.hasPermission(),
-                        todayMs = weeklyUsage.totalOn(dayStart),
-                        weeklyTotals = weeklyUsage.dailyTotals()
-                    )
-                )
-                delay(POLL_INTERVAL_MS)
-            }
+            val previousWeekEnd = timeTracker.startOfDayDaysBefore(dayStart, 7)
+            emit(screenTimeProvider.getWeeklyUsage(previousWeekEnd).dailyTotals().sum())
         }
     }.flowOn(ioDispatcher)
 
-    // Two `combine`s rather than one: `combine` is only typed up to five flows, and the split
-    // falls on the right seam anyway — everything above ticks with the clock, the top-blocked
-    // list ticks with the events.
+    private data class DashboardChartInput(
+        val screenTime: ScreenTimeSnapshot,
+        val weekEvents: WeekEventsSnapshot,
+        val previousWeekTotalMs: Long,
+        val categoriesByPackage: Map<String, com.animexdevil.kaizen.domain.usage.AppUsageCategory>
+    )
+
+    private val dashboardChartInputFlow = combine(
+        screenTimeFlow,
+        weekEventsFlow,
+        previousWeekTotalFlow,
+        nudgePreferences.appUsageCategories
+    ) { screenTime, weekEvents, previousWeekTotal, categories ->
+        DashboardChartInput(screenTime, weekEvents, previousWeekTotal, categories)
+    }
+
+    // The chart inputs move together, while the blocked-most rows remain on their own event-driven
+    // chain so a usage poll does not re-resolve PackageManager icons.
     val uiState: StateFlow<HomeUiState> = combine(
         nudgePreferences.isGlobalEnabled,
         // Apps covered by a rule that is on (direct or through a group), as the engine sees them.
@@ -360,13 +384,15 @@ class HomeViewModel @Inject constructor(
             activeAppsCount(rules, groups, members, launchable, essentials, browsers)
         },
         countsFlow,
-        screenTimeFlow,
-        weekEventsFlow
-    ) { enabled, activeAppCount, counts, screenTime, weekEvents ->
+        dashboardChartInputFlow
+    ) { enabled, activeAppCount, counts, input ->
+        val screenTime = input.screenTime
         val charts = homeChartsBuilder.build(
             weeklyTotals = screenTime.weeklyTotals,
-            weekEvents = weekEvents.events,
-            todayStartMs = screenTime.dayStartMs
+            weekEvents = input.weekEvents.events,
+            todayStartMs = screenTime.dayStartMs,
+            weeklyAppUsage = screenTime.weeklyPerApp,
+            categoriesByPackage = input.categoriesByPackage
         )
         HomeUiState(
             isGlobalEnabled = enabled,
@@ -378,7 +404,9 @@ class HomeViewModel @Inject constructor(
             allTimeChangedMindCount = counts.allTimeChangedMind,
             hasUsagePermission = screenTime.hasPermission,
             charts = charts,
-            weekTotalFormatted = timeTracker.formatDuration(charts.weekTotalMs)
+            weekTotalFormatted = timeTracker.formatDuration(charts.weekTotalMs),
+            weekAverageFormatted = formatDayTotal(charts.weekTotalMs / 7L, timeTracker),
+            weekChangeText = weeklyChangeText(charts.weekTotalMs, input.previousWeekTotalMs)
         )
     }.combine(topBlockedFlow) { state, topBlocked ->
         state.copy(topBlocked = topBlocked)
@@ -443,8 +471,39 @@ class HomeViewModel @Inject constructor(
         val dayStartMs: Long,
         val hasPermission: Boolean,
         val todayMs: Long,
-        val weeklyTotals: List<Long>
+        val weeklyTotals: List<Long>,
+        val weeklyPerApp: List<Map<String, Long>>
     )
+
+    /** Start a timed Study Mode block for the apps in the user's Focus/Nuke list. */
+    fun startStudyTimer(durationMinutes: Int) {
+        if (durationMinutes !in FocusSession.MIN_MINUTES..FocusSession.MAX_MINUTES) return
+        viewModelScope.launch {
+            val packages = nudgePreferences.nukeState.first().packages
+            if (packages.isEmpty()) {
+                _studyModeNeedsApps.value = true
+                return@launch
+            }
+            _studyModeNeedsApps.value = false
+            val start = System.currentTimeMillis()
+            val end = FocusSession.endTime(start, durationMinutes) ?: return@launch
+            strictModeGate.run("Enable the selected YouTube study list for this timed session") {
+                nudgePreferences.startTimedStudySession(start, end, packages)
+                FocusTimerService.start(context, start, end)
+            }
+        }
+    }
+
+    /** End the timer and its matching temporary YouTube allowlist together. */
+    fun endStudyTimer() {
+        viewModelScope.launch {
+            strictModeGate.run("End the Study Mode timer early") {
+                nudgePreferences.endFocusSession()
+                FocusTimerService.cancelExpiry(context)
+                FocusTimerService.stop(context)
+            }
+        }
+    }
 
     fun toggleGlobalEnabled() {
         viewModelScope.launch {

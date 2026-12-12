@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Kaizen" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#B7C5A6</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">#252923</item>
+        <item name="android:navigationBarColor">#252923</item>
+        <item name="android:windowBackground">#252923</item>
+    </style>
+    <style name="Theme.Kaizen.Splash" parent="@style/Theme.Kaizen" />
+    <style name="Theme.Kaizen.Overlay" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowBackground">#252923</item>
+        <item name="android:colorAccent">#B7C5A6</item>
+    </style>
+</resources>

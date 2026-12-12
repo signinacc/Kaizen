@@ -60,7 +60,6 @@ class ReadmeShots {
             onNavigateToApps = {},
             onNavigateToStats = {},
             onNavigateToSettings = {},
-            onNavigateToWillpower = {},
             onNavigateToInterventions = {},
             onNavigateToAppDetail = {},
             onNavigateToNuke = {},

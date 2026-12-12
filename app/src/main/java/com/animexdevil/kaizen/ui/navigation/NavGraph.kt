@@ -135,7 +135,6 @@ fun NudgeNavGraph(
                 onNavigateToApps = { navController.navigate(Screen.Apps.route) },
                 onNavigateToStats = { navController.navigate(Screen.Stats.route) },
                 onNavigateToSettings = { navController.navigate(Screen.Settings.route) },
-                onNavigateToWillpower = { navController.navigate(Screen.Willpower.route) },
                 onNavigateToInterventions = { navController.navigate(Screen.Interventions.route) },
                 onNavigateToAppDetail = { pkg ->
                     navController.navigate(Screen.AppDetail.createRoute(pkg))
