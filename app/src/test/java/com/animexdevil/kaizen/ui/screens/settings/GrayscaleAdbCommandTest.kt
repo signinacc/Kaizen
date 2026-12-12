@@ -22,9 +22,14 @@ class GrayscaleAdbCommandTest {
     }
 
     @Test
-    fun `command never names the class namespace as the package`() {
-        val words = grayscaleAdbCommand(NudgeIdentity.APPLICATION_ID).split(' ')
-        assertTrue(NudgeIdentity.APPLICATION_ID in words)
-        assertFalse(NudgeIdentity.CLASS_NAMESPACE in words)
+    fun `command uses its applicationId argument rather than an embedded class namespace`() {
+        // Use intentionally distinct values: the real build currently configures these identities
+        // to the same string, which cannot expose a regression if the function substitutes one for
+        // the other.
+        val applicationId = "com.example.installedapp"
+        val classNamespace = "com.example.generatedclasses"
+        val words = grayscaleAdbCommand(applicationId).split(' ')
+        assertTrue(applicationId in words)
+        assertFalse(classNamespace in words)
     }
 }

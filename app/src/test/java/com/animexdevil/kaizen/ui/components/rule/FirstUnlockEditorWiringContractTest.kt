@@ -57,11 +57,11 @@ class FirstUnlockEditorWiringContractTest {
             val text = source(path)
             assertTrue(
                 "$path must show the shared day start (spec 3.5)",
-                text.contains("kaizenPreferences.dayStartMinute.collect")
+                text.contains("nudgePreferences.dayStartMinute.collect")
             )
             assertTrue(
                 "$path must recompute the start line when the day's unlock arrives",
-                text.contains("kaizenPreferences.firstUnlockAt.collect")
+                text.contains("nudgePreferences.firstUnlockAt.collect")
             )
             assertTrue(
                 "$path must use the one pure arming rule",
