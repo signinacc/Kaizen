@@ -47,7 +47,7 @@ class ServiceLifecycleContractTest {
     private val watchdogWorker = "main/java/com/animexdevil/kaizen/service/ProtectionWatchdogWorker.kt"
     private val protectionCheck = "main/java/com/animexdevil/kaizen/service/ProtectionCheck.kt"
     private val mainActivity = "main/java/com/animexdevil/kaizen/MainActivity.kt"
-    private val application = "main/java/com/animexdevil/kaizen/KaizenApp.kt"
+    private val application = "main/java/com/animexdevil/kaizen/NudgeApp.kt"
 
     /**
      * Every source file that could hold a `NudgeMonitorService.start` call. The point of the
@@ -166,12 +166,12 @@ class ServiceLifecycleContractTest {
         // Both flags are read in ONE place, NudgePreferences.shouldMonitor, which MainActivity, the
         // accessibility service and the boot receiver all use (MonitorStartSitesContractTest).
         assertTrue(
-            "$mainActivity must observe kaizenPreferences.shouldMonitor",
-            text.contains("kaizenPreferences.shouldMonitor")
+            "$mainActivity must observe nudgePreferences.shouldMonitor",
+            text.contains("nudgePreferences.shouldMonitor")
         )
         val preferences = source("main/java/com/animexdevil/kaizen/data/preferences/NudgePreferences.kt")
         val shouldMonitor = Regex("""val shouldMonitor[\s\S]{0,300}?distinctUntilChanged""").find(preferences)?.value
-        assertTrue("KaizenPreferences must define shouldMonitor", shouldMonitor != null)
+        assertTrue("NudgePreferences must define shouldMonitor", shouldMonitor != null)
         assertTrue(
             "shouldMonitor must read isGlobalEnabled",
             shouldMonitor!!.contains("isGlobalEnabled")

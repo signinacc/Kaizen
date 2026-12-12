@@ -98,7 +98,7 @@ class FocusTimerService : Service() {
         val remaining = (endTime - now).coerceAtLeast(0L)
         val duration = (endTime - startTime).coerceAtLeast(1L).coerceAtMost(FocusSession.MAX_MINUTES * 60_000L)
         val open = PendingIntent.getActivity(
-            this, 0, Intent(this, MainActivity::class.java),
+            this, 1, Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)

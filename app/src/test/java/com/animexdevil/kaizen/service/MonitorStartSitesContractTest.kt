@@ -42,7 +42,7 @@ class MonitorStartSitesContractTest {
     fun `every sync caller passes the one shouldMonitor answer`() {
         val callers = callersOf("NudgeMonitorService.sync(")
         assertEquals(
-            "the sync call sites; a new one must read KaizenPreferences.shouldMonitor too",
+            "the sync call sites; a new one must read NudgePreferences.shouldMonitor too",
             setOf("MainActivity.kt", "NudgeAccessibilityService.kt", "BootReceiver.kt"),
             callers
         )

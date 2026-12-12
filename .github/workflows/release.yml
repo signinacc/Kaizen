@@ -151,25 +151,14 @@ jobs:
       - name: Rename APK
         run: cp app/build/outputs/apk/release/app-release.apk "nudge-v${VERSION}.apk"
 
-      # AAB (Android App Bundle) is the format Google Play requires for production
-      # uploads. Play App Signing re-signs it with the app key Google holds; the
-      # keystore above is only the UPLOAD key. APK is kept for direct GitHub
-      # downloads + F-Droid.
-      - name: Build release AAB (Google Play)
-        run: ./gradlew bundleRelease
-
-      - name: Rename AAB
-        run: cp app/build/outputs/bundle/release/app-release.aab "nudge-v${VERSION}.aab"
-
+      # APK is the sole release deliverable for this workflow; do not build or upload an AAB.
       - name: Upload build artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: nudge-release-${{ env.VERSION }}
-          path: |
-            nudge-v*.apk
-            nudge-v*.aab
+          path: nudge-v*.apk
           if-no-files-found: error
-          # The APK/AAB's durable home is the GitHub Release below; the run
+          # The APK's durable home is the GitHub Release below; the run
           # artifact is a redundant copy, so keep it short-lived.
           retention-days: 3
 
@@ -178,9 +167,7 @@ jobs:
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           generate_release_notes: true
-          files: |
-            nudge-v*.apk
-            nudge-v*.aab
+          files: nudge-v*.apk
           fail_on_unmatched_files: false
 
       # --- main push: publish/refresh a rolling "latest main" PRERELEASE carrying the
