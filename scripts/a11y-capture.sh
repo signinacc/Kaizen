@@ -80,9 +80,9 @@ trap 'rm -f "$RAW_FILE"' EXIT
 adb -s "$DEVICE" logcat -c
 echo "capturing '$NAME' for ${DURATION}s from $DEVICE — drive the device now..."
 
-# -s NudgeA11yTrace filters to the trace tag at the logcat level, so the thousands of lines a
+# -s KaizenA11yTrace filters to the trace tag at the logcat level, so the thousands of lines a
 # scrolling session produces never cross the adb connection as unrelated noise.
-adb -s "$DEVICE" logcat -s "NudgeA11yTrace:I" > "$RAW_FILE" &
+adb -s "$DEVICE" logcat -s "KaizenA11yTrace:I" > "$RAW_FILE" &
 LOGCAT_PID=$!
 trap 'kill "$LOGCAT_PID" 2>/dev/null || true; rm -f "$RAW_FILE"' EXIT INT TERM
 

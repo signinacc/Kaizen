@@ -24,7 +24,8 @@ data class YouTubeUrlTarget(val videoId: String?, val playlistId: String?)
  * cannot accidentally become allowlist entries.
  */
 object YouTubeUrl {
-    private val validId = Regex("^[A-Za-z0-9_-]{6,64}$")
+    private val validVideoId = Regex("^[A-Za-z0-9_-]{11}$")
+    private val validPlaylistId = Regex("^[A-Za-z0-9_-]{6,64}$")
     private val acceptedHosts = setOf("youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com")
 
     fun parse(input: String?): YouTubeUrlTarget? {
@@ -47,8 +48,8 @@ object YouTubeUrl {
             pathParts.firstOrNull() == "shorts" -> pathParts.getOrNull(1)
             pathParts.firstOrNull() == "live" -> pathParts.getOrNull(1)
             else -> null
-        }?.takeIf(validId::matches)
-        val playlistId = params["list"]?.takeIf(validId::matches)
+        }?.takeIf(validVideoId::matches)
+        val playlistId = params["list"]?.takeIf(validPlaylistId::matches)
 
         if (videoId == null && playlistId == null) return null
         return YouTubeUrlTarget(videoId, playlistId)
