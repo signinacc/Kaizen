@@ -244,7 +244,7 @@ class WidgetStrictModeContractTest {
         // that exists so no widget has to subscribe to anything. It lives in the application
         // process, started from NudgeApp.onCreate. Everything else here composes inside a
         // short-lived widget session, where a subscription has nothing to outlive.
-        val composingSources = widgetSources().filterNot { it.name == "KaizenWidgetUpdater.kt" }
+        val composingSources = widgetSources().filterNot { it.name == "NudgeWidgetUpdater.kt" }
         assertTrue(
             "Found no widget sources to scan; the exemption cannot be the whole package.",
             composingSources.size >= 3
@@ -255,7 +255,7 @@ class WidgetStrictModeContractTest {
                 assertFalse(
                     "${file.name} must not use `$banned`: a widget composes in a short-lived " +
                         "session with nothing for a subscription to outlive. Read once with " +
-                        "`.first()` before provideContent; KaizenWidgetUpdater does the observing.",
+                        "`.first()` before provideContent; NudgeWidgetUpdater does the observing.",
                     text.contains(banned)
                 )
             }
@@ -285,9 +285,9 @@ class WidgetStrictModeContractTest {
             coalescer.contains("Channel.CONFLATED")
         )
 
-        val updater = source("main/java/com/animexdevil/kaizen/ui/widget/KaizenWidgetUpdater.kt")
+        val updater = source("main/java/com/animexdevil/kaizen/ui/widget/NudgeWidgetUpdater.kt")
         assertTrue(
-            "KaizenWidgetUpdater must push through the coalescer rather than refreshing per change.",
+            "NudgeWidgetUpdater must push through the coalescer rather than refreshing per change.",
             updater.contains("WidgetRefreshCoalescer(")
         )
         assertFalse(

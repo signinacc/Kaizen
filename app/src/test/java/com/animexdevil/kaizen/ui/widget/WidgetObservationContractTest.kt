@@ -32,7 +32,7 @@ class WidgetObservationContractTest {
     }
 
     private val widgetReads = source("main/java/com/animexdevil/kaizen/ui/widget/WidgetReads.kt")
-    private val updater = source("main/java/com/animexdevil/kaizen/ui/widget/KaizenWidgetUpdater.kt")
+    private val updater = source("main/java/com/animexdevil/kaizen/ui/widget/NudgeWidgetUpdater.kt")
     private val mainActivity = source("main/java/com/animexdevil/kaizen/MainActivity.kt")
 
     /** The preference flows the widget layer actually renders, discovered rather than listed. */
@@ -59,7 +59,7 @@ class WidgetObservationContractTest {
         }
 
         assertTrue(
-            "KaizenWidgetUpdater must collect every preference the widgets render, or a change to " +
+            "NudgeWidgetUpdater must collect every preference the widgets render, or a change to " +
                 "it can never reach a push-only widget. Not collected: $missing",
             missing.isEmpty()
         )
@@ -168,7 +168,7 @@ class WidgetObservationContractTest {
         val preferenceCollector = Regex(
             """preferences\.isGlobalEnabled[\s\S]{0,900}?\.collect \{([^}]*)\}"""
         ).find(updater)?.groupValues?.get(1)
-            ?: error("Could not find the preference collector in KaizenWidgetUpdater")
+            ?: error("Could not find the preference collector in NudgeWidgetUpdater")
 
         assertTrue(
             "The preference collector must refresh directly. Sending it through the coalescer " +
@@ -185,7 +185,7 @@ class WidgetObservationContractTest {
         val eventCollector = Regex(
             """observeLatestEventId\(\)[\s\S]{0,400}?\.collect \{([^}]*)\}"""
         ).find(updater)?.groupValues?.get(1)
-            ?: error("Could not find the usage-events collector in KaizenWidgetUpdater")
+            ?: error("Could not find the usage-events collector in NudgeWidgetUpdater")
 
         assertTrue(
             "The events stream DOES burst - a user hitting a wall of blocks writes several rows " +
@@ -253,7 +253,7 @@ class WidgetObservationContractTest {
         val publishAt = updater.indexOf("publishSnapshots()")
         val updateAt = updater.indexOf("updateAll(context)")
 
-        assertTrue("KaizenWidgetUpdater must republish snapshots on every refresh", publishAt >= 0)
+        assertTrue("NudgeWidgetUpdater must republish snapshots on every refresh", publishAt >= 0)
         assertTrue(
             "publishSnapshots() must run BEFORE updateAll - an update on a live session only " +
                 "recomposes, so whatever is published at that moment is what appears.",
