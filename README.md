@@ -10,12 +10,13 @@
 </p>
 
 <p align="center">
-  <img src="store-listing/readme/screens/manage-apps.png" alt="Manage Apps screen with groups and per-app blocking rules" width="32%">
-  <img src="store-listing/readme/screens/delay.png" alt="Delay screen with a countdown, daily usage, and an option to leave" width="32%">
-  <img src="store-listing/readme/screens/hard-block.png" alt="Hard-block screen with a Go Back action and an alternative app prompt" width="32%">
+  <img src="store-listing/readme/screens/home.png" alt="Kaizen home screen with screen-time and blocking summaries" width="23%">
+  <img src="store-listing/readme/screens/delay.png" alt="Delay screen with a countdown and a choice to leave" width="23%">
+  <img src="store-listing/readme/screens/hard-block.png" alt="Hard-block screen with a Go Back action" width="23%">
+  <img src="store-listing/readme/screens/nuke.png" alt="Nuke Mode controls" width="23%">
 </p>
 
-<p align="center"><sub>Direct renders of Kaizen's Android UI using fictional sample data; no personal device data is shown.</sub></p>
+<p align="center"><sub>Fresh CI renders of Kaizen's real Android UI components, using fictional sample data—not screenshots from a user's phone.</sub></p>
 
 ---
 

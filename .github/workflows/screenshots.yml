@@ -30,7 +30,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: screenshots-${{ github.event.pull_request.number || github.ref }}
@@ -124,6 +124,32 @@ jobs:
           path: app/build/readme-shots/**
           if-no-files-found: warn
           retention-days: 14
+
+      # A manual record run refreshes the README's real UI images on the selected branch. PR runs
+      # never write to the repository; GitHub also downgrades their token to read-only.
+      - name: Commit current README UI renders
+        if: env.RECORD == 'true' && github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          mkdir -p store-listing/readme/screens
+          test -s app/build/readme-shots/home.png
+          test -s app/build/readme-shots/delay.png
+          test -s app/build/readme-shots/hardBlock.png
+          test -s app/build/readme-shots/nuke.png
+          cp app/build/readme-shots/home.png store-listing/readme/screens/home.png
+          cp app/build/readme-shots/delay.png store-listing/readme/screens/delay.png
+          cp app/build/readme-shots/hardBlock.png store-listing/readme/screens/hard-block.png
+          cp app/build/readme-shots/nuke.png store-listing/readme/screens/nuke.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store-listing/readme/screens/home.png store-listing/readme/screens/delay.png \
+            store-listing/readme/screens/hard-block.png store-listing/readme/screens/nuke.png
+          if git diff --cached --quiet; then
+            echo "README UI screenshots already match the current app."
+            exit 0
+          fi
+          git commit -m "Refresh README screenshots from current Kaizen UI"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Recorded, not verified
         if: env.RECORD == 'true' && github.event_name == 'pull_request'
