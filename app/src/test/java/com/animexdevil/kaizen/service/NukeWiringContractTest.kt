@@ -66,8 +66,10 @@ class NukeWiringContractTest {
         assertTrue("the Nuke check must come first", nukedAt < grantAt)
         assertEquals("grantLetsThrough is called exactly once", 1, Regex("""grantLetsThrough\(""").findAll(evaluateForeground).count())
         assertTrue(
-            "and only when not nuked, on one line",
-            evaluateForeground.contains("if (!nuked && grantLetsThrough(packageName, passthrough)) return")
+            "and only when neither nuked nor covered by an explicit focus session, on one line",
+            evaluateForeground.contains(
+                "if (!nuked && !inFocusSession && grantLetsThrough(packageName, passthrough)) return"
+            )
         )
     }
 
