@@ -10,10 +10,9 @@
 </p>
 
 <p align="center">
-  <img src="store-listing/readme/screens/home.png" alt="Kaizen home screen with screen-time and blocking summaries" width="23%">
-  <img src="store-listing/readme/screens/delay.png" alt="Delay screen with a countdown and a choice to leave" width="23%">
-  <img src="store-listing/readme/screens/hard-block.png" alt="Hard-block screen with a Go Back action" width="23%">
-  <img src="store-listing/readme/screens/nuke.png" alt="Nuke Mode controls" width="23%">
+  <img src="store-listing/readme/screens/home.png" alt="Kaizen home screen with screen-time and blocking summaries" width="32%">
+  <img src="store-listing/readme/screens/delay.png" alt="Delay screen with a countdown and a choice to leave" width="32%">
+  <img src="store-listing/readme/screens/hard-block.png" alt="Hard-block screen with a Go Back action" width="32%">
 </p>
 
 <p align="center"><sub>Fresh CI renders of Kaizen's real Android UI components, using fictional sample data—not screenshots from a user's phone.</sub></p>
