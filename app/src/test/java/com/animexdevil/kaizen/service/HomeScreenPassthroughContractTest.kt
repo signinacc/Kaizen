@@ -188,8 +188,8 @@ class HomeScreenPassthroughContractTest {
         val systemReturn = source.indexOf(
             "if (signal is ForegroundSignal.Home || signal is ForegroundSignal.SystemSurface) {"
         )
-        val globalGate = source.indexOf("if (!globalEnabledCached) {")
-        assertTrue("global gate must exist", globalGate >= 0)
+        val globalGate = source.indexOf("if (!globalEnabledCached && !focusAppliesToEvent) {")
+        assertTrue("global gate must exist and preserve active focus-session enforcement", globalGate >= 0)
         assertTrue("global gate must follow the system-surface branch", globalGate > systemReturn)
     }
 
