@@ -87,18 +87,27 @@ class ScreenTimeSourceContractTest {
     }
 
     /**
-     * The bars and the numbers under them have to be the same read. A screen that calls the
-     * weekly source twice, or pairs it with its own day query, is back to two answers.
+     * The bars and the numbers under them have to come from one read in the active-window flow.
+     * Stats and Home also make a separate, static read for the previous-week comparison; that
+     * baseline is intentionally not a competing answer for the current week's bars.
      */
     @Test
-    fun `every screen reads its bars and its day numbers from one weekly value`() {
+    fun `every screen reads its active week once for bars and day numbers`() {
         screenTimeConsumers.forEach { path ->
             val text = source(path)
+            val activeWeekProperty = when {
+                path.endsWith("HomeViewModel.kt") -> "private val screenTimeFlow ="
+                else -> "private val weeklyUsageFlow ="
+            }
+            val start = text.indexOf(activeWeekProperty)
+            assertTrue("$path must define $activeWeekProperty", start >= 0)
+            val nextProperty = text.indexOf("\n    private val ", start + activeWeekProperty.length)
+            val activeWeekFlow = text.substring(start, if (nextProperty >= 0) nextProperty else text.length)
 
             assertEquals(
-                "$path must read the week exactly once — a second read is a second answer",
+                "$path must read the active week exactly once — bars and day numbers share that value",
                 1,
-                Regex("getWeeklyUsage\\(").findAll(text).count()
+                Regex("getWeeklyUsage\\(").findAll(activeWeekFlow).count()
             )
             assertFalse(
                 "$path must not compute a day's screen time separately from the weekly series",

@@ -43,14 +43,19 @@ class ChartSelectionContractTest {
         }
     }
 
-    /** Home embeds the same charts read-only; a callback there starts an interaction it cannot show. */
+    /** Home chart taps open Stats; they must not select a day in a screen with no day drill-down. */
     @Test
-    fun `the home dashboard embeds the charts read-only`() {
+    fun `the home dashboard routes chart taps to stats without selecting a day`() {
         val home = SourceScan.kotlinFile("com/animexdevil/kaizen/ui/screens/home/HomeScreen.kt")
         SourceScan.assertNoCall(
             home,
-            "onSelectDay =",
-            "Home charts must stay read-only so taps open the stats screen."
+            "onSelectDay = viewModel::selectDay",
+            "Home has no selected-day state; chart taps must not start a hidden day-selection interaction."
+        )
+        SourceScan.assertCall(
+            home,
+            "onSelectDay = { onClick() }",
+            "A chart tap in the home card must use the card's navigation callback."
         )
         SourceScan.assertCall(
             home,
