@@ -208,7 +208,7 @@ the time of writing (#33) and had been for months.
 
 **The identity offenders are closed** (#48, then the `InstalledAppsRepositoryTest` tail). `NudgeIdentity`
 reads the `applicationId` off `BuildConfig` and the namespace off a real class, the five files that
-hand-typed `"com.astraedus.nudge"` as the app's own package now derive it, and
+hand-typed `"com.animexdevil.kaizen"` as the app's own package now derive it, and
 `OwnClassNamespaceContractTest` asserts the two identities are different strings, that both
 production namespaces equal the real one, and that the own-window predicate answers yes for real
 class names and no for the applicationId. `NudgeAccessibilityService.shouldClearForOwnPackageEvent`

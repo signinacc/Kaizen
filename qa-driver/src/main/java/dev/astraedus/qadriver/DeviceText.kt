@@ -13,7 +13,7 @@ object DeviceText {
      * no such line.
      *
      * Line-exact on purpose: the dump prints `Bound services:{…}` and, on the very next line,
-     * `Enabled services:{{dev.astraedus.nudge/…NudgeAccessibilityService}}`. The bound entry names
+     * `Enabled services:{{com.animexdevil.kaizen/…NudgeAccessibilityService}}`. The bound entry names
      * the service by its LABEL ("Nudge - App Blocker"), the enabled entry by its component, so a
      * "grep a few lines after `Bound services` for the class name" check matches the ENABLED line
      * and reads "bound" during exactly the suppression it was meant to detect.

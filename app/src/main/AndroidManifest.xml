@@ -12,6 +12,7 @@
     <!-- Keep monitoring service alive -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Survive device reboot -->
@@ -42,7 +43,7 @@
                 data must not have a cloud copy it never mentions.
 
              2. RELIABILITY. Running a full backup force-kills the app's process. On 2026-09-07 the
-                Pixel's 01:59 `full_backup_package dev.astraedus.nudge` killed Nudge (am_proc_died
+                Pixel's 01:59 `full_backup_package com.animexdevil.kaizen` killed Nudge (am_proc_died
                 reason 100); the OS rescheduled both services and Settings reported "Enabled, but
                 your phone stopped it, turn it off and back on to restart blocking". A blocker that
                 is killed nightly by a backup it does not want is a blocker that stops blocking
@@ -60,9 +61,10 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Nudge"
+        android:theme="@style/Theme.Kaizen"
         tools:targetApi="36">
 
         <!-- singleTop: the protection alert and the home-screen widgets both deep-link in here.
@@ -73,14 +75,14 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.Nudge">
+            android:theme="@style/Theme.Kaizen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Issue #71: every Theme.Nudge.Overlay screen refuses multi-window and PiP. Shrunk into a
+        <!-- Issue #71: every Theme.Kaizen.Overlay screen refuses multi-window and PiP. Shrunk into a
              floating window or a split-screen half, a block screen leaves the blocked app usable
              beside or behind it. OEM floating windows and Android 12+ large screens can ignore
              resizeableActivity, so BlockOverlayActivity also relaunches itself fullscreen
@@ -94,7 +96,7 @@
             android:resizeableActivity="false"
             android:supportsPictureInPicture="false"
             android:taskAffinity=""
-            android:theme="@style/Theme.Nudge.Overlay"
+            android:theme="@style/Theme.Kaizen.Overlay"
             tools:ignore="DiscouragedApi,NonResizeableActivity" />
 
         <!-- Phone nudge (#123): the whole-phone pause. Launched from the accessibility service on a
@@ -107,7 +109,7 @@
             android:resizeableActivity="false"
             android:supportsPictureInPicture="false"
             android:taskAffinity=""
-            android:theme="@style/Theme.Nudge.Overlay"
+            android:theme="@style/Theme.Kaizen.Overlay"
             tools:ignore="DiscouragedApi,NonResizeableActivity" />
 
         <!-- Strict Mode Phase 2: full-screen unlock challenge shown over protected Settings
@@ -120,7 +122,7 @@
             android:resizeableActivity="false"
             android:supportsPictureInPicture="false"
             android:taskAffinity=""
-            android:theme="@style/Theme.Nudge.Overlay"
+            android:theme="@style/Theme.Kaizen.Overlay"
             tools:ignore="DiscouragedApi,NonResizeableActivity" />
 
         <!-- Issue #19: PiP defeats the block overlay (e.g. YouTube Shorts). Explains the
@@ -133,7 +135,7 @@
             android:resizeableActivity="false"
             android:supportsPictureInPicture="false"
             android:taskAffinity=""
-            android:theme="@style/Theme.Nudge.Overlay"
+            android:theme="@style/Theme.Kaizen.Overlay"
             tools:ignore="DiscouragedApi,NonResizeableActivity" />
 
         <!-- Camera scanner behind ScanQrContract. Not exported: only Nudge opens it. Dark
@@ -159,6 +161,19 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
         </service>
+
+        <service
+            android:name=".service.FocusTimerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Displays the user's active, on-device focus-session countdown and expires the selected app blocklist at the chosen end time." />
+        </service>
+
+        <receiver
+            android:name=".service.FocusTimerAlarmReceiver"
+            android:exported="false" />
 
         <service
             android:name=".service.NudgeMonitorService"

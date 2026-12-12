@@ -56,13 +56,13 @@ STATUS=draft scripts/publish-to-play.sh 1.7.0
 **Promoting a staged/draft release later** — `publish-to-play.sh` CANNOT do it (`gplay release` re-uploads the AAB; Play rejects an existing versionCode), and **`gplay rollout complete` is also broken** — it sets `status=completed` but leaves `userFraction`, which Play rejects with `COMPLETED release must not have fraction`. Use the edit cycle:
 
 ```bash
-EDIT=$(gplay edits create --package dev.astraedus.nudge | jq -r '.id')
-gplay tracks get --package dev.astraedus.nudge --edit "$EDIT" --track production \
+EDIT=$(gplay edits create --package com.animexdevil.kaizen | jq -r '.id')
+gplay tracks get --package com.animexdevil.kaizen --edit "$EDIT" --track production \
   | jq '[ .releases[] | select(.name=="X.Y.Z") | (.status="completed" | del(.userFraction)) ]' > /tmp/rel.json
-gplay tracks update --package dev.astraedus.nudge --edit "$EDIT" --track production --releases @/tmp/rel.json
-gplay edits validate --package dev.astraedus.nudge --edit "$EDIT"
-gplay edits commit   --package dev.astraedus.nudge --edit "$EDIT"
-gplay status --package dev.astraedus.nudge --pretty   # verify
+gplay tracks update --package com.animexdevil.kaizen --edit "$EDIT" --track production --releases @/tmp/rel.json
+gplay edits validate --package com.animexdevil.kaizen --edit "$EDIT"
+gplay edits commit   --package com.animexdevil.kaizen --edit "$EDIT"
+gplay status --package com.animexdevil.kaizen --pretty   # verify
 ```
 Submit ONLY the release being promoted — the superseded one drops off the track automatically.
 
@@ -76,7 +76,7 @@ The script pulls the CI-built AAB from the GitHub Release (or `SOURCE=run` for a
 
 **Why local, not CI (open-source security):** the repo is PUBLIC, so we never put the Google Play API credential in GitHub Actions — a malicious PR or compromised action could exfiltrate it. CI only ever holds the **upload key** (`KEYSTORE_BASE64`), and because Nudge is enrolled in **Play App Signing** (mandatory for apps first published after Aug 2021), Google holds the real app-signing key — a leaked upload key can be rotated in Play Console without bricking installed users. The powerful `gplay` admin service-account key stays on the laptop (chmod 600, gitignored). To go fully tag-triggered later, create a **dedicated, least-privilege** Play service account (Nudge-only, "release manager" — never the account admin key) and store it as a GitHub secret; only then is CI-side Play upload acceptable. Ref: `~/ops/references/play-console-cli.md`.
 
-> Play track state is queryable: `gplay status --package dev.astraedus.nudge --pretty`. As of the AAB-pipeline addition, Play production was on 1.5.6 (versionCode 27) while the repo was at 1.7.0 (versionCode 31) — i.e. Play had drifted 4 versions behind because the push was manual. This script closes that gap.
+> Play track state is queryable: `gplay status --package com.animexdevil.kaizen --pretty`. As of the AAB-pipeline addition, Play production was on 1.5.6 (versionCode 27) while the repo was at 1.7.0 (versionCode 31) — i.e. Play had drifted 4 versions behind because the push was manual. This script closes that gap.
 
 ## Release Signing
 

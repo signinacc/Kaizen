@@ -3,7 +3,7 @@ package dev.astraedus.qadriver
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
-import com.astraedus.nudge.ui.testtags.UiTags
+import com.animexdevil.kaizen.ui.testtags.UiTags
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -67,7 +67,7 @@ class WalkawayCountTest : NudgeCase() {
      * open looking for the card.
      */
     private fun readWeekSummary(): Pair<Int, Int> {
-        QaDevice.shell("am start -n ${QaDevice.NUDGE_PACKAGE}/com.astraedus.nudge.MainActivity --es nudge.nav_route home")
+        QaDevice.shell("am start -n ${QaDevice.NUDGE_PACKAGE}/com.animexdevil.kaizen.MainActivity --es nudge.nav_route home")
         assertTrue("Nudge did not come to the front", QaDevice.awaitForeground(QaDevice.NUDGE_PACKAGE, 10_000))
         repeat(4) {
             if (!device.wait(Until.hasObject(By.desc("Back").pkg(QaDevice.NUDGE_PACKAGE)), 1_500)) return@repeat

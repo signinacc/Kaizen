@@ -67,7 +67,7 @@
 set -euo pipefail
 
 REPO="astraedus/nudge"
-PKG="dev.astraedus.nudge"
+PKG="com.animexdevil.kaizen"
 TRACK="${TRACK:-production}"
 ROLLOUT="${ROLLOUT:-1.0}"
 STATUS="${STATUS:-completed}"

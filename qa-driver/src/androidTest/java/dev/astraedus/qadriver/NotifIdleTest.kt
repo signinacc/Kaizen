@@ -27,7 +27,7 @@ import org.junit.runner.RunWith
 class NotifIdleTest : NudgeCase() {
 
     private val idleSecs = QaArgs.int("qa.idleSecs", 300)
-    private val a11yComponent = "${QaDevice.NUDGE_PACKAGE}/com.astraedus.nudge.service.NudgeAccessibilityService"
+    private val a11yComponent = "${QaDevice.NUDGE_PACKAGE}/com.animexdevil.kaizen.service.NudgeAccessibilityService"
     private var savedServices: String? = null
     private var revoked = false
     private var stayOnChanged = false

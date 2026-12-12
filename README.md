@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="store-listing/feature-graphic.png" alt="Nudge — Break the scroll. Take back your time." width="100%">
+  <img src="app/src/main/res/drawable-nodpi/kaizen_wordmark.jpg" alt="Kaizen" width="78%">
 </p>
 
 <p align="center">
@@ -30,8 +30,8 @@
 </p>
 
 ---
-## Play Store Download: [Play Store Here](https://play.google.com/store/apps/details?id=dev.astraedus.nudge&hl=en_AU)
-## F-Droid Download: [F-Droid Here](https://f-droid.org/packages/dev.astraedus.nudge/)
+## Play Store Download: [Play Store Here](https://play.google.com/store/apps/details?id=com.animexdevil.kaizen&hl=en_AU)
+## F-Droid Download: [F-Droid Here](https://f-droid.org/packages/com.animexdevil.kaizen/)
 
 <a href="https://www.saashub.com/nudge-adhd-app-blocker?utm_source=badge"><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="Nudge - ADHD App Blocker | Featured on SaaSHub" width="150"></a>
 
@@ -119,11 +119,11 @@ Uses Accessibility Service to detect in-app navigation to these screens.
 
 ## Install
 
-**Android:** Nudge is on the [Google Play Store](https://play.google.com/store/apps/details?id=dev.astraedus.nudge&hl=en_AU). No account, no sign-in, no internet permission.
+**Android:** Nudge is on the [Google Play Store](https://play.google.com/store/apps/details?id=com.animexdevil.kaizen&hl=en_AU). No account, no sign-in, no internet permission.
 
-**F-Droid:** Nudge is also on [F-Droid](https://f-droid.org/packages/dev.astraedus.nudge/), built by F-Droid from this source. A new release reaches F-Droid a few days after it lands here.
+**F-Droid:** Nudge is also on [F-Droid](https://f-droid.org/packages/com.animexdevil.kaizen/), built by F-Droid from this source. A new release reaches F-Droid a few days after it lands here.
 
-<a href="https://f-droid.org/packages/dev.astraedus.nudge/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80"></a>
+<a href="https://f-droid.org/packages/com.animexdevil.kaizen/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80"></a>
 
 ### Download APK
 Prefer installing outside Play? Download the latest APK from [**Releases**](https://github.com/astraedus/nudge/releases) and sideload it.

@@ -197,7 +197,7 @@ Community release: thanks to @mrdivax, @danieltsam and @ErenDikkulah, who report
 - Backups now carry the "Bro. wtf." check-in switch. By @danieltsam. (#115)
 
 ### Fixed
-- The Grayscale setup guide showed the wrong package name in its ADB command, so the permission grant failed. It now shows the app's real package, `dev.astraedus.nudge`. Reported by @ErenDikkulah. (#114)
+- The Grayscale setup guide showed the wrong package name in its ADB command, so the permission grant failed. It now shows the app's real package, `com.animexdevil.kaizen`. Reported by @ErenDikkulah. (#114)
 
 ## [1.22.4] - 2026-10-30
 

@@ -18,11 +18,11 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.astraedus.nudge"
+    namespace = "com.animexdevil.kaizen"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "dev.astraedus.nudge"
+        applicationId = "com.animexdevil.kaizen"
         minSdk = 26
         targetSdk = 36
         versionCode = 89
@@ -60,7 +60,7 @@ android {
          * leaves a test device, and a release-key qa APK would be one more artefact that could.
          *
          * No `applicationIdSuffix`: it would put the qa build next to the release one on the bench,
-         * and then the a11y component, the deep links and every `dev.astraedus.nudge` the logcat
+         * and then the a11y component, the deep links and every `com.animexdevil.kaizen` the logcat
          * oracle greps for would differ from what ships. Installing qa over release is a key switch
          * (scripts/qa-driver.sh handles it the way device-qa.sh does); see docs/TESTING.md.
          *
@@ -239,7 +239,7 @@ afterEvaluate {
  * layoutlib off the classpath, so the suite sees exactly the classpath it had before Paparazzi.
  * Run the two in separate Gradle invocations, as CI does (ci.yml, screenshots.yml).
  */
-val screenshotPackage = "com.astraedus.nudge.ui.gallery"
+val screenshotPackage = "com.animexdevil.kaizen.ui.gallery"
 gradle.taskGraph.whenReady {
     // Not any "Paparazzi" task: testDebugUnitTest itself depends on its resources task.
     val paparazziRun = allTasks.any {
@@ -306,6 +306,7 @@ val allowedMergedPermissions = setOf(
     "android.permission.SYSTEM_ALERT_WINDOW",
     "android.permission.FOREGROUND_SERVICE",
     "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+    "android.permission.SCHEDULE_EXACT_ALARM", // Focus session end fallback; degrades to inexact if not granted
     "android.permission.POST_NOTIFICATIONS",
     "android.permission.RECEIVE_BOOT_COMPLETED",
     "android.permission.WRITE_SECURE_SETTINGS",
@@ -313,7 +314,7 @@ val allowedMergedPermissions = setOf(
     "android.permission.CAMERA", // QR / barcode scanner, requested at runtime (ui/qr/)
     "android.permission.WAKE_LOCK", // WorkManager
     "android.permission.ACCESS_NETWORK_STATE", // WorkManager constraint tracking; not network access
-    "dev.astraedus.nudge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" // androidx.core, app-private
+    "com.animexdevil.kaizen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" // androidx.core, app-private
 )
 
 abstract class VerifyMergedPermissionsTask : DefaultTask() {
@@ -375,7 +376,7 @@ abstract class VerifyNoQaControlTask : DefaultTask() {
 
     companion object {
         /** The receiver's class and its action, as they appear in a merged manifest. */
-        val QA_CONTROL_MARKERS = listOf("com.astraedus.nudge.qa.", "dev.astraedus.nudge.qa.")
+        val QA_CONTROL_MARKERS = listOf("com.animexdevil.kaizen.qa.")
     }
 }
 

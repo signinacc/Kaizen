@@ -57,12 +57,12 @@ Rules this repo now runs on:
 
 Device-verifying the "export/import carries usage history" change needed three things a release build won't give you: the exported file's bytes, the DB's real row counts, and a corpus worth transferring. The corpus lived in the RELEASE install on the Pixel (19 blocked / 7 walked away), and a release build is not `run-as`-able, so neither the file nor the DB could be read; installing a debug build over it fails on signature mismatch, and uninstalling first destroys the very corpus under test.
 
-The way through: **temporarily point the debug build type at the release signing config** (`debug { signingConfig = signingConfigs.getByName("release") }`), `assembleDebug`, then `adb install -r` over the release install. Same signature so the data survives, `debuggable` so `run-as` works. From there: `adb shell "run-as dev.astraedus.nudge cat databases/nudge.db"` (plus the `-wal`, or the DB reads as an empty 4KB file) for ground truth, and `adb exec-out "run-as … cat cache/nudge-rules-export.json"` to pull the exported file the app actually wrote. Then push that file to `/sdcard/Download`, uninstall, install the real RELEASE APK, and import through the normal UI. Revert the gradle change immediately (`git checkout app/build.gradle.kts`), it must never be committed.
+The way through: **temporarily point the debug build type at the release signing config** (`debug { signingConfig = signingConfigs.getByName("release") }`), `assembleDebug`, then `adb install -r` over the release install. Same signature so the data survives, `debuggable` so `run-as` works. From there: `adb shell "run-as com.animexdevil.kaizen cat databases/nudge.db"` (plus the `-wal`, or the DB reads as an empty 4KB file) for ground truth, and `adb exec-out "run-as … cat cache/nudge-rules-export.json"` to pull the exported file the app actually wrote. Then push that file to `/sdcard/Download`, uninstall, install the real RELEASE APK, and import through the normal UI. Revert the gradle change immediately (`git checkout app/build.gradle.kts`), it must never be committed.
 
 Two traps this walked into, worth pre-empting next time:
 - **A fresh install can silently restore an old cloud backup** (`allowBackup=true`), which would fake a passing restore test. Always confirm the tiles read 0 BEFORE importing.
 - **Only ONE agent may drive the device.** Running a device-tester agent and driving ADB from the orchestrator at the same time produced phantom symptoms on both sides (a rule toggle "flipping by itself", back presses "not working", the file picker "opening on its own") and cost a good ten minutes of misdiagnosis. Hand the device over explicitly, and wait for the acknowledgement before touching it.
-- A11y-service state is not restored by finishing onboarding: after any uninstall/reinstall, re-enable it explicitly (`astra-adb accessibility-enable dev.astraedus.nudge/com.astraedus.nudge.service.NudgeAccessibilityService`) and check `dumpsys accessibility` shows it under **Bound services**, not just Enabled, and remember the home-screen MASTER TOGGLE is a second, independent switch. A fresh install with the master toggle off blocks nothing, which looks exactly like a broken build.
+- A11y-service state is not restored by finishing onboarding: after any uninstall/reinstall, re-enable it explicitly (`astra-adb accessibility-enable com.animexdevil.kaizen/com.animexdevil.kaizen.service.NudgeAccessibilityService`) and check `dumpsys accessibility` shows it under **Bound services**, not just Enabled, and remember the home-screen MASTER TOGGLE is a second, independent switch. A fresh install with the master toggle off blocks nothing, which looks exactly like a broken build.
 
 ## A Compose chart that owns its own selection is a bug factory (2026-08-27)
 
@@ -565,10 +565,10 @@ finds both in one command.
 ## `shouldClearForOwnPackageEvent` can never return true in production (2026-09-14)
 
 `NudgeAccessibilityService.shouldClearForOwnPackageEvent` tests `className?.startsWith(ownPackageName)`. The
-applicationId is `dev.astraedus.nudge`; the classes are `com.astraedus.nudge.*`. The prefix never matches, so
+applicationId is `com.animexdevil.kaizen`; the classes are `com.animexdevil.kaizen.*`. The prefix never matches, so
 `isOwnAppWindowEvent` is always false and the `clearOverlays(packageName, "own_app_window")` branch inside the
 `ForegroundSignal.OwnUi` handler is unreachable. Its unit tests pass because they pass a matching
-`ownPackageName` that production never supplies (`PassthroughTest` uses `OWN_PACKAGE = "com.astraedus.nudge"`).
+`ownPackageName` that production never supplies (`PassthroughTest` uses `OWN_PACKAGE = "com.animexdevil.kaizen"`).
 
 Found while looking for a way to detect "our overlay's window is on screen" from the event stream; that need
 was solved instead by having `BlockOverlayActivity.onResume` report itself (see
@@ -687,8 +687,8 @@ total of green tests.
 Three specifics that came out of it and are now doctrine:
 
 - **A fixture that hand-types an identity constant agrees with its author, not with the device.**
-  `PassthroughTest` supplies `ownPackageName = "com.astraedus.nudge"` to *both* sides of every comparison —
-  that is the `namespace`, while `applicationId` is `dev.astraedus.nudge`, so `isOwnAppWindowEvent` has been
+  `PassthroughTest` supplies `ownPackageName = "com.animexdevil.kaizen"` to *both* sides of every comparison —
+  that is the `namespace`, while `applicationId` is `com.animexdevil.kaizen`, so `isOwnAppWindowEvent` has been
   dead in production for months under a green suite (#33). Same shape in `NudgeDatabaseMigrationTest`'s
   hand-kept `currentVersion` and `SettingsExportTest`'s hand-typed list of block modes inside a test named
   *"every real block mode is accepted"*. Derive from `BuildConfig`, the annotation, the enum.
@@ -987,7 +987,7 @@ duplicate of it.
 ## 2026-09-27, issue #63: an unconditional re-post is a wakeup, and DataStore re-emits on every key
 
 A user measured us with BetterBatteryStats and handed over a number no log of ours could have
-produced: `NotificationManagerService:post:dev.astraedus.nudge` taken **267 times in 10h24m**,
+produced: `NotificationManagerService:post:com.animexdevil.kaizen` taken **267 times in 10h24m**,
 Deep Doze broken all night. `NudgeMonitorService` re-posted its ongoing notification on every 30s
 health tick whether or not a word of it had changed.
 
@@ -1046,8 +1046,8 @@ it from CHANGELOG.md and flattened the markdown, and one link form survived the 
 ## A parameter that exists so a test can pass the WRONG value is the reintroduction path (2026-09-27, issue #33)
 
 #33 was fixed in PR #48: `shouldClearForOwnPackageEvent` had been comparing accessibility class
-names against the `applicationId` (`dev.astraedus.nudge`) instead of the class `namespace`
-(`com.astraedus.nudge`), so the `own_app_window` clear was dead on every device for months. The fix
+names against the `applicationId` (`com.animexdevil.kaizen`) instead of the class `namespace`
+(`com.animexdevil.kaizen`), so the `own_app_window` clear was dead on every device for months. The fix
 derived the namespace from a real class and pinned both identities to the real build.
 
 It also left the identity as a **parameter**, so the test could hand the predicate the applicationId
@@ -1064,7 +1064,7 @@ in practice: the strongest test for a class of bug is often the deletion that ma
 unwritable, and only what survives that deletion is worth a test.
 
 Second, narrower: a prefix assertion cannot tell a real class from a plausible-looking string. The
-contract test fixture listed `"com.astraedus.nudge.ui.overlay.BlockOverlayActivity"`, and renaming
+contract test fixture listed `"com.animexdevil.kaizen.ui.overlay.BlockOverlayActivity"`, and renaming
 that activity would have left every assertion in the file green over a class the app no longer
 ships. A fixture full of class names owes one test that each of them names a file that exists.
 
@@ -1177,7 +1177,7 @@ service stays bound across repeated dumps).
   logs `skip evaluation … reason=passthrough`. Only leaving to the launcher revokes it. Any test that
   expects a block and does not first go Home is asserting on its predecessor's leftovers — and this
   is what made the first `delay-block` case fail on a perfectly healthy build.
-- **`am force-stop dev.astraedus.nudge` leaves the accessibility service UNBOUND**, and Android does
+- **`am force-stop com.animexdevil.kaizen` leaves the accessibility service UNBOUND**, and Android does
   not rebind it. Blocking stays dead until the grant is re-applied. Never force-stop Nudge in a test.
 - **`pm clear` deletes `enabled_accessibility_services`.** A `settings put` straight afterwards binds
   the service and is then PRUNED again on the app's first launch — the write raced

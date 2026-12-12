@@ -34,7 +34,7 @@ android {
     defaultConfig {
         // Nudge's own minSdk: the driver must run on every API level Nudge claims to.
         minSdk = 26
-        // Deliberately NOT under dev.astraedus.nudge: nothing in Nudge may ever mistake the
+        // Deliberately NOT under com.animexdevil.kaizen: nothing in Nudge may ever mistake the
         // driver for itself (own-package checks, the never-counted list, Strict Mode's guard).
         testApplicationId = "dev.astraedus.qadriver"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -54,7 +54,7 @@ android {
             // The app's UiTags, compiled in rather than retyped: the driver finds controls by the
             // same constants the app tags them with. That directory holds only UiTags.kt, which
             // has no Android or Compose imports (its KDoc says why).
-            java.srcDir("../app/src/main/java/com/astraedus/nudge/ui/testtags")
+            java.srcDir("../app/src/main/java/com/animexdevil/kaizen/ui/testtags")
             // The ONE bench fixture, shared with scripts/device-qa.sh, so the two harnesses can
             // never seed different rules. QaControl.seedFixture reads it as the `rules.json` asset.
             assets.srcDir("../.maestro/fixtures")

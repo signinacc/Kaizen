@@ -4,11 +4,17 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Simple pause icon -->
+    <!-- Kaizen's organic K mark, simplified for legibility at launcher-icon sizes. -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M38,30 L48,30 L48,78 L38,78 Z" />
+        android:fillColor="#66735B"
+        android:pathData="M25,20 C25,12 31,7 39,7 C47,7 53,13 53,21 L53,47 C42,53 33,61 25,72 Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M60,30 L70,30 L70,78 L60,78 Z" />
+        android:fillColor="#66735B"
+        android:pathData="M25,72 C34,58 51,45 72,39 L86,39 C77,53 61,62 46,70 C39,74 34,83 32,95 C21,92 18,82 25,72 Z" />
+    <path
+        android:fillColor="#66735B"
+        android:pathData="M53,72 C64,62 77,60 89,67 C99,73 103,83 103,96 L75,96 C67,90 60,82 53,72 Z" />
+    <path
+        android:fillColor="#C66E45"
+        android:pathData="M75,11 A10,10 0,1 0,75,31 A10,10 0,1 0,75,11" />
 </vector>

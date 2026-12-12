@@ -21,7 +21,7 @@
             android:name=".service.WatchdogDebugReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="dev.astraedus.nudge.debug.RUN_WATCHDOG" />
+                <action android:name="com.animexdevil.kaizen.debug.RUN_WATCHDOG" />
             </intent-filter>
         </receiver>
 
@@ -32,7 +32,7 @@
             android:name=".service.CategoryCoverageDebugReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="dev.astraedus.nudge.debug.LOG_CATEGORIES" />
+                <action android:name="com.animexdevil.kaizen.debug.LOG_CATEGORIES" />
             </intent-filter>
         </receiver>
 
@@ -47,7 +47,7 @@
             android:exported="true"
             android:permission="android.permission.DUMP">
             <intent-filter>
-                <action android:name="dev.astraedus.nudge.debug.SLOW_REDIRECT_LOOKUP" />
+                <action android:name="com.animexdevil.kaizen.debug.SLOW_REDIRECT_LOOKUP" />
             </intent-filter>
         </receiver>
 
@@ -61,7 +61,7 @@
             android:exported="true"
             android:permission="android.permission.DUMP">
             <intent-filter>
-                <action android:name="dev.astraedus.nudge.debug.MONITOR_START_STOP" />
+                <action android:name="com.animexdevil.kaizen.debug.MONITOR_START_STOP" />
             </intent-filter>
         </receiver>
 
@@ -76,7 +76,7 @@
             android:exported="true"
             android:permission="android.permission.DUMP">
             <intent-filter>
-                <action android:name="dev.astraedus.nudge.debug.WINDOW_READ_STALL" />
+                <action android:name="com.animexdevil.kaizen.debug.WINDOW_READ_STALL" />
             </intent-filter>
         </receiver>
 

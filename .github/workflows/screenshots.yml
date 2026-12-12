@@ -60,7 +60,7 @@ jobs:
       # Scoped to the gallery package: the rest of the unit suite is ci.yml's job, not this one's.
       - name: Verify goldens
         if: env.RECORD != 'true'
-        run: ./gradlew verifyPaparazziDebug --tests 'com.astraedus.nudge.ui.gallery.*'
+        run: ./gradlew verifyPaparazziDebug --tests 'com.animexdevil.kaizen.ui.gallery.*'
 
       - name: Upload screenshot diffs
         if: failure() && env.RECORD != 'true'
@@ -75,7 +75,7 @@ jobs:
 
       - name: Record goldens
         if: env.RECORD == 'true'
-        run: ./gradlew recordPaparazziDebug --tests 'com.astraedus.nudge.ui.gallery.*'
+        run: ./gradlew recordPaparazziDebug --tests 'com.animexdevil.kaizen.ui.gallery.*'
 
       - name: Upload recorded goldens
         if: env.RECORD == 'true'

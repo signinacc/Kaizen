@@ -71,7 +71,7 @@ and Paparazzi's default lets 0.1% through.
    (`gh run download <run-id> -n paparazzi-goldens -D app/src/test/snapshots`), check the images
    look right, and commit them. Remove the label, so the next push verifies against them.
 
-Locally, `./gradlew recordPaparazziDebug --tests 'com.astraedus.nudge.ui.gallery.*'` is fine for
+Locally, `./gradlew recordPaparazziDebug --tests 'com.animexdevil.kaizen.ui.gallery.*'` is fine for
 looking at a render while you iterate. Don't commit what it writes.
 
 ## Review a diff
@@ -83,7 +83,7 @@ side, with the changed pixels highlighted in the middle panel. Open it and decid
 - **Unintended change**: fix the code. The golden stays.
 - **Intended change**: re-record on CI and commit the new goldens.
 
-Locally: `./gradlew verifyPaparazziDebug --tests 'com.astraedus.nudge.ui.gallery.*'`, then open
+Locally: `./gradlew verifyPaparazziDebug --tests 'com.animexdevil.kaizen.ui.gallery.*'`, then open
 `app/build/paparazzi/failures/`. On a Linux laptop with JDK 17 this has matched CI exactly. If
 it fails locally with no UI change, look at the diff image before believing it, and trust the CI
 run.

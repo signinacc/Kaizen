@@ -14,7 +14,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Nudge"
+rootProject.name = "Kaizen"
 include(":app")
 // The device-QA driver: typed instrumented tests that drive a device through UiDevice WITHOUT
 // suppressing Nudge's accessibility service. A separate, self-instrumenting test APK, so

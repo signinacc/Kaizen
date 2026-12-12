@@ -3,7 +3,7 @@ package dev.astraedus.qadriver
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
-import com.astraedus.nudge.ui.testtags.UiTags
+import com.animexdevil.kaizen.ui.testtags.UiTags
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test

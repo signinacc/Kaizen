@@ -74,10 +74,10 @@ Nudge emits four shapes of window event under one package name, and they do not 
 
 | What it is | Class name it carries | What it means about where the user is |
 |---|---|---|
-| The main app | `com.astraedus.nudge.MainActivity` | the user is **in Nudge**; they left whatever they were in |
-| The block overlay | `com.astraedus.nudge.ui.overlay.BlockOverlayActivity` | Nudge is **in front of** the user |
+| The main app | `com.animexdevil.kaizen.MainActivity` | the user is **in Nudge**; they left whatever they were in |
+| The block overlay | `com.animexdevil.kaizen.ui.overlay.BlockOverlayActivity` | Nudge is **in front of** the user |
 | The overlay TASK's first window | `android.widget.FrameLayout` | nothing yet — it arrives ~600ms before the overlay itself |
-| An awareness overlay | `com.astraedus.nudge.service.AwarenessOverlayWindow` | Nudge drew **on top of** the app the user never left |
+| An awareness overlay | `com.animexdevil.kaizen.service.AwarenessOverlayWindow` | Nudge drew **on top of** the app the user never left |
 
 For three releases all four were `ForegroundSignal.OwnUi`, and `BlockLaunchGate.foregroundAfter`
 moves the foreground to Nudge for `OwnUi`. For the first two that is deliberate and is half of
@@ -88,7 +88,7 @@ issue #31's fix. For the last it is the bug.
 
 ```
 block overlay launch dropped target=com.google.android.keep attributed=com.google.android.keep
-  reason=DROP_FOREGROUND_MOVED foreground=dev.astraedus.nudge
+  reason=DROP_FOREGROUND_MOVED foreground=com.animexdevil.kaizen
 ```
 
 The interaction counter and the time-remaining pill are `TYPE_ACCESSIBILITY_OVERLAY` windows we
@@ -126,13 +126,13 @@ tested `className.startsWith(ownPackageName)` where `ownPackageName` was the **a
 
 | | value | appears as |
 |---|---|---|
-| `applicationId` | `dev.astraedus.nudge` | `event.packageName` |
-| `namespace` | `com.astraedus.nudge` | `event.className`, every class we ship |
+| `applicationId` | `com.animexdevil.kaizen` | `event.packageName` |
+| `namespace` | `com.animexdevil.kaizen` | `event.className`, every class we ship |
 
 The prefix is therefore false for every event this app can emit, so `clearOverlays(packageName,
 "own_app_window")` was dead in production for months — the awareness overlays stopped hiding
 when the user opened Nudge. **Its three unit tests passed throughout**, because they built the
-predicate's constant out of the literal `"com.astraedus.nudge"` and fed it the same literal back.
+predicate's constant out of the literal `"com.animexdevil.kaizen"` and fed it the same literal back.
 `tasks/lessons.md` (2026-09-14) records the general form: *a test that supplies its own value for a
 production constant cannot see that the production value breaks the predicate.*
 
@@ -578,7 +578,7 @@ This is the part to reach for first on the next report, before reading any code.
 # 1. Install a debug build (or enable debug logging: tap the version number in Settings 7 times).
 #    adb install -r DROPS the accessibility grant — re-enable it or you capture nothing:
 adb -s "$DEVICE" shell settings put secure enabled_accessibility_services \
-  dev.astraedus.nudge/com.astraedus.nudge.service.NudgeAccessibilityService
+  com.animexdevil.kaizen/com.animexdevil.kaizen.service.NudgeAccessibilityService
 adb -s "$DEVICE" shell settings put secure accessibility_enabled 1
 
 # 2. Record while reproducing:

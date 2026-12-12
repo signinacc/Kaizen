@@ -10,17 +10,17 @@
 -keepattributes *Annotation*
 
 # AccessibilityService is declared in manifest and instantiated by the system
--keep class com.astraedus.nudge.service.NudgeAccessibilityService { *; }
+-keep class com.animexdevil.kaizen.service.NudgeAccessibilityService { *; }
 
 # BlockOverlayActivity is launched via Intent from the service
--keep class com.astraedus.nudge.ui.overlay.BlockOverlayActivity { *; }
+-keep class com.animexdevil.kaizen.ui.overlay.BlockOverlayActivity { *; }
 
 # Hilt entry points are accessed via reflection
--keep interface com.astraedus.nudge.service.NudgeAccessibilityService$NudgeAccessibilityEntryPoint { *; }
+-keep interface com.animexdevil.kaizen.service.NudgeAccessibilityService$NudgeAccessibilityEntryPoint { *; }
 
 # Room entities and DAOs
--keep class com.astraedus.nudge.data.db.entity.** { *; }
--keep class com.astraedus.nudge.data.db.dao.** { *; }
+-keep class com.animexdevil.kaizen.data.db.entity.** { *; }
+-keep class com.animexdevil.kaizen.data.db.dao.** { *; }
 
 # Keep all service classes (GrayscaleManager, CounterOverlayManager, etc.)
--keep class com.astraedus.nudge.service.** { *; }
+-keep class com.animexdevil.kaizen.service.** { *; }

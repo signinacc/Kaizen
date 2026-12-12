@@ -41,7 +41,7 @@ Full procedure, CI notes, Play upload script and signing details: `docs/releasin
 Clean Architecture in a single module with package boundaries:
 
 ```
-com.astraedus.nudge/
+com.animexdevil.kaizen/
 ├── data/           # Room DB, DAOs, repositories, DataStore preferences
 ├── domain/         # Pure Kotlin models, BlockEngine, use cases (NO Android deps)
 ├── service/        # AccessibilityService, ForegroundService, GrayscaleManager
@@ -149,7 +149,7 @@ gates · L5 lint · L6 bench device), a symptom-to-layer routing table, and why 
 emulator suite are deliberately deferred. Four **musts** for any agent working here:
 
 - **(a) Name the layer** in every bug-fix PR body: *"Layer L1–L6: the test at that layer, or why that layer is not worth building for this bug."* Never answer an ordering bug with another source-grep contract test.
-- **(b) Fixture honesty:** never hand-type a value production reads from `BuildConfig`, the manifest, `build.gradle.kts`, a production `const` or an enum — derive it. (`applicationId` is `dev.astraedus.nudge`, `namespace` is `com.astraedus.nudge`; retyping the wrong one left #33 dead in production for months.)
+- **(b) Fixture honesty:** never hand-type a value production reads from `BuildConfig`, the manifest, `build.gradle.kts`, a production `const` or an enum — derive it. (`applicationId` is `com.animexdevil.kaizen`, `namespace` is `com.animexdevil.kaizen`; retyping the wrong one left #33 dead in production for months.)
 - **(c) Capture before theorising:** any accessibility-service issue gets a committed `scripts/a11y-capture.sh` capture with its `# EXPECTED (test oracle):` header **before** the fix is designed.
 - **(d) Reversed-order counterfactual:** a fix that closes a race by ordering asserts in the same PR that the reversed order still fails.
 
@@ -185,7 +185,7 @@ The AccessibilityService **prominent disclosure** dialog is a Play policy gate t
 rejected on, read `docs/play-store.md` before touching onboarding or the Settings permission flow.
 Listing assets live in `store-listing/`.
 Store text source = `fastlane/metadata/android/en-US/*.txt` (F-Droid reads the same files).
-Push: `gplay metadata push --package dev.astraedus.nudge --dir fastlane/metadata/android --locales en-US --dry-run`, then `--confirm`; verify with `gplay metadata pull` + diff (a trailing-newline-only diff is normal).
+Push: `gplay metadata push --package com.animexdevil.kaizen --dir fastlane/metadata/android --locales en-US --dry-run`, then `--confirm`; verify with `gplay metadata pull` + diff (a trailing-newline-only diff is normal).
 
 ## Backlog
 

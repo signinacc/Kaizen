@@ -74,7 +74,7 @@ rec() {
   printf '      uid=10678 userId=0\n      opPkg=%s\n      flags=0x10\n      notification=\n            number=0\n' "$pkg"
   [[ "$ts" == - ]] || printf '      mCreationTimeMs=%s\n      mUpdateTimeMs=%s\n      mInterruptionTimeMs=0\n' "$ts" "$ts"
 }
-N=dev.astraedus.nudge
+N=com.animexdevil.kaizen
 notif() { # <fixture file> -> "<count> <ts>"
   run_qa "$OUT" NOTIF_FIXTURE="$1" -- "nudge_notif_records" && tr -d '\n' <"$OUT"
 }
@@ -86,7 +86,7 @@ fixture ongoing_first  "rec $N 1 100; rec $N 4 400; rec org.telegram.messenger 7
 fixture ongoing_only   "rec org.telegram.messenger 77 111; rec $N 1 100"
 fixture reminder_only  "rec $N 4 400"
 fixture no_stamp       "rec $N 1 -; rec org.telegram.messenger 77 111"
-fixture decoy          "rec android 1 999 $N/com.astraedus.nudge.service.NudgeAccessibilityService; rec $N 1 100"
+fixture decoy          "rec android 1 999 $N/com.animexdevil.kaizen.service.NudgeAccessibilityService; rec $N 1 100"
 fixture id_prefix      "rec $N 10 500; rec $N 11 600; rec $N 1 100"
 fixture id_prefix_only "rec $N 10 500; rec $N 11 600"
 
@@ -256,7 +256,7 @@ check "a run killed mid-case: the EXIT trap's cleanup puts it back" \
 
 # ─── 6. a11y_is_bound reads the Bound services line, never the Enabled line under it ────
 echo "a11y_is_bound:"
-ENABLED='Enabled services:{{dev.astraedus.nudge/com.astraedus.nudge.service.NudgeAccessibilityService}}'
+ENABLED='Enabled services:{{com.animexdevil.kaizen/com.animexdevil.kaizen.service.NudgeAccessibilityService}}'
 bound() { # <dumpsys accessibility text> -> "bound" / "unbound"
   run_qa "$OUT" FAKE_A11Y="$1" -- \
     "ash() { printf '%b\\n' \"\$FAKE_A11Y\"; }; if a11y_is_bound; then echo bound; else echo unbound; fi" || true
@@ -604,9 +604,9 @@ pick_bounce_apps 3; echo rc=\$?" || true
 pick "com.a com.b com.c com.d" com.a,com.b,com.c,com.d "com.a:yes com.b:yes com.c:yes com.d:yes"
 check "pick_bounce_apps: the first three launchable candidates, in order" \
   test "$(tr '\n' ' ' <"$OUT")" = "com.a com.b com.c rc=0 "
-pick "com.google.android.youtube com.google.android.contacts com.google.android.keep com.google.android.apps.nexuslauncher dev.astraedus.nudge com.a com.b com.c" \
-  com.google.android.youtube,com.google.android.contacts,com.google.android.keep,com.google.android.apps.nexuslauncher,dev.astraedus.nudge,com.a,com.b,com.c \
-  "com.google.android.youtube:yes com.google.android.contacts:yes com.google.android.keep:yes com.google.android.apps.nexuslauncher:yes dev.astraedus.nudge:yes com.a:yes com.b:yes com.c:yes"
+pick "com.google.android.youtube com.google.android.contacts com.google.android.keep com.google.android.apps.nexuslauncher com.animexdevil.kaizen com.a com.b com.c" \
+  com.google.android.youtube,com.google.android.contacts,com.google.android.keep,com.google.android.apps.nexuslauncher,com.animexdevil.kaizen,com.a,com.b,com.c \
+  "com.google.android.youtube:yes com.google.android.contacts:yes com.google.android.keep:yes com.google.android.apps.nexuslauncher:yes com.animexdevil.kaizen:yes com.a:yes com.b:yes com.c:yes"
 check "pick_bounce_apps: never YouTube, the group/boundary apps, the launcher or Nudge" \
   test "$(grep -v '^\[qa\]' "$OUT" | tr '\n' ' ')" = "com.a com.b com.c rc=0 "
 pick "com.google.android.youtube com.a com.b com.c" com.google.android.youtube,com.a,com.b,com.c \
@@ -791,7 +791,7 @@ ncase() { # <case fn> <flags: debug|release|qa> [part rc] [nokey] -> "<case rc>|
         case '$2' in
           release) echo '    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]' ;;
           debug)   echo '    flags=[ DEBUGGABLE HAS_CODE ]' ;;
-          qa)      echo '    flags=[ DEBUGGABLE HAS_CODE ]'; echo '    dev.astraedus.nudge/com.astraedus.nudge.qa.QaControlReceiver' ;;
+          qa)      echo '    flags=[ DEBUGGABLE HAS_CODE ]'; echo '    com.animexdevil.kaizen/com.animexdevil.kaizen.qa.QaControlReceiver' ;;
         esac
       else echo \"ash \$*\" >>\"\$NLOG\"; fi
     }
@@ -810,7 +810,7 @@ check "a dropdown failure on a RELEASE build is a FAIL, not a SKIP" test "$(ncas
 check "nuke-timer on a DEBUG build: the fakescan property is cleared at the end (setprop '')" \
   test "$(ncase case_nuke_timer debug)" = "0|dropdown,scanflow,ash setprop debug.nudge.fakescan 'payload-1',ash setprop debug.nudge.fakescan '',"
 check "nuke-timer on a QA build ends Nuke via the reset command after the scan flow" \
-  bash -c "r='$(ncase case_nuke_timer qa)'; [[ \"\$r\" == 0\|* && \"\$r\" == *'qa.QaControlReceiver -a dev.astraedus.nudge.qa.CMD --es cmd reset'* ]]"
+  bash -c "r='$(ncase case_nuke_timer qa)'; [[ \"\$r\" == 0\|* && \"\$r\" == *'qa.QaControlReceiver -a com.animexdevil.kaizen.qa.CMD --es cmd reset'* ]]"
 check "nuke-timer on a plain DEBUG build never sends the reset command (it leaves Nuke on and says so)" \
   bash -c "! grep -q 'cmd reset' '$NLOG' || true; r='$(ncase case_nuke_timer debug)'; [[ \"\$r\" != *'cmd reset'* ]]"
 
@@ -826,7 +826,7 @@ check "nuke_scan_available reads a DEBUGGABLE build as debug even when dumpsys k
   test "$(cat "$OUT")" = "yes"
 run_qa "$OUT" -- "$(bigdump '    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]'); nuke_scan_available && echo yes || echo no" || true
 check "nuke_scan_available still reads a release build as release" test "$(cat "$OUT")" = "no"
-run_qa "$OUT" -- "$(bigdump '    dev.astraedus.nudge/com.astraedus.nudge.qa.QaControlReceiver'); nuke_has_qa_receiver && echo yes || echo no" || true
+run_qa "$OUT" -- "$(bigdump '    com.animexdevil.kaizen/com.animexdevil.kaizen.qa.QaControlReceiver'); nuke_has_qa_receiver && echo yes || echo no" || true
 check "nuke_has_qa_receiver finds the receiver in a long dump" test "$(cat "$OUT")" = "yes"
 : >"$NLOG"; run_qa "$OUT" NLOG="$NLOG" -- "$(bigdump '  mInputShown=true'); sleep() { :; }; nuke_hide_keyboard" || true
 check "nuke_hide_keyboard presses Back when the keyboard is shown, even in a long dump" \
@@ -979,11 +979,11 @@ WINDOW MANAGER WINDOWS (dumpsys window windows)
     mGivenContentInsets=[0,1147][0,0] mGivenVisibleInsets=[0,1147][0,0]
     mFrame=[0,77][1080,2160] last=[0,77][1080,2160]
     isVisible=true
-  Window #4 Window{29d329c u0 dev.astraedus.nudge/com.astraedus.nudge.MainActivity}:
+  Window #4 Window{29d329c u0 com.animexdevil.kaizen/com.animexdevil.kaizen.MainActivity}:
     mAttrs={(0,0)(wrapxwrap) gr=CENTER sim={adjust=pan} ty=APPLICATION fmt=TRANSPARENT wanim=0x10302ff
     mFrame=[100,77][980,1300] last=[100,77][980,1300]
     isVisible=true
-  Window #5 Window{d6a55ea u0 dev.astraedus.nudge/com.astraedus.nudge.MainActivity}:
+  Window #5 Window{d6a55ea u0 com.animexdevil.kaizen/com.animexdevil.kaizen.MainActivity}:
     mAttrs={(0,0)(fillxfill) sim={adjust=pan forwardNavigation} ty=BASE_APPLICATION wanim=0x10302fe
     isVisible=true
 TXT

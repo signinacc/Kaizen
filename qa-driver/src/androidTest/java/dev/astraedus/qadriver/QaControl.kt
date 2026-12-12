@@ -15,8 +15,8 @@ import org.json.JSONObject
  */
 object QaControl {
 
-    private const val COMPONENT = "${QaDevice.NUDGE_PACKAGE}/com.astraedus.nudge.qa.QaControlReceiver"
-    private const val ACTION = "dev.astraedus.nudge.qa.CMD"
+    private const val COMPONENT = "${QaDevice.NUDGE_PACKAGE}/com.animexdevil.kaizen.qa.QaControlReceiver"
+    private const val ACTION = "com.animexdevil.kaizen.qa.CMD"
 
     /** The bench fixture, shared with the bash harness (`.maestro/fixtures/rules.json`, see build.gradle.kts). */
     private const val FIXTURE_ASSET = "rules.json"

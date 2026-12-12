@@ -193,7 +193,7 @@ tap_text() { # text [timeout] [scroll=0|1] — locate+tap on ONE snapshot (the t
 # foreground", any FATAL for our process), `pidof`, and `dumpsys activity services`.
 if [[ "$CASE" == monitor-start-stop ]]; then
   ROUNDS="${START_STOP_ROUNDS:-3}"
-  SEAM_ACTION="dev.astraedus.nudge.debug.MONITOR_START_STOP"
+  SEAM_ACTION="com.animexdevil.kaizen.debug.MONITOR_START_STOP"
   SEAM_COMPONENT="$(adb shell dumpsys package "$APP_ID" | tr -d '\r' |
     grep -A3 "${SEAM_ACTION}:" | grep -o "${APP_ID}/[A-Za-z0-9_.]*" | head -1)"
   [[ -n "$SEAM_COMPONENT" ]] || fail "no receiver for ${SEAM_ACTION} in ${APP_ID} (not a debug build?)"
@@ -350,7 +350,7 @@ log "accessibility service bound"
 # made the read, and one `result` line with the two clocks), the service's re-evaluation line, and any
 # FATAL / ANR / startForeground failure for our process; plus `pidof` before and after.
 if [[ "$CASE" == window-read-stall ]]; then
-  SEAM_ACTION="dev.astraedus.nudge.debug.WINDOW_READ_STALL"
+  SEAM_ACTION="com.animexdevil.kaizen.debug.WINDOW_READ_STALL"
   SEAM_COMPONENT="$(adb shell dumpsys package "$APP_ID" | tr -d '\r' |
     grep -A3 "${SEAM_ACTION}:" | grep -o "${APP_ID}/[A-Za-z0-9_.]*" | head -1)"
   [[ -n "$SEAM_COMPONENT" ]] || fail "no receiver for ${SEAM_ACTION} in ${APP_ID} (not a debug build?)"
@@ -511,7 +511,7 @@ if [[ "$CASE" == redirect-lookup ]]; then
   done
   [[ -n "$REDIRECT" ]] || fail "no launchable app to use as the redirect app; see installed-packages.txt"
 
-  SEAM_ACTION="dev.astraedus.nudge.debug.SLOW_REDIRECT_LOOKUP"
+  SEAM_ACTION="com.animexdevil.kaizen.debug.SLOW_REDIRECT_LOOKUP"
   # The receiver component as the installed package registers it (no retyped class name).
   SEAM_COMPONENT="$(adb shell dumpsys package "$APP_ID" | tr -d '\r' |
     grep -A3 "${SEAM_ACTION}:" | grep -o "${APP_ID}/[A-Za-z0-9_.]*" | head -1)"

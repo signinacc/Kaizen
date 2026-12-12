@@ -43,10 +43,10 @@
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_ID="dev.astraedus.nudge"
-A11Y_COMPONENT="${APP_ID}/com.astraedus.nudge.service.NudgeAccessibilityService"
-QA_RECEIVER="${APP_ID}/com.astraedus.nudge.qa.QaControlReceiver"
-QA_ACTION="dev.astraedus.nudge.qa.CMD"
+APP_ID="com.animexdevil.kaizen"
+A11Y_COMPONENT="${APP_ID}/com.animexdevil.kaizen.service.NudgeAccessibilityService"
+QA_RECEIVER="${APP_ID}/com.animexdevil.kaizen.qa.QaControlReceiver"
+QA_ACTION="com.animexdevil.kaizen.qa.CMD"
 DRIVER_ID="dev.astraedus.qadriver"
 RUNNER="${DRIVER_ID}/androidx.test.runner.AndroidJUnitRunner"
 FIXTURE="${REPO_ROOT}/.maestro/fixtures/rules.json"

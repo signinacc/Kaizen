@@ -13,7 +13,7 @@ import org.junit.Test
  */
 class DeviceTextTest {
 
-    private val pkg = "dev.astraedus.nudge"
+    private val pkg = "com.animexdevil.kaizen"
 
     @Test
     fun `bound means the Bound services line, never the Enabled line under it`() {
@@ -21,7 +21,7 @@ class DeviceTextTest {
             User state[
                 attributes:{id=0, touchExplorationEnabled=false}
                 Bound services:{}
-                Enabled services:{{dev.astraedus.nudge/com.astraedus.nudge.service.NudgeAccessibilityService}}
+                Enabled services:{{com.animexdevil.kaizen/com.animexdevil.kaizen.service.NudgeAccessibilityService}}
         """.trimIndent()
         assertEquals("{}", DeviceText.boundServicesLine(suppressed))
         assertFalse(DeviceText.isNudgeBound(suppressed))
@@ -37,7 +37,7 @@ class DeviceTextTest {
             Display #0 (activities from top to bottom):
               * Task{9a1 #42 type=standard A=10123:com.google.android.youtube U=0 visible=true}
                 mResumedActivity: ActivityRecord{f00 u0 com.google.android.youtube/com.google.android.apps.youtube.app.watchwhile.WatchWhileActivity t42}
-            mLastPausedActivity: ActivityRecord{abc u0 dev.astraedus.nudge/com.astraedus.nudge.MainActivity t40}
+            mLastPausedActivity: ActivityRecord{abc u0 com.animexdevil.kaizen/com.animexdevil.kaizen.MainActivity t40}
         """.trimIndent()
         assertEquals("com.google.android.youtube", DeviceText.resumedPackage(dump))
         assertNull(DeviceText.resumedPackage("mLastPausedActivity: ActivityRecord{abc u0 x.y/.Z t1}"))
@@ -46,7 +46,7 @@ class DeviceTextTest {
     @Test
     fun `broadcast data keeps the JSON's own quotes`() {
         val out = """
-            Broadcasting: Intent { act=dev.astraedus.nudge.qa.CMD flg=0x400000 cmp=dev.astraedus.nudge/com.astraedus.nudge.qa.QaControlReceiver (has extras) }
+            Broadcasting: Intent { act=com.animexdevil.kaizen.qa.CMD flg=0x400000 cmp=com.animexdevil.kaizen/com.animexdevil.kaizen.qa.QaControlReceiver (has extras) }
             Broadcast completed: result=0, data="{"rules":2,"cmd":"state","ok":true}"
         """.trimIndent()
         assertEquals("""{"rules":2,"cmd":"state","ok":true}""", DeviceText.broadcastData(out))
@@ -58,11 +58,11 @@ class DeviceTextTest {
     fun `the ongoing timestamp is id 1's even when another record is listed first`() {
         // The 2026-10-15 shape: a lingering id=4 reminder BEFORE the id=1 status notification.
         val dump = """
-              NotificationRecord(0x0a: pkg=dev.astraedus.nudge user=UserHandle{0} id=4 tag=null importance=3 key=0|dev.astraedus.nudge|4|null|10123: Notification(channel=nudge_reminders))
+              NotificationRecord(0x0a: pkg=com.animexdevil.kaizen user=UserHandle{0} id=4 tag=null importance=3 key=0|com.animexdevil.kaizen|4|null|10123: Notification(channel=nudge_reminders))
                 mUpdateTimeMs=1000
               NotificationRecord(0x0b: pkg=com.android.systemui user=UserHandle{0} id=1 tag=null importance=2)
                 mUpdateTimeMs=5000
-              NotificationRecord(0x0c: pkg=dev.astraedus.nudge user=UserHandle{0} id=1 tag=null importance=2 key=0|dev.astraedus.nudge|1|null|10123: Notification(channel=nudge_monitor))
+              NotificationRecord(0x0c: pkg=com.animexdevil.kaizen user=UserHandle{0} id=1 tag=null importance=2 key=0|com.animexdevil.kaizen|1|null|10123: Notification(channel=nudge_monitor))
                 mUpdateTimeMs=2000
         """.trimIndent()
         assertEquals(DeviceText.NotifRecords(count = 2, ongoingUpdateTimeMs = 2000), DeviceText.notifRecords(dump, pkg))
@@ -71,13 +71,13 @@ class DeviceTextTest {
     @Test
     fun `an id 1 record with no timestamp never borrows its neighbour's`() {
         val dump = """
-              NotificationRecord(0x0c: pkg=dev.astraedus.nudge user=UserHandle{0} id=1 tag=null)
-              NotificationRecord(0x0a: pkg=dev.astraedus.nudge user=UserHandle{0} id=4 tag=null)
+              NotificationRecord(0x0c: pkg=com.animexdevil.kaizen user=UserHandle{0} id=1 tag=null)
+              NotificationRecord(0x0a: pkg=com.animexdevil.kaizen user=UserHandle{0} id=4 tag=null)
                 mUpdateTimeMs=1000
         """.trimIndent()
         assertEquals(DeviceText.NotifRecords(count = 2, ongoingUpdateTimeMs = null), DeviceText.notifRecords(dump, pkg))
         // id=10 is not id=1.
-        val ten = "  NotificationRecord(0x0d: pkg=dev.astraedus.nudge user=UserHandle{0} id=10 tag=null)\n    mUpdateTimeMs=7"
+        val ten = "  NotificationRecord(0x0d: pkg=com.animexdevil.kaizen user=UserHandle{0} id=10 tag=null)\n    mUpdateTimeMs=7"
         assertNull(DeviceText.notifRecords(ten, pkg).ongoingUpdateTimeMs)
     }
 
