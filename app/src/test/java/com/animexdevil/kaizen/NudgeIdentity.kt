@@ -5,26 +5,25 @@ package com.animexdevil.kaizen
  *
  * ## The trap this closes
  *
- * This app has two identities that look like one another and are never interchangeable:
+ * This app has two independently sourced Android identities with different roles; their configured
+ * values may match, but callers must still use the one appropriate to the question:
  *
  * | | value | where it appears |
  * |---|---|---|
  * | `applicationId` | `com.animexdevil.kaizen` | `AccessibilityEvent.getPackageName()` |
  * | `namespace` | `com.animexdevil.kaizen` | `AccessibilityEvent.getClassName()`, every class we ship |
  *
- * [#33](https://github.com/astraedus/nudge/issues/33) is what happens when a predicate treats them
- * as one: `NudgeAccessibilityService.shouldClearForOwnPackageEvent` asked
- * `className.startsWith(applicationId)`, which is false for every event this app can emit, so the
- * branch it guarded was dead in production for months. **Every one of its unit tests passed** —
- * they built the classifier with `ownPackageName = "com.animexdevil.kaizen"` and then fed that same
- * literal as the event's package, so the two agreed by construction and the real applicationId was
- * never in the room. `tasks/lessons.md` (2026-09-14) records the general form: *a test that supplies
- * its own value for a production constant cannot see that the production value breaks the
- * predicate.*
+ * [#33](https://github.com/astraedus/nudge/issues/33) is the risk of using an application package
+ * value to answer a class-namespace question. Those values can diverge when either build identity
+ * changes; this app currently configures them to match, so the regression guard verifies their
+ * independent sources rather than requiring different text. The older unit tests supplied their
+ * own matching literal and therefore could not catch a production identity drifting away from the
+ * fixture. `tasks/lessons.md` (2026-09-14) records the general form: *a test that supplies its own
+ * value for a production constant cannot see that the production value breaks the predicate.*
  *
- * So there is one place, it is derived, and `OwnClassNamespaceContractTest` asserts the two are
- * different strings — which is the assertion that makes collapsing them back into one a failing
- * test rather than a silently disabled branch.
+ * `OwnClassNamespaceContractTest` keeps each value derived from its proper build source and checks
+ * real class names against the generated class namespace; it does not rely on the two strings being
+ * different, which is not required by Android.
  */
 object NudgeIdentity {
 

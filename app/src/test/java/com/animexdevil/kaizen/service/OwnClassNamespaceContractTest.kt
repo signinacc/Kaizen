@@ -1,35 +1,28 @@
 package com.animexdevil.kaizen.service
 
 import android.view.accessibility.AccessibilityEvent
+import com.animexdevil.kaizen.BuildConfig
 import com.animexdevil.kaizen.NudgeIdentity
 import com.animexdevil.kaizen.domain.block.BlockLaunchGate
 import com.animexdevil.kaizen.testing.SourceScan
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The app has TWO identities and they are not interchangeable. This is what keeps anyone from
- * collapsing them again ([#33](https://github.com/astraedus/nudge/issues/33)).
+ * The application ID and class namespace are separate Android concepts even when this app currently
+ * declares the same string for both. This contract keeps each value tied to its own source rather than
+ * assuming their text must differ ([#33](https://github.com/astraedus/nudge/issues/33)).
  *
- * `applicationId = com.animexdevil.kaizen` is what an accessibility event carries as its package.
- * `namespace = com.animexdevil.kaizen` is what it carries as the prefix of a class name. For months
- * `NudgeAccessibilityService.shouldClearForOwnPackageEvent` asked `className.startsWith(applicationId)`
- * and therefore answered false for every event this app can emit: the `own_app_window` branch ran on
- * no device, ever, and a counter or time-remaining overlay could linger over Nudge's own screens.
+ * `applicationId` is what an accessibility event carries as its package. `namespace` is the package
+ * prefix generated for app classes and `BuildConfig`. `NudgeAccessibilityService` derives its class
+ * namespace from `BuildConfig::class.java`, while `NudgeIdentity` reads the application ID from
+ * `BuildConfig.APPLICATION_ID`; neither value is hard-coded in the test.
  *
- * **Nothing failed.** Its three unit tests built the predicate's own constant out of the literal
- * `"com.animexdevil.kaizen"` and fed it the same literal back, so the production value was never in the
- * room. That is the trap `tasks/lessons.md` (2026-09-14) records in general form, and the reason the
- * assertions here are all against values DERIVED from the real build:
- *
- *  - [NudgeIdentity] reads both identities off `BuildConfig` instead of quoting them;
- *  - the two must be different strings, which is the fact the old code denied;
- *  - both the service's runtime namespace and the pure gate's literal must equal the real one;
- *  - the predicate must answer yes for real class names and no for the applicationId — i.e. the
- *    historic mistake is now a red test, not a silently dead branch.
+ * The assertions below pin each identity to the actual build declarations and ensure the service and
+ * pure gate recognize real Kaizen class names. They do not require the two strings to differ: that is
+ * not an Android requirement and the app's configured `applicationId` and `namespace` currently match.
  */
 class OwnClassNamespaceContractTest {
 
@@ -49,11 +42,10 @@ class OwnClassNamespaceContractTest {
             ?: error("$key not found in app/build.gradle.kts")
 
     @Test
-    fun `the applicationId and the class namespace are different strings`() {
-        assertNotEquals(
-            "if these are ever equal, every predicate that confuses them starts passing by " +
-                "accident and issue #33 becomes invisible again",
-            NudgeIdentity.APPLICATION_ID,
+    fun `application id and class namespace are derived from their own build sources`() {
+        assertEquals(BuildConfig.APPLICATION_ID, NudgeIdentity.APPLICATION_ID)
+        assertEquals(
+            BuildConfig::class.java.name.substringBeforeLast('.'),
             NudgeIdentity.CLASS_NAMESPACE
         )
     }
@@ -131,24 +123,21 @@ class OwnClassNamespaceContractTest {
     }
 
     /**
-     * The counterfactual, and the whole reason this file exists: comparing a class name against the
-     * APPLICATION ID makes the predicate unable to fire. That was production for months.
-     *
-     * Asked of [BlockLaunchGate.isOwnNudgeClass] rather than of
-     * `NudgeAccessibilityService.shouldClearForOwnPackageEvent`, because the service predicate no
-     * longer HAS a parameter to pass the wrong identity through: it reads the derived
-     * `OWN_CLASS_NAMESPACE` itself, so that mistake is now a compile error rather than something a
-     * test has to be watching for. The shared predicate underneath still takes the namespace, and
-     * it is the piece that actually did the comparing, so the historic bug stays reproducible on
-     * demand and stays red.
+     * Production must derive the namespace from a class, not substitute the app ID merely because
+     * the two configured values currently happen to match. The distinction is about provenance and
+     * semantics, not a requirement that their strings differ.
      */
     @Test
-    fun `comparing a class name against the applicationId can never match, which was the bug`() {
+    fun `the service uses the generated class namespace for own-window checks`() {
+        val source = SourceScan.code(
+            SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")
+        )
+        assertTrue(source.contains("BuildConfig::class.java.name.substringBeforeLast('.')"))
+        assertTrue(source.contains("BlockLaunchGate.isOwnNudgeClass(className, OWN_CLASS_NAMESPACE)"))
         realOwnClassNames.forEach { className ->
-            assertFalse(
-                "$className does not start with ${NudgeIdentity.APPLICATION_ID} -- this is issue " +
-                    "#33 reproduced, and it must stay a test rather than a shipped branch",
-                BlockLaunchGate.isOwnNudgeClass(className, NudgeIdentity.APPLICATION_ID)
+            assertTrue(
+                "$className must be recognized by the generated class namespace",
+                BlockLaunchGate.isOwnNudgeClass(className, NudgeIdentity.CLASS_NAMESPACE)
             )
         }
     }

@@ -437,14 +437,12 @@ class NudgeAccessibilityService : AccessibilityService() {
         /**
          * The class NAMESPACE this app's own classes live in, read off a real class.
          *
-         * Never a literal, and never `applicationContext.packageName`. That second mistake is
-         * [#33](https://github.com/astraedus/nudge/issues/33): the applicationId is
-         * `com.animexdevil.kaizen` and every class name an accessibility event can carry starts with
-         * `com.animexdevil.kaizen`, so `className.startsWith(packageName)` was false for every event
-         * this app can emit and [shouldClearForOwnPackageEvent] was dead in production for months.
-         * Its unit tests passed throughout, because they supplied a matching value production never
-         * did — which is why `OwnClassNamespaceContractTest` now ties the test's constants to the
-         * real `BuildConfig.APPLICATION_ID` and the real namespace.
+         * Never a literal, and never `applicationContext.packageName`: it is derived from the
+         * generated `BuildConfig` class, whose package is the configured class namespace. The app's
+         * `applicationId` and `namespace` currently happen to share a value, but are separate build
+         * inputs with different meanings. Keeping this derived from a real class prevents a future
+         * rename of either identity from silently changing which windows are recognized. The
+         * `OwnClassNamespaceContractTest` pins that source to the real build values.
          *
          * `BuildConfig` is generated INTO the namespace, so this is the namespace by construction
          * and a rename moves it. Taken off the class NAME rather than `Class.getPackageName()`,
@@ -470,10 +468,9 @@ class NudgeAccessibilityService : AccessibilityService() {
          * made unwritable rather than policed. It can, so it is: the fix is no longer something a
          * test has to notice.
          *
-         * The counterfactual that reproduces #33 still exists, one level down, on
-         * [BlockLaunchGate.isOwnNudgeClass], the shared predicate this delegates to, which keeps
-         * its namespace parameter so `OwnClassNamespaceContractTest` can show that a class name
-         * tested against the applicationId matches nothing, ever.
+         * The shared predicate [BlockLaunchGate.isOwnNudgeClass] takes a namespace explicitly so
+         * pure tests can exercise the classification rule. Production always supplies the
+         * namespace derived above rather than substituting the event's package name.
          */
         internal fun shouldClearForOwnPackageEvent(
             eventType: Int,
@@ -1710,11 +1707,11 @@ class NudgeAccessibilityService : AccessibilityService() {
 
         if (signal is ForegroundSignal.OwnUi) {
             // ANY window of ours coming forward hides the awareness overlays: the user is looking
-            // at Nudge, not at the app they were counting interactions in. Live again as of issue
-            // #33 — this predicate compared the class name against the applicationId, which is
-            // never its prefix, so for months this line ran and did nothing. The awareness
-            // overlays' OWN windows cannot reach it: they classify as `AwarenessOverlay` and
-            // returned above, so a pill can no longer order itself hidden.
+            // at Nudge, not at the app they were counting interactions in. Issue #33 was caused by
+            // using application identity for a class-namespace comparison; the configured strings
+            // currently match, but production derives the namespace from BuildConfig's class
+            // package. The awareness overlays' OWN windows cannot reach it: they classify as
+            // `AwarenessOverlay` and returned above, so a pill can no longer order itself hidden.
             if (isOwnAppWindowEvent(event)) {
                 clearOverlays(packageName, "own_app_window")
             }

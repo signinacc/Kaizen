@@ -815,21 +815,18 @@ object BlockLaunchGate {
     }
 
     /**
-     * The Kotlin NAMESPACE every class this app ships lives in, which is NOT its applicationId.
-     *
-     * `namespace = "com.animexdevil.kaizen"`, `applicationId = "com.animexdevil.kaizen"`
-     * (`app/build.gradle.kts`). Accessibility events carry the applicationId as the package and a
-     * class name from the namespace, so the two are never interchangeable — and treating them as
-     * interchangeable is [#33](https://github.com/astraedus/nudge/issues/33): the service asked
-     * `className.startsWith(applicationId)`, which is false for every event this app can emit, and
-     * the branch it guarded was dead in production for months while its tests passed.
+     * The Kotlin NAMESPACE every class this app ships lives in. It is configured independently
+     * from `applicationId` in `app/build.gradle.kts`; the two values currently match, but their
+     * roles differ: accessibility events carry the application ID as the package and a generated
+     * class name under the namespace. Code must derive the class prefix from the namespace source,
+     * not assume package identity and class identity are interchangeable ([#33]).
      *
      * A literal rather than a value read off `BuildConfig` for the same reason
      * [MAIN_APP_ACTIVITY_CLASS] is one — this object is pure Kotlin with no Android imports, which
      * is what makes the arrival model JVM-testable. Production never relies on the literal:
      * `NudgeAccessibilityService` derives the namespace from a real class at runtime and passes it
-     * in. `OwnClassNamespaceContractTest` pins the two against each other, and against
-     * `BuildConfig.APPLICATION_ID`, so a rename of either cannot silently disable a branch again.
+     * in. `OwnClassNamespaceContractTest` pins the literal and runtime-derived value to the
+     * namespace configured by the build.
      */
     const val OWN_CLASS_NAMESPACE = "com.animexdevil.kaizen"
 
