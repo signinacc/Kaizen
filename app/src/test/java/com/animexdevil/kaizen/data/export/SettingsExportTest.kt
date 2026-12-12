@@ -108,8 +108,8 @@ class SettingsExportTest {
         assertEquals(48, settings.getInt("strictModeChallengeLength"))
         assertEquals(true, settings.getBoolean("bounceCheckInEnabled"))
         assertEquals(true, settings.getBoolean("cameraOnBlockScreens"))
-        assertEquals(30, settings.getInt("phoneKaizenThresholdMinutes"))
-        assertEquals(10, settings.getInt("phoneKaizenPauseSeconds"))
+        assertEquals(30, settings.getInt("phoneNudgeThresholdMinutes"))
+        assertEquals(10, settings.getInt("phoneNudgePauseSeconds"))
         assertEquals("Not today.", settings.getString("customHardBlockMessages"))
         // The other payloads are untouched by its presence.
         assertEquals(1, json.getJSONArray("rules").length())

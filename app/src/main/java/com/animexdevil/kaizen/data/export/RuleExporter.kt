@@ -421,9 +421,9 @@ class RuleExporter @Inject constructor() {
         settings.emergencyPassEnabled?.let { put("emergencyPassEnabled", it) }
         settings.bounceCheckInEnabled?.let { put("bounceCheckInEnabled", it) }
         settings.cameraOnBlockScreens?.let { put("cameraOnBlockScreens", it) }
-        settings.phoneNudgeEnabled?.let { put("phoneKaizenEnabled", it) }
-        settings.phoneNudgeThresholdMinutes?.let { put("phoneKaizenThresholdMinutes", it) }
-        settings.phoneNudgePauseSeconds?.let { put("phoneKaizenPauseSeconds", it) }
+        settings.phoneNudgeEnabled?.let { put("phoneNudgeEnabled", it) }
+        settings.phoneNudgeThresholdMinutes?.let { put("phoneNudgeThresholdMinutes", it) }
+        settings.phoneNudgePauseSeconds?.let { put("phoneNudgePauseSeconds", it) }
         settings.customDelayTitles?.let { put("customDelayTitles", it) }
         settings.customDelaySubtitles?.let { put("customDelaySubtitles", it) }
         settings.customHardBlockMessages?.let { put("customHardBlockMessages", it) }
@@ -582,21 +582,21 @@ class RuleExporter @Inject constructor() {
             emergencyPassEnabled = obj.setting("emergencyPassEnabled", onSkip) { booleanValue(it) },
             bounceCheckInEnabled = obj.setting("bounceCheckInEnabled", onSkip) { booleanValue(it) },
             cameraOnBlockScreens = obj.setting("cameraOnBlockScreens", onSkip) { booleanValue(it) },
-            phoneNudgeEnabled = obj.setting("phoneKaizenEnabled", onSkip) { booleanValue(it) },
+            phoneNudgeEnabled = obj.setting("phoneNudgeEnabled", onSkip) { booleanValue(it) },
             phoneNudgeThresholdMinutes =
-                obj.setting("phoneKaizenThresholdMinutes", onSkip) { key ->
+                obj.setting("phoneNudgeThresholdMinutes", onSkip) { key ->
                     intValue(key).also { minutes ->
                         require(minutes in PhoneNudge.MIN_THRESHOLD_MINUTES..PhoneNudge.MAX_THRESHOLD_MINUTES) {
-                            "phone kaizen threshold $minutes is outside " +
-                                "${PhoneKaizen.MIN_THRESHOLD_MINUTES}..${PhoneKaizen.MAX_THRESHOLD_MINUTES}"
+                            "phone nudge threshold $minutes is outside " +
+                                "${PhoneNudge.MIN_THRESHOLD_MINUTES}..${PhoneNudge.MAX_THRESHOLD_MINUTES}"
                         }
                     }
                 },
-            phoneNudgePauseSeconds = obj.setting("phoneKaizenPauseSeconds", onSkip) { key ->
+            phoneNudgePauseSeconds = obj.setting("phoneNudgePauseSeconds", onSkip) { key ->
                 intValue(key).also { seconds ->
                     require(seconds in PhoneNudge.MIN_PAUSE_SECONDS..PhoneNudge.MAX_PAUSE_SECONDS) {
-                        "phone kaizen pause $seconds is outside " +
-                            "${PhoneKaizen.MIN_PAUSE_SECONDS}..${PhoneKaizen.MAX_PAUSE_SECONDS}"
+                        "phone nudge pause $seconds is outside " +
+                            "${PhoneNudge.MIN_PAUSE_SECONDS}..${PhoneNudge.MAX_PAUSE_SECONDS}"
                     }
                 }
             },

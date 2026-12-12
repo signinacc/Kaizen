@@ -109,8 +109,8 @@ class UserPresentReceiverContractTest {
     @Test
     fun `unlock serves the phone nudge and the first-unlock anchor, and only unlock stamps`() {
         assertTrue(
-            "the phone kaizen must still learn about the unlock",
-            userPresentBranch.contains("phoneKaizen.onUnlocked()")
+            "the phone nudge must still learn about the unlock",
+            userPresentBranch.contains("phoneNudge.onUnlocked()")
         )
         assertTrue(
             "the evidence line describes the delivery",
