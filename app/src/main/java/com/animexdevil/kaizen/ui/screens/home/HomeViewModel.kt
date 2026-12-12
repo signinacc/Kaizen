@@ -345,6 +345,24 @@ class HomeViewModel @Inject constructor(
      * tile reads today's cell out of the weekly value rather than issuing its own day query.
      * Two reads would be two chances to disagree on one screen, which is the bug this replaced.
      */
+    private val screenTimeFlow = dayStartFlow.flatMapLatest { dayStart ->
+        flow {
+            while (true) {
+                val weeklyUsage = screenTimeProvider.getWeeklyUsage(dayStart)
+                emit(
+                    ScreenTimeSnapshot(
+                        dayStartMs = dayStart,
+                        hasPermission = screenTimeProvider.hasPermission(),
+                        todayMs = weeklyUsage.totalOn(dayStart),
+                        weeklyTotals = weeklyUsage.dailyTotals(),
+                        weeklyPerApp = (0 until weeklyUsage.days).map(weeklyUsage::perApp)
+                    )
+                )
+                delay(POLL_INTERVAL_MS)
+            }
+        }
+    }.flowOn(ioDispatcher)
+
     /** The preceding seven-day window is static until the local day changes; avoid polling it. */
     private val previousWeekTotalFlow = dayStartFlow.flatMapLatest { dayStart ->
         flow {
