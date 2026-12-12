@@ -53,7 +53,7 @@ class RedirectLookupSeamScopeContractTest {
     @Test
     fun `the fields the seam swaps still exist under the names it uses`() {
         val repository = SourceScan.mainFile(
-            "java/com/astraedus/kaizen/data/repository/InstalledAppsRepository.kt"
+            "java/com/animexdevil/kaizen/data/repository/InstalledAppsRepository.kt"
         ).readText()
         assertTrue(
             "InstalledAppsRepository must keep `private val source: InstalledAppsSource` " +
@@ -67,7 +67,7 @@ class RedirectLookupSeamScopeContractTest {
         )
 
         val seam = SourceScan.appFile(
-            "src/debug/java/com/astraedus/kaizen/data/repository/RedirectLookupDebugReceiver.kt"
+            "src/debug/java/com/animexdevil/kaizen/data/repository/RedirectLookupDebugReceiver.kt"
         ).readText()
         assertTrue(seam.contains("SOURCE_FIELD = \"source\""))
         assertTrue(seam.contains("CACHE_FIELD = \"cachedApps\""))

@@ -24,7 +24,7 @@ class WindowReadStallSeamScopeContractTest {
     private fun sourcesUnder(dir: File): List<File> =
         dir.walkTopDown().filter { it.isFile && (it.extension == "kt" || it.extension == "xml") }.toList()
 
-    private val seamFile = "src/debug/java/com/astraedus/kaizen/service/WindowReadStallDebugReceiver.kt"
+    private val seamFile = "src/debug/java/com/animexdevil/kaizen/service/WindowReadStallDebugReceiver.kt"
 
     @Test
     fun `the seam and its action appear only under src debug`() {
@@ -59,14 +59,14 @@ class WindowReadStallSeamScopeContractTest {
     fun `the fields the seam reflects on exist in the service, and only the seam reassigns the read`() {
         val seam = SourceScan.code(SourceScan.appFile(seamFile))
         val service = SourceScan.code(
-            SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt")
+            SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")
         )
         assertTrue(seam.contains("const val INSTANCE_FIELD = \"instance\""))
         assertTrue(seam.contains("const val READ_FIELD = \"activeWindowRead\""))
         assertTrue(seam.contains("const val FIRST_UNLOCK_FRAME = \"reevaluateForegroundForFirstUnlock\""))
         assertTrue(
             "the service must keep `private var instance` (the seam reads it by reflection)",
-            Regex("""private var instance: KaizenAccessibilityService\?""").containsMatchIn(service)
+            Regex("""private var instance: NudgeAccessibilityService\?""").containsMatchIn(service)
         )
         assertTrue(
             "the service must keep the `activeWindowRead` field the seam wraps",

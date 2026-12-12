@@ -41,7 +41,7 @@ class InterventionsDelegationContractTest {
     private fun mainSources(): List<File> = SourceScan.kotlinSources()
 
     private val calculator =
-        source("main/java/com/astraedus/kaizen/ui/screens/stats/InsightsCalculator.kt")
+        source("main/java/com/animexdevil/kaizen/ui/screens/stats/InsightsCalculator.kt")
 
     @Test
     fun `there is exactly one per-app intervention ranking in the calculator`() {
@@ -83,7 +83,7 @@ class InterventionsDelegationContractTest {
     @Test
     fun `the home dashboard reads the same shared function`() {
         val homeViewModel =
-            source("main/java/com/astraedus/kaizen/ui/screens/home/HomeViewModel.kt")
+            source("main/java/com/animexdevil/kaizen/ui/screens/home/HomeViewModel.kt")
 
         assertTrue(
             "HomeViewModel must source its top-blocked list from InsightsCalculator.topBlockedApps.",
@@ -110,7 +110,7 @@ class InterventionsDelegationContractTest {
     @Test
     fun `the home dashboard asks for the shared boundary instead of re-deriving it`() {
         val homeViewModel =
-            source("main/java/com/astraedus/kaizen/ui/screens/home/HomeViewModel.kt")
+            source("main/java/com/animexdevil/kaizen/ui/screens/home/HomeViewModel.kt")
         val calls = Regex("""startOfTrailingWeek\(""").findAll(homeViewModel).count()
 
         assertEquals(

@@ -23,7 +23,7 @@ import com.animexdevil.kaizen.testing.SourceScan
 class BlockOverlayWalkAwayContractTest {
 
     private val source: String by lazy {
-        SourceScan.kotlinFile("com/astraedus/kaizen/ui/overlay/BlockOverlayActivity.kt").readText()
+        SourceScan.kotlinFile("com/animexdevil/kaizen/ui/overlay/BlockOverlayActivity.kt").readText()
     }
 
     /**
@@ -60,8 +60,8 @@ class BlockOverlayWalkAwayContractTest {
     @Test
     fun `going home prefers the accessibility service global action, with an intent fallback`() {
         assertTrue(
-            "walk-away must prefer KaizenAccessibilityService.requestGoHome()",
-            source.contains("KaizenAccessibilityService.requestGoHome()")
+            "walk-away must prefer NudgeAccessibilityService.requestGoHome()",
+            source.contains("NudgeAccessibilityService.requestGoHome()")
         )
         assertTrue(
             "a HOME intent must remain as the fallback when the service is not connected",

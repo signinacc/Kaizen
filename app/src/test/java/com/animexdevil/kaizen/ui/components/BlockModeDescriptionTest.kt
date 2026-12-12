@@ -38,10 +38,10 @@ class BlockModeDescriptionTest {
     @Test
     fun `the group and All apps editors ask for the many-apps sentence`() {
         // Both editors draw the one shared How / When block, and it asks for that sentence.
-        val shared = SourceScan.kotlinFile("com/astraedus/kaizen/ui/components/rule/HowAndWhenFields.kt").readText()
+        val shared = SourceScan.kotlinFile("com/animexdevil/kaizen/ui/components/rule/HowAndWhenFields.kt").readText()
         assertTrue(shared.contains("blockModeDescription(mode, manyApps = true)"))
         for (path in listOf("groups/GroupEditorScreen.kt", "allapps/AllAppsEditorScreen.kt")) {
-            val source = SourceScan.kotlinFile("com/astraedus/kaizen/ui/screens/$path").readText()
+            val source = SourceScan.kotlinFile("com/animexdevil/kaizen/ui/screens/$path").readText()
             assertTrue(path, source.contains("HowAndWhenFields("))
             assertFalse(path, source.contains("blockModeDescription("))
         }

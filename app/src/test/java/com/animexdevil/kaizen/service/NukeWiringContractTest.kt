@@ -24,7 +24,7 @@ class NukeWiringContractTest {
     /** Code only: these sources explain in prose the very calls they must not make. */
     private fun code(text: String): String = SourceScan.stripComments(text)
 
-    private val service by lazy { code(read("com/astraedus/kaizen/service/KaizenAccessibilityService.kt")) }
+    private val service by lazy { code(read("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")) }
 
     private fun body(source: String, signature: String, nextSignature: String): String {
         val start = source.indexOf(signature)
@@ -116,7 +116,7 @@ class NukeWiringContractTest {
 
     @Test
     fun `Nuke engages the OS escape-route guard`() {
-        val settingsEscape = code(read("com/astraedus/kaizen/service/SettingsEscapeGuard.kt"))
+        val settingsEscape = code(read("com/animexdevil/kaizen/service/SettingsEscapeGuard.kt"))
         val guard = SourceScan.bodyOf(settingsEscape, "fun maybeGuardSettingsEscape(")
         assertTrue(guard.contains("val nukeGuarding = isNukeActive()"))
         assertTrue(guard.contains("if (!isStrictModeEnabled() && !nukeGuarding) return"))
@@ -130,8 +130,8 @@ class NukeWiringContractTest {
 
     // --- the overlay ----------------------------------------------------------------------------
 
-    private val overlayActivity by lazy { code(read("com/astraedus/kaizen/ui/overlay/BlockOverlayActivity.kt")) }
-    private val nukeContent by lazy { code(read("com/astraedus/kaizen/ui/overlay/NukeBlockContent.kt")) }
+    private val overlayActivity by lazy { code(read("com/animexdevil/kaizen/ui/overlay/BlockOverlayActivity.kt")) }
+    private val nukeContent by lazy { code(read("com/animexdevil/kaizen/ui/overlay/NukeBlockContent.kt")) }
 
     @Test
     fun `the Nuke overlay has no daily pass, and cannot be given one`() {
@@ -177,7 +177,7 @@ class NukeWiringContractTest {
 
     @Test
     fun `opening the Nuke screen banks the timer`() {
-        val vm = code(read("com/astraedus/kaizen/ui/screens/nuke/NukeViewModel.kt"))
+        val vm = code(read("com/animexdevil/kaizen/ui/screens/nuke/NukeViewModel.kt"))
         val init = vm.substring(vm.indexOf("init {"))
         assertTrue(init.substringBefore("\n    }").contains("preferences.checkpointNukeTimer(clock.now())"))
     }
@@ -193,19 +193,19 @@ class NukeWiringContractTest {
             "Calendar.", "Clock.system", "SystemClock.uptimeMillis", "SystemClock.currentThreadTimeMillis"
         )
         listOf(
-            "com/astraedus/kaizen/domain/nuke/NukeTimer.kt",
-            "com/astraedus/kaizen/domain/nuke/NukePolicy.kt",
-            "com/astraedus/kaizen/domain/nuke/NukeScan.kt",
-            "com/astraedus/kaizen/ui/nuke/NukeGate.kt",
-            "com/astraedus/kaizen/service/AndroidNukeClock.kt",
-            "com/astraedus/kaizen/service/NukeTimerCheckpoint.kt"
+            "com/animexdevil/kaizen/domain/nuke/NukeTimer.kt",
+            "com/animexdevil/kaizen/domain/nuke/NukePolicy.kt",
+            "com/animexdevil/kaizen/domain/nuke/NukeScan.kt",
+            "com/animexdevil/kaizen/ui/nuke/NukeGate.kt",
+            "com/animexdevil/kaizen/service/AndroidNukeClock.kt",
+            "com/animexdevil/kaizen/service/NukeTimerCheckpoint.kt"
         ).forEach { path ->
             val source = code(read(path))
             wallClock.forEach { read ->
                 assertFalse("$path must not read the wall clock ($read): the timer is monotonic", source.contains(read))
             }
         }
-        val android = code(read("com/astraedus/kaizen/service/AndroidNukeClock.kt"))
+        val android = code(read("com/animexdevil/kaizen/service/AndroidNukeClock.kt"))
         assertTrue(android.contains("SystemClock.elapsedRealtime()"))
         assertTrue(android.contains("Settings.Global.BOOT_COUNT"))
     }

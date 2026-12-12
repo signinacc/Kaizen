@@ -42,12 +42,12 @@ class ServiceLifecycleContractTest {
         return text.replace(Regex("""<!--[\s\S]*?-->"""), "")
     }
 
-    private val bootReceiver = "main/java/com/astraedus/kaizen/service/BootReceiver.kt"
-    private val monitorService = "main/java/com/astraedus/kaizen/service/KaizenMonitorService.kt"
-    private val watchdogWorker = "main/java/com/astraedus/kaizen/service/ProtectionWatchdogWorker.kt"
-    private val protectionCheck = "main/java/com/astraedus/kaizen/service/ProtectionCheck.kt"
-    private val mainActivity = "main/java/com/astraedus/kaizen/MainActivity.kt"
-    private val application = "main/java/com/astraedus/kaizen/KaizenApp.kt"
+    private val bootReceiver = "main/java/com/animexdevil/kaizen/service/BootReceiver.kt"
+    private val monitorService = "main/java/com/animexdevil/kaizen/service/KaizenMonitorService.kt"
+    private val watchdogWorker = "main/java/com/animexdevil/kaizen/service/ProtectionWatchdogWorker.kt"
+    private val protectionCheck = "main/java/com/animexdevil/kaizen/service/ProtectionCheck.kt"
+    private val mainActivity = "main/java/com/animexdevil/kaizen/MainActivity.kt"
+    private val application = "main/java/com/animexdevil/kaizen/KaizenApp.kt"
 
     /**
      * Every source file that could hold a `NudgeMonitorService.start` call. The point of the
@@ -169,7 +169,7 @@ class ServiceLifecycleContractTest {
             "$mainActivity must observe kaizenPreferences.shouldMonitor",
             text.contains("kaizenPreferences.shouldMonitor")
         )
-        val preferences = source("main/java/com/astraedus/kaizen/data/preferences/KaizenPreferences.kt")
+        val preferences = source("main/java/com/animexdevil/kaizen/data/preferences/NudgePreferences.kt")
         val shouldMonitor = Regex("""val shouldMonitor[\s\S]{0,300}?distinctUntilChanged""").find(preferences)?.value
         assertTrue("KaizenPreferences must define shouldMonitor", shouldMonitor != null)
         assertTrue(
@@ -250,7 +250,7 @@ class ServiceLifecycleContractTest {
      */
     @Test
     fun `liveness is read from the bound-services list, not from the enabled setting`() {
-        val status = source("main/java/com/astraedus/kaizen/service/ProtectionStatus.kt")
+        val status = source("main/java/com/animexdevil/kaizen/service/ProtectionStatus.kt")
 
         assertTrue(
             "ProtectionStatus must read liveness from getEnabledAccessibilityServiceList " +
@@ -427,7 +427,7 @@ class ServiceLifecycleContractTest {
      */
     @Test
     fun `a rebind restarts the foreground clock, after the cache is populated`() {
-        val text = source("main/java/com/astraedus/kaizen/service/KaizenAccessibilityService.kt")
+        val text = source("main/java/com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")
         val connected = text.substringAfter("override fun onServiceConnected()")
             .substringBefore("override fun onAccessibilityEvent(")
         val populate = connected.indexOf("counterCache.forceRefresh")

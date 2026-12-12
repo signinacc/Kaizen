@@ -197,7 +197,7 @@ class BackupImportGateTest {
         )
         assertTrue(
             "the writer must ask whether the payload weakens protection",
-            SourceScan.kotlinFile("com/astraedus/kaizen/ui/backup/BackupViewModel.kt")
+            SourceScan.kotlinFile("com/animexdevil/kaizen/ui/backup/BackupViewModel.kt")
                 .readText()
                 .contains("importRulesUseCase.weakensProtection(")
         )

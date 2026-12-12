@@ -15,7 +15,7 @@ import org.junit.Test
  */
 class ChartSelectionContractTest {
 
-    private val statsDir = "com/astraedus/kaizen/ui/screens/stats"
+    private val statsDir = "com/animexdevil/kaizen/ui/screens/stats"
     private val charts = listOf("charts/WeeklyBarChart.kt", "charts/BlockedTrendChart.kt")
     private val screens = listOf("StatsScreen.kt", "AppDetailScreen.kt")
 
@@ -46,7 +46,7 @@ class ChartSelectionContractTest {
     /** Home embeds the same charts read-only; a callback there starts an interaction it cannot show. */
     @Test
     fun `the home dashboard embeds the charts read-only`() {
-        val home = SourceScan.kotlinFile("com/astraedus/kaizen/ui/screens/home/HomeScreen.kt")
+        val home = SourceScan.kotlinFile("com/animexdevil/kaizen/ui/screens/home/HomeScreen.kt")
         SourceScan.assertNoCall(
             home,
             "onSelectDay =",

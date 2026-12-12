@@ -21,7 +21,7 @@ class AppListItemCheckboxRowContractTest {
 
     /** Each `AppListItem(...)` call in production UI code, as its full argument text. */
     private fun appListItemCalls(): List<Pair<String, String>> =
-        SourceScan.kotlinSources("com/astraedus/kaizen/ui").flatMap { file ->
+        SourceScan.kotlinSources("com/animexdevil/kaizen/ui").flatMap { file ->
             val code = SourceScan.code(file)
             Regex("""\bAppListItem\(""").findAll(code)
                 // Skip the declaration itself.

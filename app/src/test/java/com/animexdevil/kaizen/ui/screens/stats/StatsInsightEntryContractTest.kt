@@ -39,8 +39,8 @@ class StatsInsightEntryContractTest {
             .joinToString("\n") { it.substringBefore("//") }
     }
 
-    private val statsScreen = "main/java/com/astraedus/kaizen/ui/screens/stats/StatsScreen.kt"
-    private val navGraph = "main/java/com/astraedus/kaizen/ui/navigation/NavGraph.kt"
+    private val statsScreen = "main/java/com/animexdevil/kaizen/ui/screens/stats/StatsScreen.kt"
+    private val navGraph = "main/java/com/animexdevil/kaizen/ui/navigation/NavGraph.kt"
 
     /** The two destinations Usage Stats owes an entry point to. */
     private val callbacks = listOf("onNavigateToWillpower", "onNavigateToInterventions")

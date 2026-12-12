@@ -42,13 +42,13 @@ class ScreenTimeSourceContractTest {
     }
 
     private val screenTimeProvider =
-        "main/java/com/astraedus/kaizen/data/repository/ScreenTimeProvider.kt"
+        "main/java/com/animexdevil/kaizen/data/repository/ScreenTimeProvider.kt"
 
     /** Every screen that draws a screen-time bar and a number describing one of those bars. */
     private val screenTimeConsumers = listOf(
-        "main/java/com/astraedus/kaizen/ui/screens/stats/StatsViewModel.kt",
-        "main/java/com/astraedus/kaizen/ui/screens/stats/AppDetailViewModel.kt",
-        "main/java/com/astraedus/kaizen/ui/screens/home/HomeViewModel.kt"
+        "main/java/com/animexdevil/kaizen/ui/screens/stats/StatsViewModel.kt",
+        "main/java/com/animexdevil/kaizen/ui/screens/stats/AppDetailViewModel.kt",
+        "main/java/com/animexdevil/kaizen/ui/screens/home/HomeViewModel.kt"
     )
 
     /** The exact API that shipped the bug. */
@@ -169,7 +169,7 @@ class ScreenTimeSourceContractTest {
     @Test
     fun `day boundaries are walked by calendar, not by adding 24 hours`() {
         val dayWalkers = screenTimeConsumers + listOf(
-            "main/java/com/astraedus/kaizen/ui/screens/stats/StatsCalculator.kt",
+            "main/java/com/animexdevil/kaizen/ui/screens/stats/StatsCalculator.kt",
             screenTimeProvider
         )
         dayWalkers.forEach { path ->

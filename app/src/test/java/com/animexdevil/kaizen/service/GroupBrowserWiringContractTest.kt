@@ -28,7 +28,7 @@ class GroupBrowserWiringContractTest {
     /** Code only: these sources explain in prose the very calls they must not make. */
     private fun code(text: String): String = SourceScan.stripComments(text)
 
-    private val service by lazy { code(read("com/astraedus/kaizen/service/KaizenAccessibilityService.kt")) }
+    private val service by lazy { code(read("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")) }
 
     private fun body(source: String, signature: String, nextSignature: String): String {
         val start = source.indexOf(signature)

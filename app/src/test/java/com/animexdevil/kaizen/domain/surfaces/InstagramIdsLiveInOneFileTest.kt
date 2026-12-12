@@ -99,7 +99,7 @@ class InstagramIdsLiveInOneFileTest {
      */
     @Test
     fun `no domain file except the adapter carries instagram view ids`() {
-        val offenders = File(mainSourceRoot(), "com/astraedus/kaizen/domain")
+        val offenders = File(mainSourceRoot(), "com/animexdevil/kaizen/domain")
             .walkTopDown()
             .filter { it.isFile && it.extension == "kt" }
             .filter { it.name != "InstagramSurfaces.kt" }
@@ -124,7 +124,7 @@ class InstagramIdsLiveInOneFileTest {
     @Test
     fun `the instagram adapter carries no other app's view ids`() {
         val source = stripComments(
-            File(mainSourceRoot(), "com/astraedus/kaizen/domain/surfaces/InstagramSurfaces.kt").readText()
+            File(mainSourceRoot(), "com/animexdevil/kaizen/domain/surfaces/InstagramSurfaces.kt").readText()
         )
         listOf(
             "com.google.android.youtube:id/",

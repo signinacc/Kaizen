@@ -55,7 +55,7 @@ class LivePermissionStateContractTest {
         text.replace(Regex("""\s+"""), " ")
 
     private val settingsScreen =
-        "main/java/com/astraedus/kaizen/ui/screens/settings/SettingsScreen.kt"
+        "main/java/com/animexdevil/kaizen/ui/screens/settings/SettingsScreen.kt"
 
     /** The exact shape that shipped the bug: a permission read wrapped directly in `remember`. */
     @Test
@@ -215,7 +215,7 @@ class LivePermissionStateContractTest {
      */
     @Test
     fun `the accessibility service announces both its bind and its teardown`() {
-        val text = source("main/java/com/astraedus/kaizen/service/KaizenAccessibilityService.kt")
+        val text = source("main/java/com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")
 
         val connectedBody = text.substringAfter("fun onServiceConnected()", "")
             .substringBefore("\n    override fun ")
@@ -223,14 +223,14 @@ class LivePermissionStateContractTest {
             .substringBefore("\n    override fun ")
 
         assertTrue(
-            "KaizenAccessibilityService.onServiceConnected must call " +
+            "NudgeAccessibilityService.onServiceConnected must call " +
                 "AccessibilityConnectionSignal.onConnectionChanged(), that callback is the " +
                 "earliest correct moment to re-read, and without it the Settings screen stays " +
                 "latched on the pre-bind reading",
             connectedBody.contains("AccessibilityConnectionSignal.onConnectionChanged()")
         )
         assertTrue(
-            "KaizenAccessibilityService.onDestroy must call the same signal, a green tick over a " +
+            "NudgeAccessibilityService.onDestroy must call the same signal, a green tick over a " +
                 "service that has just stopped is the original false-success bug, mirrored",
             destroyBody.contains("AccessibilityConnectionSignal.onConnectionChanged()")
         )

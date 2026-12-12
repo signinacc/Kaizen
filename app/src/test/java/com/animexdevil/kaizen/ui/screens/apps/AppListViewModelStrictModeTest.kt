@@ -320,8 +320,8 @@ class AppListViewModelStrictModeTest {
     @Test
     fun `the switch and the editor ask through the one predicate`() {
         // One function, two callers: the switch cannot drift from the editor's Save.
-        val vmSrc = SourceScan.kotlinFile("com/astraedus/kaizen/ui/screens/apps/AppListViewModel.kt").readText()
-        val formSrc = SourceScan.kotlinFile("com/astraedus/kaizen/ui/screens/allapps/AllAppsForm.kt").readText()
+        val vmSrc = SourceScan.kotlinFile("com/animexdevil/kaizen/ui/screens/apps/AppListViewModel.kt").readText()
+        val formSrc = SourceScan.kotlinFile("com/animexdevil/kaizen/ui/screens/allapps/AllAppsForm.kt").readText()
         assertTrue(vmSrc.contains("confirmsSwitchOn(rule)"))
         assertTrue(formSrc.contains("AllAppsForm.from(rule).copy(enabled = true).confirmsOnSave"))
     }

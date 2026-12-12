@@ -34,7 +34,7 @@ import org.junit.Test
  */
 class ServiceTeardownContractTest {
 
-    private val relativePath = "main/java/com/astraedus/kaizen/service/KaizenAccessibilityService.kt"
+    private val relativePath = "main/java/com/animexdevil/kaizen/service/NudgeAccessibilityService.kt"
 
     /**
      * The file's CODE. Comments go first — this file documents the very bug it was fixed for, and

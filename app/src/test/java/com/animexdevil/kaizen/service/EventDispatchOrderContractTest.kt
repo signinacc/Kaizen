@@ -32,7 +32,7 @@ import org.junit.Test
 class EventDispatchOrderContractTest {
 
     private val source: String by lazy {
-        SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt").readText()
+        SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt").readText()
     }
 
     /** The body of `onAccessibilityEvent`, up to the start of the next top-level declaration. */
@@ -372,7 +372,7 @@ class EventDispatchOrderContractTest {
         // ...and the OTHER caller must keep reading it in every build. This half is what makes the
         // counter able to tell a comments sheet from the feed behind it, so an "optimisation" that
         // gated it on the trace would silently break the fix in release only -- the worst place.
-        val handler = SourceScan.kotlinFile("com/astraedus/kaizen/service/InteractionHandler.kt").readText()
+        val handler = SourceScan.kotlinFile("com/animexdevil/kaizen/service/InteractionHandler.kt").readText()
         assertFalse(
             "the counter's source read must NOT be gated on debug logging",
             stripComments(handler).contains("isDebugEnabled")
@@ -440,7 +440,7 @@ class EventDispatchOrderContractTest {
      */
     @Test
     fun `every sitting-model call from the service uses the monotonic clock`() {
-        val manager = SourceScan.kotlinFile("com/astraedus/kaizen/service/PassthroughManager.kt").readText()
+        val manager = SourceScan.kotlinFile("com/animexdevil/kaizen/service/PassthroughManager.kt").readText()
 
         val clockTakingMethods = Regex("""fun (\w+)\([^)]*\bnowMs: Long""")
             .findAll(stripComments(manager))

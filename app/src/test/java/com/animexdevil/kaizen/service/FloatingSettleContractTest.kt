@@ -18,8 +18,8 @@ class FloatingSettleContractTest {
 
     /** The service and the class that owns its window list: neither may skip the settle. */
     private val sources: Map<String, String> by lazy {
-        listOf("KaizenAccessibilityService", "FloatingWindows").associateWith {
-            SourceScan.kotlinFile("com/astraedus/kaizen/service/$it.kt").readText()
+        listOf("NudgeAccessibilityService", "FloatingWindows").associateWith {
+            SourceScan.kotlinFile("com/animexdevil/kaizen/service/$it.kt").readText()
         }
     }
 
@@ -27,7 +27,7 @@ class FloatingSettleContractTest {
     fun `the service never asks a single window list whether a window is floating`() {
         assertTrue(
             "source slice is the real service",
-            sources.getValue("KaizenAccessibilityService").contains("class KaizenAccessibilityService")
+            sources.getValue("NudgeAccessibilityService").contains("class NudgeAccessibilityService")
         )
         assertTrue(
             "source slice is the real window owner",

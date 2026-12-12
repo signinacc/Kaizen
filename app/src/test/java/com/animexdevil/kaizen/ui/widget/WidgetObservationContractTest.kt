@@ -31,9 +31,9 @@ class WidgetObservationContractTest {
             .joinToString("\n") { it.substringBefore("//") }
     }
 
-    private val widgetReads = source("main/java/com/astraedus/kaizen/ui/widget/WidgetReads.kt")
-    private val updater = source("main/java/com/astraedus/kaizen/ui/widget/KaizenWidgetUpdater.kt")
-    private val mainActivity = source("main/java/com/astraedus/kaizen/MainActivity.kt")
+    private val widgetReads = source("main/java/com/animexdevil/kaizen/ui/widget/WidgetReads.kt")
+    private val updater = source("main/java/com/animexdevil/kaizen/ui/widget/KaizenWidgetUpdater.kt")
+    private val mainActivity = source("main/java/com/animexdevil/kaizen/MainActivity.kt")
 
     /** The preference flows the widget layer actually renders, discovered rather than listed. */
     private fun observedByWidgets(): Set<String> =
@@ -84,8 +84,8 @@ class WidgetObservationContractTest {
     @Test
     fun `no data-layer writer pushes widgets by hand any more`() {
         listOf(
-            "main/java/com/astraedus/kaizen/data/preferences/KaizenPreferences.kt",
-            "main/java/com/astraedus/kaizen/data/repository/UsageRepository.kt"
+            "main/java/com/animexdevil/kaizen/data/preferences/NudgePreferences.kt",
+            "main/java/com/animexdevil/kaizen/data/repository/UsageRepository.kt"
         ).forEach { path ->
             val text = source(path)
             assertFalse(
@@ -218,7 +218,7 @@ class WidgetObservationContractTest {
         val widgetFiles = listOf("TodayWidget.kt", "TopBlockedWidget.kt", "ProtectionWidget.kt")
 
         widgetFiles.forEach { name ->
-            val text = source("main/java/com/astraedus/kaizen/ui/widget/$name")
+            val text = source("main/java/com/animexdevil/kaizen/ui/widget/$name")
             val start = text.indexOf("override suspend fun provideGlance")
             assertTrue("$name has no provideGlance", start >= 0)
             val contentAt = text.indexOf("provideContent {", start)

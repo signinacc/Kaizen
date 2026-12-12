@@ -39,8 +39,8 @@ class HomeTileAffordanceContractTest {
             .joinToString("\n") { it.substringBefore("//") }
     }
 
-    private val homeScreen = source("main/java/com/astraedus/kaizen/ui/screens/home/HomeScreen.kt")
-    private val theme = source("main/java/com/astraedus/kaizen/ui/theme/Theme.kt")
+    private val homeScreen = source("main/java/com/animexdevil/kaizen/ui/screens/home/HomeScreen.kt")
+    private val theme = source("main/java/com/animexdevil/kaizen/ui/theme/Theme.kt")
 
     /**
      * Every `StatCard(...)` CALL (not the declaration), as the text between its parentheses.

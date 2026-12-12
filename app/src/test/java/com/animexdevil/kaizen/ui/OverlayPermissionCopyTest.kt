@@ -48,11 +48,11 @@ class OverlayPermissionCopyTest {
     private fun read(relativePath: String): String = SourceScan.mainFile(relativePath).readText()
 
     private val onboardingSource by lazy {
-        read("java/com/astraedus/kaizen/ui/screens/onboarding/OnboardingScreen.kt")
+        read("java/com/animexdevil/kaizen/ui/screens/onboarding/OnboardingScreen.kt")
     }
 
     private val settingsSource by lazy {
-        read("java/com/astraedus/kaizen/ui/screens/settings/SettingsScreen.kt")
+        read("java/com/animexdevil/kaizen/ui/screens/settings/SettingsScreen.kt")
     }
 
     /**

@@ -34,7 +34,7 @@ import org.junit.Test
 class FollowingSteerVisitWiringContractTest {
 
     private val source: String by lazy {
-        SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt").readText()
+        SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt").readText()
     }
 
     /**
@@ -49,7 +49,7 @@ class FollowingSteerVisitWiringContractTest {
 
     /** The class that runs the steer for the service. It shares the service's steer memory. */
     private val actuatorCode: String by lazy {
-        SourceScan.code(SourceScan.kotlinFile("com/astraedus/kaizen/service/HostSurfaceActuator.kt"))
+        SourceScan.code(SourceScan.kotlinFile("com/animexdevil/kaizen/service/HostSurfaceActuator.kt"))
     }
 
     private fun bodyBetween(startMarker: String, endMarker: String): String {

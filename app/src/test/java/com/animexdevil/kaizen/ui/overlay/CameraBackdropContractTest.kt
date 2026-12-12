@@ -21,7 +21,7 @@ import org.junit.Test
 class CameraBackdropContractTest {
 
     private fun code(relative: String): String =
-        SourceScan.code(SourceScan.kotlinFile("com/astraedus/kaizen/ui/overlay/$relative"))
+        SourceScan.code(SourceScan.kotlinFile("com/animexdevil/kaizen/ui/overlay/$relative"))
 
     private val activity by lazy { code("BlockOverlayActivity.kt") }
 
@@ -62,7 +62,7 @@ class CameraBackdropContractTest {
 
     @Test
     fun `the block screens open the camera from one place, for Preview only, and never unbindAll`() {
-        val overlay = SourceScan.kotlinSources("com/astraedus/kaizen/ui/overlay")
+        val overlay = SourceScan.kotlinSources("com/animexdevil/kaizen/ui/overlay")
         val binders = overlay.filter { SourceScan.code(it).contains("bindToLifecycle(") }.map { it.name }
         assertEquals(listOf("FrontCameraPreview.kt"), binders)
 

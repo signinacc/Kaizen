@@ -56,7 +56,7 @@ object SourceScan {
 
     /**
      * A production Kotlin file or package directory, relative to `app/src/main/java`, e.g.
-     * `kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt")`. A path that is not
+     * `kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")`. A path that is not
      * an existing directory and has no `.kt` suffix gets `.kt` appended.
      */
     fun kotlinFile(relative: String): File {

@@ -49,7 +49,7 @@ class ScheduleEvaluatorWiringContractTest {
 
     @Test
     fun `no di module provides an evaluator`() {
-        val found = offenders("provideScheduleEvaluator", subdir = "com/astraedus/kaizen/di")
+        val found = offenders("provideScheduleEvaluator", subdir = "com/animexdevil/kaizen/di")
 
         assertTrue(
             "an explicit provider wins over the @Inject constructor, bypassing FirstUnlockState: $found",

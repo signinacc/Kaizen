@@ -39,13 +39,13 @@ class HoldModeContractTest {
     private fun stripComments(text: String): String = SourceScan.stripComments(text)
 
     private val activity by lazy {
-        stripComments(read("java/com/astraedus/kaizen/ui/overlay/BlockOverlayActivity.kt"))
+        stripComments(read("java/com/animexdevil/kaizen/ui/overlay/BlockOverlayActivity.kt"))
     }
     private val target by lazy {
-        stripComments(read("java/com/astraedus/kaizen/ui/overlay/HoldTarget.kt"))
+        stripComments(read("java/com/animexdevil/kaizen/ui/overlay/HoldTarget.kt"))
     }
     private val content by lazy {
-        stripComments(read("java/com/astraedus/kaizen/ui/overlay/HoldContent.kt"))
+        stripComments(read("java/com/animexdevil/kaizen/ui/overlay/HoldContent.kt"))
     }
 
     /** The `when (mode)` body inside `render`'s `setContent`, comments already stripped. */
@@ -227,7 +227,7 @@ class HoldModeContractTest {
         )
         assertTrue(
             "and the shared button's default label is still the one this overlay always had",
-            read("java/com/astraedus/kaizen/ui/overlay/LeaveButton.kt")
+            read("java/com/animexdevil/kaizen/ui/overlay/LeaveButton.kt")
                 .contains("""text: String = "I changed my mind"""")
         )
         assertTrue(
@@ -303,13 +303,13 @@ class HoldModeContractTest {
     fun `every block mode has a label on every screen that labels modes`() {
         val labellers = mapOf(
             "InsightsCalculator.modeLabel" to
-                "java/com/astraedus/nudge/ui/screens/stats/InsightsCalculator.kt",
+                "java/com/animexdevil/kaizen/ui/screens/stats/InsightsCalculator.kt",
             "AppDetailScreen.formatBlockMode" to
-                "java/com/astraedus/nudge/ui/screens/stats/AppDetailScreen.kt",
+                "java/com/animexdevil/kaizen/ui/screens/stats/AppDetailScreen.kt",
             "RuleSummary.formatMode" to
-                "java/com/astraedus/nudge/ui/components/rule/RuleSummary.kt",
+                "java/com/animexdevil/kaizen/ui/components/rule/RuleSummary.kt",
             "InterventionsScreen.modeColor" to
-                "java/com/astraedus/nudge/ui/screens/stats/InterventionsScreen.kt"
+                "java/com/animexdevil/kaizen/ui/screens/stats/InterventionsScreen.kt"
         )
         labellers.forEach { (what, path) ->
             val source = stripComments(read(path))

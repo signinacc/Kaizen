@@ -30,12 +30,12 @@ class MonitorServiceContractTest {
 
     private fun read(relativePath: String): String = SourceScan.mainFile(relativePath).readText()
 
-    private val monitorService = "java/com/astraedus/kaizen/service/KaizenMonitorService.kt"
+    private val monitorService = "java/com/animexdevil/kaizen/service/KaizenMonitorService.kt"
     private val accessibilityService =
-        "java/com/astraedus/kaizen/service/KaizenAccessibilityService.kt"
+        "java/com/animexdevil/kaizen/service/NudgeAccessibilityService.kt"
 
     private fun serviceSources(): List<File> =
-        SourceScan.kotlinSources("com/astraedus/kaizen/service")
+        SourceScan.kotlinSources("com/animexdevil/kaizen/service")
 
     /** Strip `//` line comments and `/* */` blocks so prose about a pattern is not read as the pattern. */
     private fun code(text: String): String = text
@@ -109,7 +109,7 @@ class MonitorServiceContractTest {
         ).forEach { forbidden ->
             assertFalse(
                 "KaizenMonitorService must not reference $forbidden — all enforcement belongs to " +
-                    "KaizenAccessibilityService, gated on a rule matching the foreground package",
+                    "NudgeAccessibilityService, gated on a rule matching the foreground package",
                 body.contains(forbidden)
             )
         }
@@ -156,7 +156,7 @@ class MonitorServiceContractTest {
             body.contains("HEALTH_NOTIFICATION_ID") || body.contains("buildHealthAlert")
         )
 
-        val notifier = code(read("java/com/astraedus/kaizen/service/ProtectionAlertNotifier.kt"))
+        val notifier = code(read("java/com/animexdevil/kaizen/service/ProtectionAlertNotifier.kt"))
         assertTrue(
             "the alert channel's importance must beat the permanent IMPORTANCE_LOW one - " +
                 "importance cannot be raised on an existing channel, so it needs its own",
@@ -203,8 +203,8 @@ class MonitorServiceContractTest {
     @Test
     fun `every place the master toggle can change syncs the monitor service`() {
         mapOf(
-            "java/com/astraedus/kaizen/service/BootReceiver.kt" to "boot",
-            "java/com/astraedus/kaizen/MainActivity.kt" to "app launch",
+            "java/com/animexdevil/kaizen/service/BootReceiver.kt" to "boot",
+            "java/com/animexdevil/kaizen/MainActivity.kt" to "app launch",
             accessibilityService to "the master toggle"
         ).forEach { (path, occasion) ->
             assertTrue(
@@ -306,11 +306,11 @@ class MonitorServiceContractTest {
         )
 
         val preferences = code(
-            SourceScan.kotlinFile("com/astraedus/kaizen/data/preferences/KaizenPreferences.kt").readText()
+            SourceScan.kotlinFile("com/animexdevil/kaizen/data/preferences/NudgePreferences.kt").readText()
         )
         assertTrue(
             "isGlobalEnabled must be distinctUntilChanged. DataStore's data flow re-emits on " +
-                "every write to every key, and KaizenAccessibilityService turns each emission into " +
+                "every write to every key, and NudgeAccessibilityService turns each emission into " +
                 "KaizenMonitorService.sync -> start -> startForeground -> a notification post.",
             Regex("""isGlobalEnabled[\s\S]{0,300}?distinctUntilChanged\(\)""")
                 .containsMatchIn(preferences)

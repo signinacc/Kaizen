@@ -28,16 +28,16 @@ class WebDomainEnforcementContractTest {
     private fun read(relative: String): String = SourceScan.kotlinFile(relative).readText()
 
     private val service: String by lazy {
-        read("com/astraedus/kaizen/service/KaizenAccessibilityService.kt")
+        read("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")
     }
 
     /** The website session, its clock and its auto-kick, moved out of the service as written. */
     private val webSessions: String by lazy {
-        read("com/astraedus/kaizen/service/WebSessions.kt")
+        read("com/animexdevil/kaizen/service/WebSessions.kt")
     }
 
     private val overlay: String by lazy {
-        read("com/astraedus/kaizen/ui/overlay/BlockOverlayActivity.kt")
+        read("com/animexdevil/kaizen/ui/overlay/BlockOverlayActivity.kt")
     }
 
     /** The body of `evaluateWebDomain`, up to the next top-level private fun. */

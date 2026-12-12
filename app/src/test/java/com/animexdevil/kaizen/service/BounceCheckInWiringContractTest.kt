@@ -17,7 +17,7 @@ import org.junit.Test
  */
 class BounceCheckInWiringContractTest {
 
-    private val service = SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt")
+    private val service = SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")
     private val code: String by lazy { SourceScan.code(service) }
 
     private fun bodyOf(signature: String) = SourceScan.bodyOf(code, signature)
@@ -82,7 +82,7 @@ class BounceCheckInWiringContractTest {
             wiring.contains("bounceCheckIn.onKicked(key, webSessions.browserPackage)")
         )
         val executor = SourceScan.code(
-            SourceScan.kotlinFile("com/astraedus/kaizen/service/AutoKickExecutor.kt")
+            SourceScan.kotlinFile("com/animexdevil/kaizen/service/AutoKickExecutor.kt")
         )
         assertTrue(
             "kick() must report every kick",

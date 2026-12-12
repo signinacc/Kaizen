@@ -18,7 +18,7 @@ import org.junit.Test
 class WebBlockEscapeContractTest {
 
     private val source: String by lazy {
-        SourceScan.code(SourceScan.kotlinFile("com/astraedus/kaizen/ui/overlay/BlockOverlayActivity.kt"))
+        SourceScan.code(SourceScan.kotlinFile("com/animexdevil/kaizen/ui/overlay/BlockOverlayActivity.kt"))
     }
 
     /** The body of `private fun <name>(`, refusing to fall back to the whole file. */

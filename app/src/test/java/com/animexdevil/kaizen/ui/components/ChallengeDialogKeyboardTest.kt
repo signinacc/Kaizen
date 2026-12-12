@@ -47,7 +47,7 @@ class ChallengeDialogKeyboardTest {
 
     @Test
     fun `the shared challenge dialog applies it to its own window`() {
-        val code = SourceScan.code(SourceScan.kotlinFile("com/astraedus/kaizen/ui/components/ChallengeDialog"))
+        val code = SourceScan.code(SourceScan.kotlinFile("com/animexdevil/kaizen/ui/components/ChallengeDialog"))
         val dialog = SourceScan.bodyOf(code, "fun ChallengeDialog(")
         assertTrue(
             "ChallengeDialog must call ResizeDialogWindowForKeyboard() inside its AlertDialog content " +

@@ -34,7 +34,7 @@ import org.junit.Test
  */
 class FollowingSteerCadenceContractTest {
 
-    private val servicePath = "main/java/com/astraedus/kaizen/service/KaizenAccessibilityService.kt"
+    private val servicePath = "main/java/com/animexdevil/kaizen/service/NudgeAccessibilityService.kt"
 
     private fun read(relative: String): String = SourceScan.appFile("src/$relative").readText()
 
@@ -127,7 +127,7 @@ class FollowingSteerCadenceContractTest {
     fun `the give-up back press only fires with the menu actually in front of us`() {
         // The steer's actions are carried out by HostSurfaceActuator.
         val actuator = stripComments(
-            read("main/java/com/astraedus/kaizen/service/HostSurfaceActuator.kt")
+            read("main/java/com/animexdevil/kaizen/service/HostSurfaceActuator.kt")
         )
         val handler = actuator.substring(actuator.indexOf("SteerAction.CloseMenu"))
             .substringBefore("performSteerAction(")

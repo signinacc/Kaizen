@@ -28,19 +28,19 @@ class BlockOverlayLaunchContractTest {
     private fun read(relative: String): String = SourceScan.appFile("src/$relative").readText()
 
     private val service: String by lazy {
-        read("main/java/com/astraedus/kaizen/service/KaizenAccessibilityService.kt")
+        read("main/java/com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")
     }
 
     private val overlay: String by lazy {
-        read("main/java/com/astraedus/kaizen/ui/overlay/BlockOverlayActivity.kt")
+        read("main/java/com/animexdevil/kaizen/ui/overlay/BlockOverlayActivity.kt")
     }
 
     private val timeRemaining: String by lazy {
-        read("main/java/com/astraedus/kaizen/service/TimeRemainingHandler.kt")
+        read("main/java/com/animexdevil/kaizen/service/TimeRemainingHandler.kt")
     }
 
     private val mainActivitySource: String by lazy {
-        read("main/java/com/astraedus/kaizen/MainActivity.kt")
+        read("main/java/com/animexdevil/kaizen/MainActivity.kt")
     }
 
     /** Not under `src/`, so it goes through [SourceScan.appFile] directly rather than [read]. */

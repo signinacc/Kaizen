@@ -19,7 +19,7 @@ import org.junit.Test
 class EnabledAccessibilityServicesTest {
 
     private val pkg = "com.animexdevil.kaizen"
-    private val cls = "com.animexdevil.kaizen.service.KaizenAccessibilityService"
+    private val cls = "com.animexdevil.kaizen.service.NudgeAccessibilityService"
 
     private fun contains(raw: String?) = EnabledAccessibilityServices.contains(raw, pkg, cls)
 
@@ -43,7 +43,7 @@ class EnabledAccessibilityServicesTest {
     fun `a short-flattened relative class is resolved by suffix, not by prepending the package`() {
         // ComponentName.flattenToShortString writes this form. Prepending `com.animexdevil.kaizen`
         // to `.service.NudgeAccessibilityService` would produce a class that does not exist.
-        assertTrue(contains("$pkg/.service.KaizenAccessibilityService"))
+        assertTrue(contains("$pkg/.service.NudgeAccessibilityService"))
     }
 
     @Test
@@ -140,7 +140,7 @@ class EnabledAccessibilityServicesTest {
     fun `a short-flattened bound entry is matched too`() {
         assertTrue(
             EnabledAccessibilityServices.containsAny(
-                listOf("$pkg/.service.KaizenAccessibilityService"),
+                listOf("$pkg/.service.NudgeAccessibilityService"),
                 pkg,
                 cls
             )
@@ -150,7 +150,7 @@ class EnabledAccessibilityServicesTest {
     @Test
     fun `packages lists every enabled service's package, once, for the essentials list`() {
         val raw = "com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService:" +
-            "$pkg/.service.KaizenAccessibilityService: :com.example.reader/com.example.reader.Svc:" +
+            "$pkg/.service.NudgeAccessibilityService: :com.example.reader/com.example.reader.Svc:" +
             "com.example.reader/com.example.reader.Other:com.example.bare"
         assertEquals(
             setOf("com.google.android.marvin.talkback", pkg, "com.example.reader", "com.example.bare"),

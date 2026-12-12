@@ -24,7 +24,7 @@ class MonitorStartStopSeamScopeContractTest {
     private fun sourcesUnder(dir: File): List<File> =
         dir.walkTopDown().filter { it.isFile && (it.extension == "kt" || it.extension == "xml") }.toList()
 
-    private val seamFile = "src/debug/java/com/astraedus/kaizen/service/MonitorStartStopDebugReceiver.kt"
+    private val seamFile = "src/debug/java/com/animexdevil/kaizen/service/MonitorStartStopDebugReceiver.kt"
 
     @Test
     fun `the seam and its action appear only under src debug`() {

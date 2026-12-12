@@ -35,7 +35,7 @@ import org.junit.Test
  */
 class TabCoverCountingContractTest {
 
-    private val coverManager = "main/java/com/astraedus/kaizen/service/TabCoverOverlayManager.kt"
+    private val coverManager = "main/java/com/animexdevil/kaizen/service/TabCoverOverlayManager.kt"
 
     /**
      * Names that would mean the cover had started writing history. `logEvent` and `UsageEvent` are the

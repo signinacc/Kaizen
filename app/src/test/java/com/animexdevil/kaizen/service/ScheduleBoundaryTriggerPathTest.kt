@@ -217,7 +217,7 @@ class ScheduleBoundaryTriggerPathTest {
 
     // -- the service glue the model above stands for --
 
-    private val service = SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt")
+    private val service = SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")
 
     @Test
     fun `the boundary re-check is the ordinary evaluation, so every grant is honoured`() {
@@ -252,7 +252,7 @@ class ScheduleBoundaryTriggerPathTest {
             "teardown.step(\"cancel_schedule_boundary_watch\")",
             "putExtra(BlockOverlayActivity.EXTRA_ENDS_AT, it)"
         )) {
-            assertTrue("KaizenAccessibilityService must contain $call (#169/#170)", call in code)
+            assertTrue("NudgeAccessibilityService must contain $call (#169/#170)", call in code)
         }
     }
 

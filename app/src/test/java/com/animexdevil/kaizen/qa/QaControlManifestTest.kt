@@ -68,7 +68,7 @@ class QaControlManifestTest {
     fun `the release merged manifest declares no qa control receiver and no qa action`() {
         val release = merged("nudge.releaseMergedManifest")
         // A wrong path or an empty file must not pass as "clean".
-        assertTrue("not a merged Kaizen manifest", release.contains("KaizenAccessibilityService"))
+        assertTrue("not a merged Kaizen manifest", release.contains("NudgeAccessibilityService"))
         assertEquals(null, receiverBlock(release))
         assertFalse("release names the qa receiver class", release.contains(receiverClass))
         assertFalse("release names the qa action $action", release.contains(action))

@@ -21,8 +21,8 @@ import org.junit.Test
  */
 class SpentBudgetBrowserContractTest {
 
-    private val serviceFile = SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService")
-    private val clockFile = SourceScan.kotlinFile("com/astraedus/kaizen/service/TimeRemainingHandler")
+    private val serviceFile = SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService")
+    private val clockFile = SourceScan.kotlinFile("com/animexdevil/kaizen/service/TimeRemainingHandler")
 
     private val enforce: String by lazy {
         SourceScan.bodyOf(SourceScan.code(serviceFile), "private suspend fun enforceExhaustedBudget(")

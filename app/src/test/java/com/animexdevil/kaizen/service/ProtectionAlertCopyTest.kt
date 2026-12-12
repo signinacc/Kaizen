@@ -49,7 +49,7 @@ class ProtectionAlertCopyTest {
     }
 
     private fun notifierSource(): String =
-        SourceScan.kotlinFile("com/astraedus/kaizen/service/ProtectionAlertNotifier.kt").readText()
+        SourceScan.kotlinFile("com/animexdevil/kaizen/service/ProtectionAlertNotifier.kt").readText()
 
     @Test
     fun `every fault the watchdog can report has copy wired to it`() {

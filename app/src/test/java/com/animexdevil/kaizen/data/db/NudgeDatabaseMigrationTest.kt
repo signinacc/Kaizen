@@ -303,7 +303,7 @@ class NudgeDatabaseMigrationTest {
         // sources: a migration declared but not passed to addMigrations() is a crash on upgrade
         // (Room finds no path) that no JVM test of the migration body would notice.
         fun source(relative: String): String =
-            SourceScan.kotlinFile("com/astraedus/kaizen/$relative").readText()
+            SourceScan.kotlinFile("com/animexdevil/kaizen/$relative").readText()
         val declared = Regex("""val (MIGRATION_\d+_\d+)\s*=""")
             .findAll(source("data/db/KaizenDatabase.kt")).map { it.groupValues[1] }.toList()
         val module = source("di/DatabaseModule.kt")

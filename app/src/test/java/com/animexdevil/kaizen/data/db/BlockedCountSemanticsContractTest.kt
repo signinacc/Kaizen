@@ -34,15 +34,15 @@ class BlockedCountSemanticsContractTest {
     private fun mainDir(relative: String): File = SourceScan.appFile("src/$relative")
 
     private val dao: String by lazy {
-        read("main/java/com/astraedus/kaizen/data/db/dao/UsageEventDao.kt")
+        read("main/java/com/animexdevil/kaizen/data/db/dao/UsageEventDao.kt")
     }
 
     private val repository: String by lazy {
-        read("main/java/com/astraedus/kaizen/data/repository/UsageRepository.kt")
+        read("main/java/com/animexdevil/kaizen/data/repository/UsageRepository.kt")
     }
 
     private val entity: String by lazy {
-        read("main/java/com/astraedus/kaizen/data/db/entity/UsageEvent.kt")
+        read("main/java/com/animexdevil/kaizen/data/db/entity/UsageEvent.kt")
     }
 
     /** Every `@Query("…")` string in the DAO, comments stripped, concatenation joined. */
@@ -109,7 +109,7 @@ class BlockedCountSemanticsContractTest {
      */
     @Test
     fun `no screen counts the raw wasBlocked column`() {
-        val uiFiles = mainDir("main/java/com/astraedus/nudge/ui")
+        val uiFiles = mainDir("main/java/com/animexdevil/kaizen/ui")
             .walkTopDown()
             .filter { it.isFile && it.extension == "kt" }
             .toList()
@@ -144,8 +144,8 @@ class BlockedCountSemanticsContractTest {
     @Test
     fun `the export path still carries the raw rows`() {
         for (path in listOf(
-            "main/java/com/astraedus/nudge/data/export/RuleExporter.kt",
-            "main/java/com/astraedus/nudge/data/export/HistoryMerge.kt"
+            "main/java/com/animexdevil/kaizen/data/export/RuleExporter.kt",
+            "main/java/com/animexdevil/kaizen/data/export/HistoryMerge.kt"
         )) {
             assertTrue(
                 "$path no longer reads `wasBlocked`; a backup that drops the walk-away row's " +

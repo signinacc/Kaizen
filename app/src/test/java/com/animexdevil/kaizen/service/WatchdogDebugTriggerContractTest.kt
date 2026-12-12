@@ -41,11 +41,11 @@ class WatchdogDebugTriggerContractTest {
     private fun xml(relativePath: String): String =
         file(relativePath).readText().replace(Regex("""<!--[\s\S]*?-->"""), "")
 
-    private val receiver = "debug/java/com/astraedus/kaizen/service/WatchdogDebugReceiver.kt"
+    private val receiver = "debug/java/com/animexdevil/kaizen/service/WatchdogDebugReceiver.kt"
     private val debugManifest = "debug/AndroidManifest.xml"
     private val mainManifest = "main/AndroidManifest.xml"
-    private val worker = "main/java/com/astraedus/kaizen/service/ProtectionWatchdogWorker.kt"
-    private val check = "main/java/com/astraedus/kaizen/service/ProtectionCheck.kt"
+    private val worker = "main/java/com/animexdevil/kaizen/service/ProtectionWatchdogWorker.kt"
+    private val check = "main/java/com/animexdevil/kaizen/service/ProtectionCheck.kt"
 
     // --- 1. The trigger runs the same code the schedule runs ---------------------------------
 

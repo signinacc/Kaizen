@@ -20,7 +20,7 @@ import java.io.File
  */
 class LayerDependencyTest {
 
-    private val root = "com/astraedus/kaizen"
+    private val root = "com/animexdevil/kaizen"
 
     /** Files under [layer] whose code (comments stripped) matches [reference], as repo-style paths. */
     private fun offenders(layer: String, reference: Regex): Set<String> {

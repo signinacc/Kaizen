@@ -23,7 +23,7 @@ import org.junit.Test
  */
 class TabCoverWiringContractTest {
 
-    private val servicePath = "main/java/com/astraedus/kaizen/service/KaizenAccessibilityService.kt"
+    private val servicePath = "main/java/com/animexdevil/kaizen/service/NudgeAccessibilityService.kt"
 
     private fun read(relative: String): String = SourceScan.appFile("src/$relative").readText()
 
@@ -135,7 +135,7 @@ class TabCoverWiringContractTest {
     @Test
     fun `the service names no host app view ids`() {
         assertTrue(
-            "KaizenAccessibilityService must not contain a host app's view ids; they live in the " +
+            "NudgeAccessibilityService must not contain a host app's view ids; they live in the " +
                 "PlatformSurfaces adapter",
             !code.contains("com.instagram.android:id/")
         )

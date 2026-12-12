@@ -24,7 +24,7 @@ import org.junit.Test
  */
 class A11yCapturePrivacyTest {
 
-    private fun sourceFile(relative: String): File = SourceScan.kotlinFile("com/astraedus/kaizen/$relative")
+    private fun sourceFile(relative: String): File = SourceScan.kotlinFile("com/animexdevil/kaizen/$relative")
 
     @Test
     fun `the event record has no field that could carry user text`() {

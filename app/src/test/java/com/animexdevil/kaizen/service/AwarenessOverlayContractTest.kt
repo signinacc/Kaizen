@@ -29,16 +29,16 @@ import org.junit.Test
 class AwarenessOverlayContractTest {
 
     private val managerFiles = listOf(
-        "main/java/com/astraedus/kaizen/service/CounterOverlayManager.kt",
-        "main/java/com/astraedus/kaizen/service/TimeRemainingOverlayManager.kt",
+        "main/java/com/animexdevil/kaizen/service/CounterOverlayManager.kt",
+        "main/java/com/animexdevil/kaizen/service/TimeRemainingOverlayManager.kt",
         // The tab-vanish cover. Same rule, sharper consequence: this window is drawn OVER the app it
         // is enforcing against, so a bare widget here would move the foreground to Nudge and drop
         // every subsequent block for that exact app — the cover would silently disable blocking for
         // the app it covers.
-        "main/java/com/astraedus/kaizen/service/TabCoverOverlayManager.kt",
+        "main/java/com/animexdevil/kaizen/service/TabCoverOverlayManager.kt",
         // The floating-window cover (issue #71). Drawn over the blocked app's freeform window, so a
         // bare widget would move the foreground to Nudge and drop the blocks it exists to enforce.
-        "main/java/com/astraedus/kaizen/service/FloatingWindowCoverManager.kt"
+        "main/java/com/animexdevil/kaizen/service/FloatingWindowCoverManager.kt"
     )
 
     private fun read(relative: String): String = SourceScan.appFile("src/$relative").readText()
@@ -75,13 +75,13 @@ class AwarenessOverlayContractTest {
      */
     @Test
     fun `the identity is derived from a real class, not written out`() {
-        val source = stripComments(read("main/java/com/astraedus/kaizen/service/AwarenessOverlayWindow.kt"))
+        val source = stripComments(read("main/java/com/animexdevil/kaizen/service/AwarenessOverlayWindow.kt"))
         assertTrue(
             "CLASS_NAME must come from a real class object, never a string literal",
             source.contains("AwarenessOverlayWindow::class.java.name")
         )
         assertTrue(
-            "the identity must sit inside this app's class namespace (${KaizenIdentity.CLASS_NAMESPACE}), " +
+            "the identity must sit inside this app's class namespace (${NudgeIdentity.CLASS_NAMESPACE}), " +
                 "like every real class name an accessibility event can carry, got " +
                 AwarenessOverlayWindow.CLASS_NAME,
             AwarenessOverlayWindow.CLASS_NAME.startsWith(NudgeIdentity.CLASS_NAMESPACE + ".")
@@ -99,7 +99,7 @@ class AwarenessOverlayContractTest {
      */
     @Test
     fun `every view type in the identity file overrides its accessibility class name`() {
-        val source = stripComments(read("main/java/com/astraedus/kaizen/service/AwarenessOverlayWindow.kt"))
+        val source = stripComments(read("main/java/com/animexdevil/kaizen/service/AwarenessOverlayWindow.kt"))
         val declared = Regex("""class (\w+)\(context: Context\)""").findAll(source)
             .map { it.groupValues[1] }.toList()
         assertTrue("the identity file must declare at least one view type", declared.isNotEmpty())

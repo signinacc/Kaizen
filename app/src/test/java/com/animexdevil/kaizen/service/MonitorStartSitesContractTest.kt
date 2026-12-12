@@ -30,7 +30,7 @@ import org.junit.Test
  */
 class MonitorStartSitesContractTest {
 
-    private val monitorService = SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenMonitorService.kt")
+    private val monitorService = SourceScan.kotlinFile("com/animexdevil/kaizen/service/KaizenMonitorService.kt")
     private val serviceCode: String by lazy { SourceScan.code(monitorService) }
 
     private fun callersOf(call: String): Set<String> = SourceScan.kotlinSources()
@@ -43,7 +43,7 @@ class MonitorStartSitesContractTest {
         val callers = callersOf("KaizenMonitorService.sync(")
         assertEquals(
             "the sync call sites; a new one must read KaizenPreferences.shouldMonitor too",
-            setOf("MainActivity.kt", "KaizenAccessibilityService.kt", "BootReceiver.kt"),
+            setOf("MainActivity.kt", "NudgeAccessibilityService.kt", "BootReceiver.kt"),
             callers
         )
         SourceScan.kotlinSources().filter { it.name in callers }.forEach { file ->
@@ -64,9 +64,9 @@ class MonitorStartSitesContractTest {
 
     @Test
     fun `the accessibility service syncs from shouldMonitor, not from its isGlobalEnabled collector`() {
-        val code = SourceScan.code(SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt"))
+        val code = SourceScan.code(SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt"))
         assertTrue(
-            "KaizenAccessibilityService must call sync from a shouldMonitor collector: it binds the " +
+            "NudgeAccessibilityService must call sync from a shouldMonitor collector: it binds the " +
                 "moment onboarding gets the accessibility grant, with the toggle on by default",
             Regex("""shouldMonitor\.collect\s*\{[^}]*KaizenMonitorService\.sync\(""").containsMatchIn(code)
         )
@@ -79,7 +79,7 @@ class MonitorStartSitesContractTest {
             setOf("MainActivity.kt", "ProtectionCheck.kt"),
             callersOf("KaizenMonitorService.start(")
         )
-        val main = SourceScan.code(SourceScan.kotlinFile("com/astraedus/kaizen/MainActivity.kt"))
+        val main = SourceScan.code(SourceScan.kotlinFile("com/animexdevil/kaizen/MainActivity.kt"))
         val healer = SourceScan.bodyOf(main, "private fun retryRefusedServiceStartOnResume(")
         assertTrue(
             "MainActivity's resume healer must gate its start on shouldMonitor",

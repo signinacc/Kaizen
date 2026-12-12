@@ -113,11 +113,11 @@ class AllAppsFormTest {
         // The two editors once disagreed on Breathing. They now draw one shared block, and that
         // block asks the one function.
         val shared = java.io.File(
-            "src/main/java/com/astraedus/kaizen/ui/components/rule/HowAndWhenFields.kt"
+            "src/main/java/com/animexdevil/kaizen/ui/components/rule/HowAndWhenFields.kt"
         ).readText()
         assertTrue(shared.contains("if (showsWaitTime(mode))"))
         for (editor in listOf("groups/GroupEditorScreen.kt", "allapps/AllAppsEditorScreen.kt")) {
-            val src = java.io.File("src/main/java/com/astraedus/kaizen/ui/screens/$editor").readText()
+            val src = java.io.File("src/main/java/com/animexdevil/kaizen/ui/screens/$editor").readText()
             assertTrue(editor, src.contains("HowAndWhenFields("))
             assertFalse(editor, src.contains("mode != BlockMode.HARD_BLOCK"))
             assertFalse(editor, src.contains("WaitTimeChips("))

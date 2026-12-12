@@ -14,7 +14,7 @@ import java.io.File
  */
 class RuleFooterContractTest {
 
-    private fun overlayDir(): File = SourceScan.kotlinFile("com/astraedus/kaizen/ui/overlay")
+    private fun overlayDir(): File = SourceScan.kotlinFile("com/animexdevil/kaizen/ui/overlay")
 
     private fun code(source: String): String =
         source.lines().filterNot { it.trimStart().startsWith("//") || it.trimStart().startsWith("*") }
@@ -62,7 +62,7 @@ class RuleFooterContractTest {
         assertTrue(activity.contains("deviceGroupMembers.of(groupIds)"))
         assertTrue(activity.contains("AllAppsBlock.allowedPackagesOf(own, groupIds)"))
         val service = code(
-            SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt").readText()
+            SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt").readText()
         )
         assertTrue(
             Regex("""BlockOverlayActivity\.EXTRA_ALL_APPS_EXCEPT_GROUP_IDS,\s*it\.exceptGroupIds\.toLongArray\(\)""")

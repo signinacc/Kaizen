@@ -40,7 +40,7 @@ import org.junit.Test
 class ViewModelDispatcherContractTest {
 
     private val uiSourceRoot: File by lazy {
-        SourceScan.kotlinFile("com/astraedus/kaizen/ui")
+        SourceScan.kotlinFile("com/animexdevil/kaizen/ui")
     }
 
     private val viewModels: List<File> by lazy {

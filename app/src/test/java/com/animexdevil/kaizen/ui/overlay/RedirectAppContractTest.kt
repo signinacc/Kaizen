@@ -28,7 +28,7 @@ class RedirectAppContractTest {
         source.lines().filterNot { it.trimStart().startsWith("//") || it.trimStart().startsWith("*") }
             .joinToString("\n")
 
-    private val activity by lazy { code(read("com/astraedus/kaizen/ui/overlay/BlockOverlayActivity.kt")) }
+    private val activity by lazy { code(read("com/animexdevil/kaizen/ui/overlay/BlockOverlayActivity.kt")) }
 
     /** The block bodies the activity renders, derived from its `when (mode)` block. */
     private val bodies: List<String> by lazy {
@@ -53,7 +53,7 @@ class RedirectAppContractTest {
         assertEquals("one bubble per body call site", bodies.size, calls)
 
         bodies.forEach { body ->
-            val source = code(read("com/astraedus/kaizen/ui/overlay/$body.kt"))
+            val source = code(read("com/animexdevil/kaizen/ui/overlay/$body.kt"))
             assertTrue("$body must take the redirect slot", source.contains("redirect: @Composable () -> Unit"))
             assertTrue("$body must render the redirect slot", source.contains("redirect()"))
         }
@@ -98,9 +98,9 @@ class RedirectAppContractTest {
     @Test
     fun `the bubble and the picker are UI only`() {
         listOf(
-            "com/astraedus/kaizen/ui/redirect/RedirectAppBubble.kt",
-            "com/astraedus/kaizen/ui/redirect/RedirectAppPickerSheet.kt",
-            "com/astraedus/kaizen/ui/redirect/RedirectAppController.kt"
+            "com/animexdevil/kaizen/ui/redirect/RedirectAppBubble.kt",
+            "com/animexdevil/kaizen/ui/redirect/RedirectAppPickerSheet.kt",
+            "com/animexdevil/kaizen/ui/redirect/RedirectAppController.kt"
         ).forEach { path ->
             val source = code(read(path))
             listOf("startActivity", "finish()", "recordWalkAway", "passthroughManager", "requestGoHome")
@@ -118,7 +118,7 @@ class RedirectAppContractTest {
      */
     @Test
     fun `the picker owns the back gesture while it is open`() {
-        val sheet = code(read("com/astraedus/kaizen/ui/redirect/RedirectAppPickerSheet.kt"))
+        val sheet = code(read("com/animexdevil/kaizen/ui/redirect/RedirectAppPickerSheet.kt"))
         assertTrue(sheet.contains("ModalBottomSheet(onDismissRequest = onDismiss"))
     }
 
@@ -147,12 +147,12 @@ class RedirectAppContractTest {
      */
     @Test
     fun `block bodies scroll only when they overflow`() {
-        val helper = code(read("com/astraedus/kaizen/ui/overlay/OverlayContentScroll.kt"))
+        val helper = code(read("com/animexdevil/kaizen/ui/overlay/OverlayContentScroll.kt"))
         assertTrue(helper.contains("verticalScroll(scroll, enabled = scroll.maxValue > 0)"))
         bodies.forEach { body ->
             assertTrue(
                 "$body must use the shared overlay scroll",
-                code(read("com/astraedus/kaizen/ui/overlay/$body.kt")).contains(".overlayContentScroll(scroll)")
+                code(read("com/animexdevil/kaizen/ui/overlay/$body.kt")).contains(".overlayContentScroll(scroll)")
             )
         }
     }

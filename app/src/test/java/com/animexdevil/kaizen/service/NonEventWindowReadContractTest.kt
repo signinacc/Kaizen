@@ -24,7 +24,7 @@ import org.junit.Test
 class NonEventWindowReadContractTest {
 
     private val code: String by lazy {
-        SourceScan.code(SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt"))
+        SourceScan.code(SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt"))
     }
 
     private val reevaluators = listOf(

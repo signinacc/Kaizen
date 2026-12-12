@@ -27,7 +27,7 @@ class TodayUsageContractTest {
             .filterNot { it.trimStart().startsWith("//") || it.trimStart().startsWith("*") }
             .joinToString("\n")
 
-    private val activity by lazy { code("com/astraedus/kaizen/ui/overlay/BlockOverlayActivity.kt") }
+    private val activity by lazy { code("com/animexdevil/kaizen/ui/overlay/BlockOverlayActivity.kt") }
 
     private val render by lazy {
         activity.substringAfter("private fun render(intent: Intent)").substringBefore("\n    private fun ")
@@ -89,7 +89,7 @@ class TodayUsageContractTest {
             val call = branchFor(mode)
             val body = Regex("""\b([A-Z]\w*Content)\(""").find(call)!!.groupValues[1]
             assertTrue("$mode: $body is not handed the line", call.contains("todayUsage = todayUsage.value"))
-            val source = code("com/astraedus/kaizen/ui/overlay/$body.kt")
+            val source = code("com/animexdevil/kaizen/ui/overlay/$body.kt")
             assertTrue("$body must take the line", source.contains("todayUsage: String?"))
             assertTrue("$body must draw the line", source.contains("TodayUsageText(todayUsage"))
         }
@@ -103,10 +103,10 @@ class TodayUsageContractTest {
     /** MIRROR has two pictures over one countdown; the camera failing must not drop the line. */
     @Test
     fun `MIRROR carries the line into both its camera body and its delay fallback`() {
-        val mirror = code("com/astraedus/kaizen/ui/overlay/MirrorContent.kt")
+        val mirror = code("com/animexdevil/kaizen/ui/overlay/MirrorContent.kt")
         assertEquals(2, Regex("""todayUsage = todayUsage,""").findAll(mirror).count())
         assertTrue(mirror.substringAfter("private fun MirrorCameraBody(").contains("TodayUsageText(todayUsage"))
-        val delay = code("com/astraedus/kaizen/ui/overlay/DelayContent.kt")
+        val delay = code("com/animexdevil/kaizen/ui/overlay/DelayContent.kt")
         assertTrue(delay.substringAfter("internal fun DelayBody(").contains("TodayUsageText(todayUsage)"))
     }
 }

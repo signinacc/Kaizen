@@ -18,7 +18,7 @@ import org.junit.Test
 class HomeScreenPassthroughContractTest {
 
     private val source: String by lazy {
-        SourceScan.kotlinFile("com/astraedus/kaizen/service/KaizenAccessibilityService.kt").readText()
+        SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt").readText()
     }
 
     /**
@@ -134,7 +134,7 @@ class HomeScreenPassthroughContractTest {
     }
 
     private val passthroughManagerSource: String by lazy {
-        SourceScan.kotlinFile("com/astraedus/kaizen/service/PassthroughManager.kt").readText()
+        SourceScan.kotlinFile("com/animexdevil/kaizen/service/PassthroughManager.kt").readText()
     }
 
     /**
@@ -202,7 +202,7 @@ class HomeScreenPassthroughContractTest {
     fun `the launcher set is resolved from PackageManager at runtime`() {
         // The resolution lives in DevicePackages; the service's part is to keep asking for it.
         val devicePackages = SourceScan.code(
-            SourceScan.kotlinFile("com/astraedus/kaizen/service/DevicePackages.kt")
+            SourceScan.kotlinFile("com/animexdevil/kaizen/service/DevicePackages.kt")
         )
         assertTrue(
             "home packages must come from a CATEGORY_HOME resolution",

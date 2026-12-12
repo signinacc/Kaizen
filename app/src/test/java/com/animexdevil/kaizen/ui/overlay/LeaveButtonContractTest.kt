@@ -20,7 +20,7 @@ import org.junit.Test
 class LeaveButtonContractTest {
 
     private fun code(name: String): String =
-        SourceScan.code(SourceScan.kotlinFile("com/astraedus/kaizen/ui/overlay/$name.kt"))
+        SourceScan.code(SourceScan.kotlinFile("com/animexdevil/kaizen/ui/overlay/$name.kt"))
 
     /** Body file -> the exact call it must make to the shared button. */
     private val bodies = mapOf(

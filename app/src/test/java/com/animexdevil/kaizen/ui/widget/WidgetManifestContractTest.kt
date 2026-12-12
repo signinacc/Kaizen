@@ -39,7 +39,7 @@ class WidgetManifestContractTest {
 
     /** The Kotlin classes that actually extend `GlanceAppWidgetReceiver`. */
     private fun declaredReceiverClasses(): List<String> {
-        val dir = SourceScan.mainFile("java/com/astraedus/nudge/ui/widget")
+        val dir = SourceScan.mainFile("java/com/animexdevil/kaizen/ui/widget")
         return dir.walkTopDown()
             .filter { it.isFile && it.extension == "kt" }
             .flatMap { file ->
@@ -216,7 +216,7 @@ class WidgetManifestContractTest {
     @Test
     fun `each widget has its own debug pin row, pinning one widget per tap`() {
         val settings = SourceScan.kotlinFile(
-            "com/astraedus/kaizen/ui/screens/settings/SettingsScreen.kt"
+            "com/animexdevil/kaizen/ui/screens/settings/SettingsScreen.kt"
         ).readText()
             .replace(Regex("""/\*[\s\S]*?\*/"""), "")
             .lines()

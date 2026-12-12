@@ -53,8 +53,8 @@ class OwnClassNamespaceContractTest {
         assertNotEquals(
             "if these are ever equal, every predicate that confuses them starts passing by " +
                 "accident and issue #33 becomes invisible again",
-            KaizenIdentity.APPLICATION_ID,
-            KaizenIdentity.CLASS_NAMESPACE
+            NudgeIdentity.APPLICATION_ID,
+            NudgeIdentity.CLASS_NAMESPACE
         )
     }
 
@@ -63,12 +63,12 @@ class OwnClassNamespaceContractTest {
         assertEquals(
             "NudgeIdentity.APPLICATION_ID must be the applicationId the app actually ships with",
             buildValue("applicationId"),
-            KaizenIdentity.APPLICATION_ID
+            NudgeIdentity.APPLICATION_ID
         )
         assertEquals(
             "NudgeIdentity.CLASS_NAMESPACE must be the namespace the app's classes actually live in",
             buildValue("namespace"),
-            KaizenIdentity.CLASS_NAMESPACE
+            NudgeIdentity.CLASS_NAMESPACE
         )
     }
 
@@ -76,13 +76,13 @@ class OwnClassNamespaceContractTest {
     fun `production derives the class namespace, and the pure gate's literal agrees with it`() {
         assertEquals(
             "the service must test class names against the NAMESPACE, derived from a real class",
-            KaizenIdentity.CLASS_NAMESPACE,
-            KaizenAccessibilityService.OWN_CLASS_NAMESPACE
+            NudgeIdentity.CLASS_NAMESPACE,
+            NudgeAccessibilityService.OWN_CLASS_NAMESPACE
         )
         assertEquals(
             "BlockLaunchGate is pure Kotlin so its namespace is a literal; this is the assertion " +
                 "that keeps the literal honest",
-            KaizenIdentity.CLASS_NAMESPACE,
+            NudgeIdentity.CLASS_NAMESPACE,
             BlockLaunchGate.OWN_CLASS_NAMESPACE
         )
     }
@@ -92,7 +92,7 @@ class OwnClassNamespaceContractTest {
         realOwnClassNames.forEach { className ->
             assertTrue(
                 "$className is a class this app ships and must be recognised as ours",
-                BlockLaunchGate.isOwnKaizenClass(className, KaizenIdentity.CLASS_NAMESPACE)
+                BlockLaunchGate.isOwnNudgeClass(className, NudgeIdentity.CLASS_NAMESPACE)
             )
         }
     }
@@ -107,7 +107,7 @@ class OwnClassNamespaceContractTest {
         ).forEach { className ->
             assertFalse(
                 "$className must not be read as one of our classes",
-                BlockLaunchGate.isOwnKaizenClass(className, KaizenIdentity.CLASS_NAMESPACE)
+                BlockLaunchGate.isOwnNudgeClass(className, NudgeIdentity.CLASS_NAMESPACE)
             )
         }
     }
@@ -117,13 +117,13 @@ class OwnClassNamespaceContractTest {
         assertTrue(
             "this is the branch that was dead in production: a real Nudge window must clear the " +
                 "awareness overlays",
-            KaizenAccessibilityService.shouldClearForOwnPackageEvent(
+            NudgeAccessibilityService.shouldClearForOwnPackageEvent(
                 eventType = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
                 className = BlockLaunchGate.MAIN_APP_ACTIVITY_CLASS
             )
         )
         assertFalse(
-            KaizenAccessibilityService.shouldClearForOwnPackageEvent(
+            NudgeAccessibilityService.shouldClearForOwnPackageEvent(
                 eventType = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
                 className = "com.instagram.android.MainTabActivity"
             )
@@ -134,8 +134,8 @@ class OwnClassNamespaceContractTest {
      * The counterfactual, and the whole reason this file exists: comparing a class name against the
      * APPLICATION ID makes the predicate unable to fire. That was production for months.
      *
-     * Asked of [BlockLaunchGate.isOwnKaizenClass] rather than of
-     * `KaizenAccessibilityService.shouldClearForOwnPackageEvent`, because the service predicate no
+     * Asked of [BlockLaunchGate.isOwnNudgeClass] rather than of
+     * `NudgeAccessibilityService.shouldClearForOwnPackageEvent`, because the service predicate no
      * longer HAS a parameter to pass the wrong identity through: it reads the derived
      * `OWN_CLASS_NAMESPACE` itself, so that mistake is now a compile error rather than something a
      * test has to be watching for. The shared predicate underneath still takes the namespace, and
@@ -148,7 +148,7 @@ class OwnClassNamespaceContractTest {
             assertFalse(
                 "$className does not start with ${NudgeIdentity.APPLICATION_ID} -- this is issue " +
                     "#33 reproduced, and it must stay a test rather than a shipped branch",
-                BlockLaunchGate.isOwnKaizenClass(className, KaizenIdentity.APPLICATION_ID)
+                BlockLaunchGate.isOwnNudgeClass(className, NudgeIdentity.APPLICATION_ID)
             )
         }
     }
@@ -181,12 +181,12 @@ class OwnClassNamespaceContractTest {
     @Test
     fun `the awareness overlay identity is one of our classes, and is excluded earlier`() {
         assertTrue(
-            BlockLaunchGate.isOwnKaizenClass(
+            BlockLaunchGate.isOwnNudgeClass(
                 AwarenessOverlayWindow.CLASS_NAME,
-                KaizenIdentity.CLASS_NAMESPACE
+                NudgeIdentity.CLASS_NAMESPACE
             )
         )
-        val dispatch = SourceScan.kotlinFile("com/astraedus/nudge/service/NudgeAccessibilityService.kt")
+        val dispatch = SourceScan.kotlinFile("com/animexdevil/kaizen/service/NudgeAccessibilityService.kt")
         val source = dispatch.readText()
         val awareness = source.indexOf("if (signal is ForegroundSignal.AwarenessOverlay)")
         val ownUi = source.indexOf("if (signal is ForegroundSignal.OwnUi)")

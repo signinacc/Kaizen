@@ -74,7 +74,7 @@ class NukeExportExclusionTest {
     @Test
     fun `the preference writer an import uses cannot reach a Nuke key`() {
         val source =
-            SourceScan.kotlinFile("com/astraedus/kaizen/data/preferences/KaizenPreferences.kt").readText()
+            SourceScan.kotlinFile("com/animexdevil/kaizen/data/preferences/NudgePreferences.kt").readText()
         val start = source.indexOf("suspend fun applyImportedSettings(")
         assertTrue("applyImportedSettings must exist", start >= 0)
         val body = source.substring(start, source.indexOf("\n    }\n", start))
@@ -121,7 +121,7 @@ class NukeExportExclusionTest {
     @Test
     fun `no Nuke key, present or future, is read by an export or written by an import`() {
         val source =
-            SourceScan.kotlinFile("com/astraedus/kaizen/data/preferences/KaizenPreferences.kt").readText()
+            SourceScan.kotlinFile("com/animexdevil/kaizen/data/preferences/NudgePreferences.kt").readText()
         val keysStart = source.indexOf("private object Keys {")
         assertTrue("the Keys object must exist", keysStart >= 0)
         val keysBlock = source.substring(keysStart, source.indexOf("\n    }\n", keysStart))

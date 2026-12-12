@@ -25,7 +25,7 @@ class BackupEntryPointsContractTest {
 
     private fun source(path: String): String = SourceScan.kotlinFile(path).readText()
 
-    private val settingsScreen = "com/astraedus/kaizen/ui/screens/settings/SettingsScreen.kt"
+    private val settingsScreen = "com/animexdevil/kaizen/ui/screens/settings/SettingsScreen.kt"
 
     @Test
     fun `settings offers saving, sharing and restoring a backup`() {

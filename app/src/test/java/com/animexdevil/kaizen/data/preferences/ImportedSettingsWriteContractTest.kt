@@ -27,7 +27,7 @@ import org.junit.Test
 class ImportedSettingsWriteContractTest {
 
     private val source: String by lazy {
-        SourceScan.kotlinFile("com/astraedus/kaizen/data/preferences/KaizenPreferences.kt").readText()
+        SourceScan.kotlinFile("com/animexdevil/kaizen/data/preferences/NudgePreferences.kt").readText()
     }
 
     /** The body of `applyImportedSettings`, from its signature to the end of the file. */

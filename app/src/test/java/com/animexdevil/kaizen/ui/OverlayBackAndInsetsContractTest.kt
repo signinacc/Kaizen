@@ -42,18 +42,18 @@ class OverlayBackAndInsetsContractTest {
      * the sweep below catches it.
      */
     private val backHandlers = mapOf(
-        "java/com/astraedus/kaizen/ui/overlay/BlockOverlayActivity.kt" to "navigateHome()",
-        "java/com/astraedus/kaizen/ui/lock/StrictModeGuardActivity.kt" to "onChangedMind()",
-        "java/com/astraedus/kaizen/ui/overlay/PipEscapeActivity.kt" to "onDismiss()"
+        "java/com/animexdevil/kaizen/ui/overlay/BlockOverlayActivity.kt" to "navigateHome()",
+        "java/com/animexdevil/kaizen/ui/lock/StrictModeGuardActivity.kt" to "onChangedMind()",
+        "java/com/animexdevil/kaizen/ui/overlay/PipEscapeActivity.kt" to "onDismiss()"
     )
 
     /** Root composables of the full-screen overlays, whose content must sit inside the safe area. */
     private val overlayContents = listOf(
-        "java/com/astraedus/kaizen/ui/overlay/HardBlockContent.kt",
-        "java/com/astraedus/kaizen/ui/overlay/DelayContent.kt",
-        "java/com/astraedus/kaizen/ui/overlay/BreathingContent.kt",
-        "java/com/astraedus/kaizen/ui/overlay/MirrorContent.kt",
-        "java/com/astraedus/kaizen/ui/overlay/PipEscapeContent.kt"
+        "java/com/animexdevil/kaizen/ui/overlay/HardBlockContent.kt",
+        "java/com/animexdevil/kaizen/ui/overlay/DelayContent.kt",
+        "java/com/animexdevil/kaizen/ui/overlay/BreathingContent.kt",
+        "java/com/animexdevil/kaizen/ui/overlay/MirrorContent.kt",
+        "java/com/animexdevil/kaizen/ui/overlay/PipEscapeContent.kt"
     )
 
     /**

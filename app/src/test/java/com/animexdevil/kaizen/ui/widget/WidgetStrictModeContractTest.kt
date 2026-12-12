@@ -43,7 +43,7 @@ class WidgetStrictModeContractTest {
             .joinToString("\n") { it.substringBefore("//") }
     }
 
-    private val widgetDir = SourceScan.kotlinFile("com/astraedus/kaizen/ui/widget")
+    private val widgetDir = SourceScan.kotlinFile("com/animexdevil/kaizen/ui/widget")
 
     private fun widgetSources(): List<File> {
         assertTrue(
@@ -54,7 +54,7 @@ class WidgetStrictModeContractTest {
     }
 
     private val protectionWidget =
-        "main/java/com/astraedus/kaizen/ui/widget/ProtectionWidget.kt"
+        "main/java/com/animexdevil/kaizen/ui/widget/ProtectionWidget.kt"
 
     /**
      * The whole contract in one assertion: every write that turns protection OFF anywhere in the
@@ -219,7 +219,7 @@ class WidgetStrictModeContractTest {
     fun `every widget falls back rather than crashing its host`() {
         val widgets = listOf("TodayWidget.kt", "TopBlockedWidget.kt", "ProtectionWidget.kt")
         widgets.forEach { name ->
-            val text = source("main/java/com/astraedus/kaizen/ui/widget/$name")
+            val text = source("main/java/com/animexdevil/kaizen/ui/widget/$name")
             assertTrue(
                 "$name must read its data inside runCatching — an exception in provideGlance is " +
                     "the user's home screen breaking, and they have no way to retry it",
@@ -274,7 +274,7 @@ class WidgetStrictModeContractTest {
      */
     @Test
     fun `refresh requests are coalesced and never block the caller`() {
-        val coalescer = source("main/java/com/astraedus/kaizen/ui/widget/WidgetRefreshCoalescer.kt")
+        val coalescer = source("main/java/com/animexdevil/kaizen/ui/widget/WidgetRefreshCoalescer.kt")
         assertTrue(
             "WidgetRefreshCoalescer.request() must not suspend.",
             Regex("""\n    fun request\(\)""").containsMatchIn(coalescer)
@@ -285,7 +285,7 @@ class WidgetStrictModeContractTest {
             coalescer.contains("Channel.CONFLATED")
         )
 
-        val updater = source("main/java/com/astraedus/kaizen/ui/widget/KaizenWidgetUpdater.kt")
+        val updater = source("main/java/com/animexdevil/kaizen/ui/widget/KaizenWidgetUpdater.kt")
         assertTrue(
             "KaizenWidgetUpdater must push through the coalescer rather than refreshing per change.",
             updater.contains("WidgetRefreshCoalescer(")

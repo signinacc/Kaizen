@@ -23,8 +23,8 @@ class FirstUnlockEditorWiringContractTest {
     )
 
     private fun source(relative: String): String =
-        listOf(File("app/src/main/java/com/astraedus/kaizen/$relative"),
-            File("src/main/java/com/astraedus/kaizen/$relative"))
+        listOf(File("app/src/main/java/com/animexdevil/kaizen/$relative"),
+            File("src/main/java/com/animexdevil/kaizen/$relative"))
             .first { it.exists() }
             .readText()
 

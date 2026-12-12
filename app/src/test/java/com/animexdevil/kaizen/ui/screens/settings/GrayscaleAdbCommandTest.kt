@@ -16,7 +16,7 @@ class GrayscaleAdbCommandTest {
     @Test
     fun `command grants to the real applicationId`() {
         assertEquals(
-            "adb shell pm grant ${KaizenIdentity.APPLICATION_ID} android.permission.WRITE_SECURE_SETTINGS",
+            "adb shell pm grant ${NudgeIdentity.APPLICATION_ID} android.permission.WRITE_SECURE_SETTINGS",
             grayscaleAdbCommand(NudgeIdentity.APPLICATION_ID)
         )
     }

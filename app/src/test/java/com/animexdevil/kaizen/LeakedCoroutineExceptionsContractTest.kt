@@ -26,7 +26,7 @@ import java.io.File
 class LeakedCoroutineExceptionsContractTest {
 
     private val testSourceRoot: File by lazy {
-        SourceScan.appFile("src/test/java/com/astraedus/kaizen")
+        SourceScan.appFile("src/test/java/com/animexdevil/kaizen")
     }
 
     private val testSources: List<File> by lazy {
