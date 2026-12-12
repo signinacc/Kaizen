@@ -1,211 +1,102 @@
 <p align="center">
-  <img src="app/src/main/res/drawable-nodpi/kaizen_wordmark.jpg" alt="Kaizen" width="78%">
+  <img src="app/src/main/res/drawable-nodpi/kaizen_wordmark.jpg" alt="Kaizen" width="72%">
+</p>
+
+<h1 align="center">Kaizen</h1>
+
+<p align="center">
+  A free, open-source Android app blocker for more intentional screen time.<br>
+  No subscription. No account. Your settings and usage data stay on your device.
 </p>
 
 <p align="center">
-  <a href="https://github.com/astraedus/nudge/releases/latest"><img src="https://img.shields.io/github/v/release/astraedus/nudge?style=flat-square&color=1b6b5a" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/astraedus/nudge?style=flat-square&color=1b6b5a" alt="License: GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/platform-Android%208.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Platform: Android 8.0+">
-  <img src="https://img.shields.io/badge/internet-none-2e8b57?style=flat-square" alt="Zero Internet Permission">
+  <img src="store-listing/readme/screens/manage-apps.png" alt="Manage Apps screen with groups and per-app blocking rules" width="32%">
+  <img src="store-listing/readme/screens/delay.png" alt="Delay screen with a countdown, daily usage, and an option to leave" width="32%">
+  <img src="store-listing/readme/screens/hard-block.png" alt="Hard-block screen with a Go Back action and an alternative app prompt" width="32%">
 </p>
 
-<p align="center">
-  <b>A privacy-first, open-source app blocker for Android.</b><br>
-  Made by <a href="https://github.com/Antimatter543">@Antimatter543</a>. Always free.
-</p>
+<p align="center"><sub>Direct renders of Kaizen's Android UI using fictional sample data; no personal device data is shown.</sub></p>
 
 ---
 
-<p align="center">
-  <img src="store-listing/readme/01-dashboard.png" width="24%" alt="Dashboard: screen time, blocks and walk-aways">
-  <img src="store-listing/readme/02-delay.png" width="24%" alt="Delay: a countdown before the app opens">
-  <img src="store-listing/readme/03-breathing.png" width="24%" alt="Breathing exercise before the app opens">
-  <img src="store-listing/readme/04-redirect.png" width="24%" alt="Block screen with better apps to go to instead">
-</p>
+Kaizen adds a deliberate pause before distracting apps, offers stronger blocks when you want them, and helps you understand where your time goes. You choose which apps and sites to target and how much friction to add.
 
-<p align="center">
+## What it can do
 
-![Nudge Demo](https://github.com/user-attachments/assets/5eb45dd8-f2ee-4f99-9302-16fc8744ab80)
+### App and website controls
 
-</p>
+- **Delay, breathing, and hold-to-open:** Add a short pause before a selected app opens. In hold mode, the countdown runs only while you keep holding.
+- **Hard blocks and schedules:** Block apps at chosen times, on selected days, or for a window after your first unlock.
+- **Daily limits:** Set app or supported site time budgets. Limits apply to the configured target.
+- **Website rules:** Use browser website blocking and content-filter rules. Matching depends on Kaizen being able to inspect the browser's visible URL or page title; this is not DNS-level or VPN-based filtering.
+- **Feed controls:** Rules can target supported in-app surfaces such as YouTube Shorts, Instagram Reels, and TikTok's For You feed. Detection depends on the app's UI and Android accessibility access, and may change when those apps update.
+- **YouTube link allowlist:** Optionally allow specific YouTube video or playlist links detected in supported browsers. This does not yet provide native YouTube channel or in-app context allowlisting.
+- **App groups and redirects:** Apply a rule to a group and put chosen alternative apps on block screens.
 
----
-## Play Store Download: [Play Store Here](https://play.google.com/store/apps/details?id=com.animexdevil.kaizen&hl=en_AU)
-## F-Droid Download: [F-Droid Here](https://f-droid.org/packages/com.animexdevil.kaizen/)
+### Focus and self-control
 
-<a href="https://www.saashub.com/nudge-adhd-app-blocker?utm_source=badge"><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="Nudge - ADHD App Blocker | Featured on SaaSHub" width="150"></a>
+- **Focus timer:** Start a timed block for apps in your Focus list, from 5 minutes to 24 hours. The countdown is persistent, the session is saved locally, and it is restored after a reboot or app update. It does not modify your permanent app rules.
+- **Nuke Mode:** A separate, stronger app lock with QR/barcode unlock and timed lock options.
+- **Strict Mode:** Add an unlock challenge before selected actions that weaken protection.
+- **Optional wellbeing tools:** Use reminders, a whole-phone pause, grayscale mode, interaction counts, and auto-kick where supported.
 
-## Why
-This app is the product of a disdain for subscription services for things that should be free, a disdain for all infinite scrolling short content and about 2 doses of ritalin built over a weekend.
+### Screen-time insights
 
-There are two things I dislike:
+- **Daily and weekly usage:** Review screen time, app usage, blocks, walk-aways, charts, and trends.
+- **Usage categories:** Assign apps to Productive, Distractions, or Others. Kaizen stores these choices locally and shows daily category totals in a proportional bar.
+- **Widgets and exports:** Add supported home-screen summaries and export a file backup when you choose.
 
-1) Spending money on apps that should and could easily be free
+## Privacy by design
 
-2) Letting trillion dollar companies have unfettered access to my increasingly-fragmented attention so that I may become a better consumer for their products
+- No account, ads, analytics, or telemetry.
+- The Android manifest does not request the `INTERNET` permission.
+- Settings, app categories, and usage records are stored locally. Automatic Android backup is disabled; exports are user-initiated files.
+- Accessibility access is used to identify the foreground app and, for supported feed/site rules, inspect visible interface elements. Usage access reads app usage durations. These permissions are sensitive; review the implementation and [privacy policy](PRIVACY.md) before enabling them.
 
+Kaizen is open source under GPL-3.0. Review the [source](app/src/main) and [license](LICENSE).
 
+## Platform limits
 
-So! I decided to build a free, open-source app-blocker over a weekend because why not?? It's hard to balance no-media (your friends??) vs allowing media (and thus, being assaulted by engineered mechanisms that exploit human psychology). 
+Kaizen relies on Android's Accessibility and Usage Access permissions for app controls and screen-time totals. Android and device manufacturers can stop background services; users can revoke permissions, force-stop, or uninstall the app. No ordinary Android app can guarantee unbypassable blocking. Website filtering is limited to supported browser interfaces; Kaizen does not currently run a local VPN or DNS filter.
 
+## Build from source
 
-App blockers ask for Accessibility Service permissions. It can see everything on your screen. **Everything.**
+Requirements: JDK 17 or newer and Android SDK Platform 36.
 
-Most app blockers are closed-source. Some have been [acquired by data intelligence companies](https://sensortower.com/blog/actiondash-stayfree-acquisition-announcement). Their privacy policies are... Interesting. These apps can be good! But it's also trusting a closed project with root-level visibility into your digital life. I don't like that. I also **hate** spending money on apps that should be free.
-
-In another realm, billions of dollars have been spent engineering the perfect attention trap. Every scroll, notification, and autoplay video is designed to fragment your focus and keep you consuming. Instagram Reels, YouTube Shorts, TikTok are all retention machines built on decades of behavioral psychology research. I personally use this app because it puts **intention** at the forefront of your mind. It doesn't necessarily block an app, but instead can ask you to wait 15 seconds before it opens. That's it. 
-And that is enough to completely break subconscious behaviours by forcing your conscious self to acknowledge it. 
-
-This is the perfect counteractment to my ADHD ass: Other app blockers, I would simply disable. This one? Disabling this means **I cannot wait 15 seconds to use a feature/app**. That hurts my ego. And so. I leave it there. And just say. Ah. I'll do something else.
-Perfect.
-
-Nudge is open source, requests zero internet permissions, and keeps all your data on your device. You can read every line of code. Always. On principle.
-
-## Features
-
-### Core blocking
-
-- **Delay-to-open** -- Before opening a blocked app, you wait through a breathing exercise or countdown timer. Not a hard lock -- a moment of friction that breaks the autopilot habit loop. This is the feature no other open-source blocker has.
-- **Hold to open** -- The same wait as Delay, but the clock only runs while you keep a finger on the screen. Let go and it starts over.
-- **Hard blocking** -- Completely block apps you don't want to access at all.
-- **Mirror mode** -- Instead of a block screen, the wait shows you your own face through the front camera. Same wait times and exits as Delay. Preview only, never recorded or saved; without the camera it falls back to the normal countdown.
-- **Camera on block screens** -- An optional switch in Settings puts your front camera behind every block screen, so you see yourself instead of a plain screen when you get kept out.
-- **Daily time budgets** -- Allow 30 minutes of Instagram per day, then block. You choose the limit. A limit counts only the time on what it targets: a Reels limit counts Reels time and blocks only Reels, a website's limit counts time on that website.
-- **Website blocking** -- Rules for sites in your browser, with the same block modes and daily limits, plus a bundled content filter with strict keyword matching that you can tune with your own allowed and blocked words.
-- **App groups** -- Create a "Social Media" group, configure once, apply to all.
-- **Redirect apps** -- Pick up to four apps you would rather be using (a to-do list, Wikipedia). They sit as bubbles on every block screen, one tap away.
-- **Usage line** -- The countdown screens say how long you have used the app today ("You've used Instagram for 1h 12m today").
-- **Daily two-minute pass** -- A once-a-day "Use for 2 minutes" button on a block screen, for the moment you really need the app. It never appears while Strict Mode is on.
-
-### In-app feature blocking
-
-Block addictive feeds without blocking the whole app:
-- **YouTube Shorts** -- block the Shorts feed, keep everything else
-- **Instagram Reels** -- block the Reels player wherever it opens (Reels tab, a reel from a DM or the feed, a profile, Explore), keep DMs and posts. Where Nudge can read Instagram's active tab, Explore rules work and the Reels tab is detected; the Home feed is not treated as Reels. On some newer devices and builds it can't, and only the full-screen Reels viewer is detected ([#18](https://github.com/astraedus/nudge/issues/18))
-- **TikTok For You** -- block the algorithm, keep the app
-- **Tab Vanish** -- while a Reels rule is hard-blocking, Nudge covers Instagram's Reels tab, so there is nothing to tap
-
-Uses Accessibility Service to detect in-app navigation to these screens.
-
-### Smart features
-
-- **Schedule rules** -- Block apps on specific days and times (e.g. block social media 9-5 on weekdays), overnight across midnight, or for a set time after your first unlock of the day.
-- **Nuke Mode** -- A separate list of apps that do not open at all while it is on: no delay, no daily pass. You turn it off by scanning a QR code or barcode you keep somewhere inconvenient. Save lists as named profiles, and lock the code away for a set time, up to 7 days. A typed emergency code always works.
-- **Strict Mode** -- Anything that weakens your protection (turning Nudge off, deleting a rule, shortening a delay) needs a random unlock code first. Adding protection is never gated.
-- **Phone nudge and usage reminders** -- Optional. A full-screen pause after a long stretch on your phone, and a gentle per-app notification after N minutes in one sitting.
-- **Bounce check-in** -- Optional. If you hit a few blocks in a row and hop between apps, one notification asks if you want a break.
-- **Home-screen widgets** -- Today at a glance, most-blocked apps this week, and a Protection switch that shows when blocking has stopped.
-- **Interaction counter** -- Floating overlay showing reels/shorts scrolled per session. Escalating colors warn you as the count rises.
-- **Auto-kick** -- Automatically sends you home after N scrolls. Configurable threshold with cooldown.
-- **Grayscale mode** -- Force your screen to grayscale to make apps less appealing.
-- **Motivational messages** -- Rotating messages on overlay screens to reinforce your intent.
-- **"Walked Away" tracking** -- Every time you choose to leave instead of waiting, Nudge counts it.
-- **Export/Import** -- Back up your rules, settings and history to a file on your phone, and share configurations.
-
-### Dashboard
-
-2x2 stats at a glance: **Screen Time**, **Active Apps**, **Blocked** (times blocked today), **Walked Away** (times you chose to leave). Weekly charts, hourly heatmaps, and streak tracking.
-
-### Privacy
-
-- **Zero internet permission** -- Declared in the manifest. Verifiable. Not a promise -- a guarantee.
-- All data stored locally (Room DB + DataStore). Nothing leaves your device.
-- No analytics, no telemetry, no crash reporting, no third-party SDKs.
-- Open source under GPL-3.0. Read the [privacy policy](PRIVACY.md).
-
-<p align="center">
-  <img src="store-listing/readme/05-privacy.png" width="45%" alt="Privacy: no internet permission, no account, no analytics">
-</p>
-
-## Install
-
-**Android:** Nudge is on the [Google Play Store](https://play.google.com/store/apps/details?id=com.animexdevil.kaizen&hl=en_AU). No account, no sign-in, no internet permission.
-
-**F-Droid:** Nudge is also on [F-Droid](https://f-droid.org/packages/com.animexdevil.kaizen/), built by F-Droid from this source. A new release reaches F-Droid a few days after it lands here.
-
-<a href="https://f-droid.org/packages/com.animexdevil.kaizen/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80"></a>
-
-### Download APK
-Prefer installing outside Play? Download the latest APK from [**Releases**](https://github.com/astraedus/nudge/releases) and sideload it.
-
-### Build from source
 ```bash
-git clone https://github.com/astraedus/nudge.git
-cd nudge
-export ANDROID_HOME=$HOME/Android/Sdk  # or your SDK path
+git clone https://github.com/signinacc/Kaizen.git
+cd Kaizen
 ./gradlew assembleDebug
-# APK at app/build/outputs/apk/debug/app-debug.apk
+```
+
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it on a connected device with:
+
+```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Requires: JDK 17+, Android SDK with platform 34 and build-tools 34.
+Run the JVM tests and lint checks with:
 
-## How the blocking works
-
+```bash
+./gradlew testDebugUnitTest lintDebug
 ```
-AccessibilityService detects foreground app change
-  -> BlockEngine evaluates rules for that app
-  -> If in-app rules exist: InAppDetector inspects navigation state
-     (checks resource IDs to identify Shorts/Reels; Instagram Reels is recognised
-     by the reel player's own container, not by which bottom tab is selected)
-  -> Decision: ALLOW | HARD_BLOCK | DELAY | BREATHING
-  -> If blocked: full-screen overlay appears
-  -> User can wait through the timer, or go back home
-  -> After delay/breathing completes: passthrough until user leaves the app
-```
-
-The delay/breathing modes are the core idea. They don't lock you out -- they insert a moment of intentional friction. Research shows this small pause is enough to break the automatic habit loop that drives most mindless phone usage.
 
 ## Permissions
 
-Nudge requires three permissions. Here's exactly what each does and why:
+| Android access | Why Kaizen uses it |
+| --- | --- |
+| Accessibility service | Detects the foreground app and supported visible in-app/browser UI needed for rules. |
+| Usage access | Reads per-app usage durations for screen-time reports and limits. |
+| Display over other apps | Presents delay and block screens over the app being controlled. |
+| Notifications and alarms | Shows ongoing status/countdown and schedules timed session expiry. Android may use an inexact alarm if exact-alarm access is unavailable. |
+| Camera (optional) | Used for QR/barcode scanning and optional camera-based screens; camera access is not needed for basic app blocking. |
 
-| Permission | Why | What it sees |
-|-----------|-----|-------------|
-| **Accessibility Service** | Detects foreground app + in-app navigation (Shorts, Reels) | Package name of the foreground app, plus UI element IDs and selection state for in-app feature detection. Does **not** read arbitrary text, keystrokes, or notification content. See [privacy policy](PRIVACY.md) for details. |
-| **Display Over Other Apps** | Shows the block/delay overlay on top of blocked apps | Nothing. It's a display permission. |
-| **Usage Stats** | Tracks your daily screen time per app for time budgets | App usage durations. Stored locally in a Room database on your device. |
-
-No internet permission. No contacts. No location. No storage. The camera is used only if you turn on Mirror mode or the block-screen camera, and only as a live preview: nothing is recorded or saved.
-
-## Tech stack
-
-- Kotlin + Jetpack Compose + Material 3
-- Hilt (dependency injection), Room (local database), DataStore (preferences)
-- Coroutines + Flow for reactive data
-- Clean Architecture: `domain/` has zero Android imports -- fully unit-testable on JVM
-- Min SDK 26 (Android 8.0), Target SDK 34
-
-## Running tests
-
-```bash
-./gradlew test                    # Unit tests (JVM, no device needed)
-./gradlew connectedAndroidTest    # Instrumented tests (needs connected device)
-```
-
-## Roadmap
-
-- [x] App blocking (hard block, delay, hold, breathing, mirror)
-- [x] Per-app daily time budgets & app groups
-- [x] In-app blocking (Reels, Shorts, TikTok For You)
-- [ ] Reliable Instagram Home feed / Explore detection on every device (tab state is unreadable on some newer devices and builds, [#18](https://github.com/astraedus/nudge/issues/18))
-- [x] Schedule-based rules (day-of-week + time-of-day)
-- [x] Interaction counter & auto-kick
-- [x] Usage stats dashboard with charts
-- [x] Export/import rules
-- [x] Grayscale mode
-- [x] QR code unlock (physical friction): Nuke Mode
-- [ ] NFC tag unlock
-- [x] Widget support
+Kaizen is not affiliated with the apps it helps you manage. Their names and marks belong to their respective owners.
 
 ## Contributing
 
-Issues and PRs welcome. If Instagram or YouTube changes their UI and breaks in-app detection rules, that's especially useful to report.
-
-## Support
-
-Nudge is free and stays free. If it helps you, you can leave a tip on [Ko-fi](https://ko-fi.com/antiraedus). It is optional and unlocks nothing.
+Bug reports, accessibility feedback, and code contributions are welcome. Please open an issue or pull request in this repository. See [the project backlog](docs/BACKLOG.md) and [testing notes](docs/TESTING.md) before making larger changes.
 
 ## License
 
-[GPL-3.0](LICENSE). The code stays open. Fork it, improve it, share it.
+[GNU General Public License v3.0](LICENSE)
