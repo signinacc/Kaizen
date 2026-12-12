@@ -135,11 +135,9 @@ jobs:
           test -s app/build/readme-shots/home.png
           test -s app/build/readme-shots/delay.png
           test -s app/build/readme-shots/hardBlock.png
-          test -s app/build/readme-shots/nuke.png
           cp app/build/readme-shots/home.png store-listing/readme/screens/home.png
           cp app/build/readme-shots/delay.png store-listing/readme/screens/delay.png
           cp app/build/readme-shots/hardBlock.png store-listing/readme/screens/hard-block.png
-          cp app/build/readme-shots/nuke.png store-listing/readme/screens/nuke.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add store-listing/readme/screens/home.png store-listing/readme/screens/delay.png \
