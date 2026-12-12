@@ -82,10 +82,19 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: paparazzi-goldens
-          path: |
-            app/src/test/snapshots/**
-            app/build/readme-shots/**
+          path: app/src/test/snapshots/**
           if-no-files-found: error
+          retention-days: 14
+
+      # README screenshots use a custom Paparazzi handler and are written outside the golden folder.
+      # Upload them even if the test task fails so a partial render remains reviewable/usable.
+      - name: Upload README UI renders
+        if: always() && env.RECORD == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: kaizen-readme-ui-renders
+          path: app/build/readme-shots/**
+          if-no-files-found: warn
           retention-days: 14
 
       - name: Recorded, not verified
