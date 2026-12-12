@@ -82,9 +82,15 @@ jobs:
           if [ "$result" -ne 0 ]; then
             python3 - "$RUNNER_TEMP/readme-paparazzi.log" <<'PY'
           import pathlib, sys
-          lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()[-80:]
-          message = " | ".join(lines).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-          print(f"::error title=Gradle screenshot render failure::{message}")
+          lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          selected = []
+          for i, line in enumerate(lines):
+              if "What went wrong:" in line or "Execution failed for task" in line or line.startswith("e: ") or line.startswith("Caused by:"):
+                  selected.extend(lines[max(0, i - 1):min(len(lines), i + 9)])
+          if not selected:
+              selected = lines[-40:]
+          message = " | ".join(dict.fromkeys(selected)).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::error title=Gradle screenshot render failure::{message[:55000]}")
           PY
           fi
           tail -n 160 "$RUNNER_TEMP/readme-paparazzi.log"
